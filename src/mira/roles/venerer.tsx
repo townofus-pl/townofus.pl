@@ -31,16 +31,13 @@ export const MiraVenerer: Role = {
     icon: '/images/mira/roles/Venerer.png',
     "description": (<>
             <p>
-            Venerer odblokowuje trzy kolejne umiejętności wraz z kolejnymi zabójstwami, a każda z nich działa jako osobny efekt.
+            Venerer zyskuje kolejne umiejętności za zabójstwa popełnione poza spotkaniem, a każda następna zawiera poprzednie. Wszystkie działają z jednego przycisku, mają ten sam cooldown i czas trwania i można je przerwać wcześniej.
             </p>
             <ul>
-            <li>Po swoim pierwszym zabójstwie, Venerer może się zakamuflować.</li>
-            <li>Po drugim zabójstwie, Venerer może szybciej biegać.</li>
-            <li>Po trzecim zabójstwie, po aktywowaniu zdolności, wszyscy gracze wokół Venerera są spowolnieni. Im bliżej Venerera, tym większe spowolnienie.</li>
+            <li>Po pierwszym zabójstwie Venerer może się zakamuflować: wygląda wtedy jak szara postać.</li>
+            <li>Po drugim zabójstwie kamuflaż dodatkowo przyspiesza Venerera (mnożnik z ustawień).</li>
+            <li>Po trzecim zabójstwie do kamuflażu i przyspieszenia dochodzi spowolnienie graczy wokół Venerera, tym silniejsze, im są bliżej.</li>
             </ul>
-            <p>
-            Wszystkie zdolności są aktywowane jednym przyciskiem i mają tę samą długość trwania.
-            </p>
         </>),    settings: {
         ...probabilityOfAppearing(0),
         'Ability Cooldown': {

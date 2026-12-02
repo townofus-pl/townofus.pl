@@ -21,7 +21,7 @@ export const MiraGrenadier: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Grenadier.png',
-    description: 'Grenadier może rzucić granatem, który oślepia graczy w zasięgu i zamienia ich widzenie w szarość na określony czas.',
+    description: 'Grenadier rzuca granat, który w promieniu z ustawień zalewa ekran szarością. Gracze spoza Impostorów w zasięgu nie mogą używać konsol, otwierać mapy ani zgłaszać ciał, a Impostorzy w zasięgu, razem z Grenadierem, widzą tylko przyciemnienie. W zależności od ustawień liczba granatów jest ograniczona, można ich używać podczas sabotażu, a Grenadier może korzystać z wentylacji.',
     settings: {
         ...probabilityOfAppearing(0),
         'Flash Uses Per Game': {

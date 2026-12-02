@@ -21,7 +21,7 @@ export const MiraPuppeteer: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Puppeteer.png',
-    description: 'Puppeteer może przejąć kontrolę nad innym graczem i zmusić go do wykonania zabójstwa. Podczas kontroli sam pozostaje w miejscu.',
+    description: 'Puppeteer może przejąć kontrolę nad wybranym graczem (Control) na czas z ustawień: steruje jego ruchem, a sam stoi w miejscu, a przejęty gracz nie może używać zdolności ani zgłaszać ciał. Control Kill zabija najbliższego gracza spoza Impostorów obok przejętego tak, jakby zrobił to on sam. Liczba przejęć jest ograniczona (w ustawieniach może być bez limitu), a w zależności od ustawień dodatkowe dostaje się za zabójstwa; poza przejęciem Puppeteer zabija normalnie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Initial Control Uses': {

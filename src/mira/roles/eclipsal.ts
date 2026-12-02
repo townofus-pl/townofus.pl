@@ -21,7 +21,7 @@ export const MiraEclipsal: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Eclipsal.png',
-    description: 'Eclipsal może oślepiać graczy w pobliżu, ograniczając ich widzenie do mapy i blokując zgłaszanie ciał. Po chwili widzenie wraca do normy.',
+    description: 'Eclipsal może oślepić pobliskich graczy spoza Impostorów: tracą oni widzenie na czas z ustawień, po czym wzrok wraca stopniowo. Oślepieni nadal mogą korzystać z mapy i zdolności oraz zgłaszać ciała. Zasięg, czas trwania i cooldown zależą od ustawień.',
     settings: {
         ...probabilityOfAppearing(0),
         'Blind Cooldown': {

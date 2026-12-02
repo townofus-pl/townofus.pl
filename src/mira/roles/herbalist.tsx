@@ -18,6 +18,10 @@ export const MiraHerbalistAbilities = {
         name: 'Protect (Chroń)',
         icon: '/images/mira/abilities/HerbProtectButton.png',
     },
+    ChangeHerb: {
+        name: 'Change Herb (Zmień zioło)',
+        icon: '/images/mira/abilities/TraitorSelect.png',
+    },
 };
 
 export const MiraHerbalist: Role = {
@@ -30,11 +34,11 @@ export const MiraHerbalist: Role = {
     team: Teams.Impostor,
     icon: '/images/mira/roles/Herbalist.png',
     description: (<>
-        <p>Herbalist używa ziół, aby ujawniać, dezorientować lub chronić graczy. Wszystkie trzy działania korzystają ze wspólnego cooldownu.</p>
+        <p>Herbalist przełącza osobnym przyciskiem tryb głównego przycisku: Kill, Expose, Confuse i Protect. Zwykłe zabijanie to tryb Kill z normalnym cooldownem zabijania, a zioła mają wspólny cooldown z ustawień i osobne limity użyć (0 oznacza brak limitu).</p>
         <ul className="list-disc list-inside">
-            <li>Expose ujawnia rolę wybranego gracza wszystkim Impostorom i blokuje możliwość zgadywania.</li>
-            <li>Confuse otacza gracza zarodnikami, przez co nie może identyfikować innych graczy.</li>
-            <li>Protect chroni gracza tymczasowo tak jak Cleric, również przed innymi Impostorami.</li>
+            <li>Expose ujawnia rolę pobliskiego gracza spoza Impostorów wszystkim Impostorom.</li>
+            <li>Confuse po krótkim opóźnieniu sprawia, że ofiara przez pewien czas widzi wszystkich graczy w losowo zmienionym wyglądzie i bez nazw, do najbliższego spotkania.</li>
+            <li>Protect chroni pobliskiego gracza, także innego Impostora, przez pewien czas tak jak bariera Clerica.</li>
         </ul>
     </>),
     settings: {
@@ -76,5 +80,5 @@ export const MiraHerbalist: Role = {
             type: SettingTypes.Boolean,
         },
     },
-    abilities: [MiraCommonAbilities.Kill, MiraCommonAbilities.Vent, MiraHerbalistAbilities.Expose, MiraHerbalistAbilities.Confuse, MiraHerbalistAbilities.Protect],
+    abilities: [MiraCommonAbilities.Kill, MiraCommonAbilities.Vent, MiraHerbalistAbilities.Expose, MiraHerbalistAbilities.Confuse, MiraHerbalistAbilities.Protect, MiraHerbalistAbilities.ChangeHerb],
 };

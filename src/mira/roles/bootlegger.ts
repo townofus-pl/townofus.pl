@@ -29,7 +29,7 @@ export const MiraBootlegger: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Bootlegger.png',
-    description: 'Bootlegger może pić z innymi, aby zablokować ich role, tymczasowo wyłączając ich zdolności. Gdy gracz zostanie zablokowany trzy razy, umrze na skutek zatrucia!',
+    description: 'Bootlegger może poczęstować pobliskiego gracza (nie Impostora) drinkiem, który po krótkim, losowym opóźnieniu blokuje jego rolę i wyłącza zdolności na czas z ustawień. Ten sam gracz poczęstowany po raz drugi zaczyna chorować, a po raz trzeci zostaje zatruty i umiera, w zależności od ustawień po upływie czasu albo po rozpoczęciu lub zakończeniu spotkania (przy ustawieniu czasu najpóźniej na początku spotkania). Ochrona przed śmiercią unieważnia truciznę.',
     settings: {
         ...probabilityOfAppearing(0),
         'Roleblock Cooldown': {

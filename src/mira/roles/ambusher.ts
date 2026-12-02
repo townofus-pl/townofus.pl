@@ -25,7 +25,7 @@ export const MiraAmbusher: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Ambusher.png',
-    description: 'Ambusher może ścigać gracza i dostaje strzałkę do jego pozycji. Gdy ścigany cel stoi obok innego gracza, Ambusher może użyć zasadzki, by zmusić ścigany cel do zabicia pobliskiej osoby. Po udanej zasadzce ciało jest przeciągane w cień i teleportowane do Ambushera.',
+    description: 'Ambusher może ścigać wybranego gracza (Pursue) i dostaje strzałkę do jego pozycji. Zasadzka (Ambush) zabija najbliższego gracza stojącego obok ściganego celu (nie Impostora i nie sam cel), z dowolnego miejsca na mapie, a ciało ofiary trafia tam, gdzie stał Ambusher. Ściganie kończy się po spotkaniu lub śmierci celu, a w zależności od ustawień także po zasadzce; liczba zasadzek może być ograniczona.',
     settings: {
         ...probabilityOfAppearing(0),
         'Ambush Uses Per Game': {
