@@ -14,7 +14,7 @@ export const MiraRotting: Modifier = {
     color: '#A97F68',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Rotting.png',
-    description: 'Po ustawionym czasie ciało gracza znika, przez co nie da się go zgłosić.',
+    description: 'Po czasie ustawionym przez hosta (domyślnie 5 s) od twojej śmierci poza spotkaniem ciało rozpuszcza się i znika, więc nie da się go już zgłosić. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Rot Delay': {

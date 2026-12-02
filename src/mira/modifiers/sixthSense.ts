@@ -14,7 +14,7 @@ export const MiraSixthSense: Modifier = {
     color: '#d9ff8c',
     team: Teams.All,
     icon: '/images/mira/modifiers/SixthSense.png',
-    description: 'Wiesz, kiedy ktoś wchodzi z Tobą w interakcję albo używa na Tobie zdolności.',
+    description: 'Dostajesz błysk na ekranie, gdy ktoś użyje na Tobie zdolności albo spróbuje Cię zabić. Tego modyfikatora nie da się zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

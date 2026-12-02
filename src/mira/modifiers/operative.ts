@@ -14,7 +14,7 @@ export const MiraOperative: Modifier = {
     color: '#940816',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Operative.png',
-    description: 'Operative może używać kamer zawsze i wszędzie, ale z ograniczoną baterią.',
+    description: 'Możesz używać kamer z dowolnego miejsca, dopóki masz ładunek baterii. Bateria ładuje się z zadań i na początku rundy. Domyślnie Assassin nie może go zgadnąć (host może to włączyć w ustawieniach), Vigilante też nie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Move On Mira': {

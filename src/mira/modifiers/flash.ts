@@ -14,7 +14,7 @@ export const MiraFlash: Modifier = {
     color: '#ff8080',
     team: Teams.All,
     icon: '/images/mira/modifiers/Flash.png',
-    description: 'Poruszasz się szybciej niż zwykli gracze.',
+    description: 'Poruszasz się szybciej niż zwykli gracze (mnożnik zależy od ustawień hosta). Tego modyfikatora nie da się zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Flash Speed': {

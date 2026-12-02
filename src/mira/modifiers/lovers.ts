@@ -14,7 +14,7 @@ export const MiraLovers: Modifier = {
     color: '#FF69B4',
     team: Teams.All,
     icon: '/images/mira/modifiers/Lover.png',
-    description: 'Lovers to para graczy, która może wygrać razem, jeżeli oboje dotrwają do końcówki gry lub spełnią swoje warunki drużynowe.',
+    description: 'Dwoje graczy, którzy mogą prywatnie czatować ze sobą w trakcie rundy. Wygrywają razem, jeśli oboje żyją, gdy zostaje trzech graczy lub mniej. Domyślnie śmierć jednego zabija też drugiego. Assassin i Vigilante mogą go zgadnąć (host może to zmienić w ustawieniach).',
     settings: {
         ...probabilityOfAppearing(0),
         'Both Lovers Die and Revive Together': {

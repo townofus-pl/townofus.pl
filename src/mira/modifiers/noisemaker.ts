@@ -14,7 +14,7 @@ export const MiraNoisemaker: Modifier = {
     color: '#E8699D',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Noisemaker.png',
-    description: 'Po śmierci Noisemaker pokazuje czerwony wskaźnik ciała wszystkim na mapie.',
+    description: 'Gdy zostaniesz zabity poza spotkaniem, wszyscy gracze na kilka sekund (domyślnie 5) widzą strzałkę wskazującą twoje ciało. Host decyduje, czy alert dostają też Impostorzy i Neutral Killers oraz czy wymagane jest istnienie ciała. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Impostors Alerted': {

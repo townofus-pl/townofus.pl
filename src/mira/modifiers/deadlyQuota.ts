@@ -14,7 +14,7 @@ export const MiraDeadlyQuota: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/DeadlyQuota.png',
-    description: 'Musisz osiągnąć limit zabójstw, inaczej przegrywasz nawet przy wygranej Impostorów.',
+    description: 'Impostor z limitem zabójstw losowanym na początku gry z zakresu ustawionego przez hosta. Jeśli go nie wypełnisz, przegrywasz, nawet gdy wygrają Impostorzy. Domyślnie limit przestaje obowiązywać po twojej śmierci. Assassin i Vigilante mogą go zgadnąć (host może to zmienić w ustawieniach).',
     settings: {
         ...probabilityOfAppearing(0),
         'Minimum Kill Quota': {

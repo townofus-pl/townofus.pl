@@ -14,7 +14,7 @@ export const MiraTelepath: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/Telepath.png',
-    description: 'Wie, kiedy sojusznik zabija i (wg ustawień) gdzie. Może też dostawać info o jego śmierci i zgadywaniu.',
+    description: 'Impostor, który wie, kiedy jego sojusznik zabija i (wg ustawień) gdzie. Może też dostawać informacje o jego śmierci oraz o udanych i nieudanych zgadnięciach. Wymaga co najmniej dwóch Impostorów. Assassin i Vigilante mogą go zgadnąć (host może to zmienić w ustawieniach).',
     settings: {
         ...probabilityOfAppearing(0),
         'Know Kill Location': {

@@ -14,7 +14,7 @@ export const MiraBait: Modifier = {
     color: '#33b3b3',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Bait.png',
-    description: 'Po śmierci Baita zabójca automatycznie zgłasza ciało.',
+    description: 'Gdy zostaniesz zabity poza spotkaniem, zabójca po krótkiej, losowej chwili (zakres ustawia host, domyślnie do 1 s) sam zgłasza twoje ciało. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Min Delay': {

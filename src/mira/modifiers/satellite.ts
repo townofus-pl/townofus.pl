@@ -20,7 +20,7 @@ export const MiraSatellite: Modifier = {
     color: '#99BDD6',
     team: Teams.All,
     icon: '/images/mira/modifiers/Satellite.png',
-    description: 'Możesz nadać sygnał i dostać info, gdzie są martwe ciała.',
+    description: 'Możesz nadać sygnał, który pokazuje strzałki do wszystkich ciał na mapie. Liczba użyć jest ograniczona, a domyślnie możesz go użyć raz na rundę. Tego modyfikatora nie da się zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Button Cooldown': {

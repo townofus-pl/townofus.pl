@@ -14,7 +14,7 @@ export const MiraEgotist: Modifier = {
     color: '#639965',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Egotist.png',
-    description: 'Egotist to modyfikator sojuszu załogi i wygrywa tylko wtedy, gdy załoga przegra.',
+    description: 'Crewmate, który wygrywa tylko wtedy, gdy załoga nie wygra, także po śmierci (host może wymagać, żebyś przeżył). Nie robisz zadań. Dopóki żyjesz, z kolejnymi rundami wszyscy gracze są szybsi, a cooldowny krótsze (domyślnie włączone). Gdy nie zostanie żaden Crewmate, odchodzisz ze zwycięstwem, a gra toczy się dalej. Assassin i Vigilante mogą go zgadnąć (host może to zmienić w ustawieniach).',
     settings: {
         ...probabilityOfAppearing(0),
         'Egotist Must Stay Alive To Win': {
