@@ -20,7 +20,7 @@ export const MiraMonarch: Role = {
     color: '#EA535B',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Monarch.png',
-    description: 'Monarch może pasować innych graczy, dając im dodatkowe głosy.',
+    description: 'Monarch może pasować graczy zdolnością Knight (po krótkim opóźnieniu, które można anulować, ograniczona liczba rycerzy), a każdy pasowany dostaje dodatkowe głosy na spotkaniach, także gdy jest zły. W zależności od ustawień Monarch dowiaduje się o śmierci rycerza, a żywi rycerze z drużyny Crewmate chronią go przed zabiciem; pasowanie w pierwszej rundzie jest domyślnie wyłączone.',
     settings: {
         ...probabilityOfAppearing(0),
         'Knight Cooldown': {

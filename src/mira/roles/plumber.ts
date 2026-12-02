@@ -24,7 +24,7 @@ export const MiraPlumber: Role = {
     color: '#CC6600',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Plumber.png',
-    description: 'Plumber może blokować wenty barierami i przepłukiwać system wentów, wypychając z nich graczy. Po przepłukaniu przez chwilę widzi strzałkę do wyrzuconego gracza.',
+    description: 'Plumber może zatkać wenty barykadami (Barricade) i przepłukać system wentów (Flush), wyrzucając z nich graczy i na chwilę blokując te wenty; po przepłukaniu przez sekundę widzi strzałki do wyrzuconych. Barykady działają od początku następnej rundy i trwają kilka rund albo bez końca, w zależności od ustawień; ich liczba jest ograniczona, a w zależności od ustawień dostaje kolejne za zadania.',
     settings: {
         ...probabilityOfAppearing(0),
         'Flush Cooldown': {

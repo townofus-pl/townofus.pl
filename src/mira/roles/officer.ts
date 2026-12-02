@@ -24,7 +24,7 @@ export const MiraOfficer: Role = {
     color: '#4D99FF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Officer.png',
-    description: 'Officer może strzelać do graczy ograniczoną amunicją. Officer musi doładowywać naboje; standardowo wygasają po jednej rundzie, chyba że zostaną załadowane 10 sekund przed meetingiem.',
+    description: 'Officer strzela do graczy z ograniczonej puli nabojów, które musi najpierw załadować zdolnością Load; załadowane naboje przepadają na początku spotkania, a zostaje tylko jeden, jeśli załadował go w ciągu 10 sekund przed spotkaniem. Domyślnie może zabić tylko gracza, który już kogoś zabił, a strzał w niewinnego zabija go, lecz Officer traci możliwość ładowania i strzelania na określoną liczbę rund (w zależności od ustawień obowiązują też inne reguły niewinności i strzelania w pierwszej rundzie).',
     settings: {
         ...probabilityOfAppearing(0),
         'Shoot Cooldown': {

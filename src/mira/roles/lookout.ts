@@ -20,7 +20,7 @@ export const MiraLookout: Role = {
     color: '#33FF66',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Lookout.png',
-    description: 'Lookout może obserwować wybranych graczy podczas rundy. Na następnym spotkaniu dowiaduje się, kto wchodził z nimi w interakcje. Zależnie od ustawień otrzymuje nicki graczy albo nazwy ich ról. Może również wykrywać ataki pośrednie, takie jak wybuch bomby, jeśli odpowiednia opcja jest włączona.',
+    description: 'Lookout może obserwować graczy w trakcie rundy (ograniczona liczba użyć). Na następnym spotkaniu dowiaduje się, kto albo jakie role wchodziły w interakcje z obserwowanymi, w zależności od ustawień. Zależnie od ustawień widzi też ataki pośrednie, takie jak podpalenie czy trucizna, a obserwacje resetują się co rundę albo zostają.',
     settings: {
         ...probabilityOfAppearing(0),
         'Watch Cooldown': {

@@ -20,7 +20,7 @@ export const MiraAltruist: Role = {
     color: '#660000',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Altruist.png',
-    description: 'Altruist może wskrzeszać martwych graczy na jeden z trzech sposobów (w zależności od ustawień). Podczas tej akcji zabójcy są ostrzegani i poznają lokalizację Altruista oraz wskrzeszonych graczy.',
+    description: 'Altruist wskrzesza martwych graczy stojących przy ciałach; samo wskrzeszanie trwa kilka sekund, a liczba użyć jest ograniczona. W zależności od ustawień wskrzesza jedno najbliższe ciało i ginie, grupę ciał i ginie albo grupę ciał i przeżywa, a zabójcy mogą dostać ostrzeżenie na początku i na końcu wskrzeszania.',
     settings: {
         ...probabilityOfAppearing(0),
         'Revive Type': {

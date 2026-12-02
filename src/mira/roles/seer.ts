@@ -28,7 +28,7 @@ export const MiraSeer: Role = {
     color: '#FFCC80',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Seer.png',
-    description: 'Seer potrafi porównywać graczy i wykrywać, czy dwóch graczy należy do jednego sojuszu, używając zdolności Intuit, Gaze. Jeżeli odpowiednia opcja jest wyłączona, Seer ma zdolność Reveal po użyciu której, nick sprawdzanego gracza zmienia kolor na Zielony lub Czerwony. Znaczenie tych kolorów jest zależne od ustawień, z tym że nicki impostorów zawsze są czerwone.',
+    description: 'Seer porównuje graczy: zdolnościami Intuit i Gaze wybiera dwóch graczy i dowiaduje się, czy są sojusznikami, czy wrogami. W zależności od ustawień zamiast tego używa Reveal, po którym nick sprawdzanego gracza robi się zielony lub czerwony, a znaczenie kolorów zależy od ustawień. Liczba użyć jest ograniczona, a w zależności od ustawień może użyć zdolności więcej niż raz na rundę.',
     settings: {
         ...probabilityOfAppearing(0),
         'Compare Players Instead of Checking Alignments': {

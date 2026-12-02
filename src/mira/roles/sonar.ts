@@ -20,7 +20,7 @@ export const MiraSonar: Role = {
     color: '#4ECF88',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Sonar.png',
-    description: 'Sonar może oznaczać graczy i śledzić ich pozycję za pomocą strzałek aktualizowanych w interwałach, co pomaga wykrywać podejrzane ruchy.',
+    description: 'Sonar może oznaczać graczy zdolnością Track (ograniczona liczba użyć) i widzi kolorowy wskaźnik ich pozycji (domyślnie pulsujący, w ustawieniach lokalnych także strzałki), odświeżany co kilka sekund. Wskaźnik znika, gdy oznaczony gracz zginie (w zależności od ustawień z dźwiękiem), a oznaczenia mogą się resetować po każdej rundzie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Track Cooldown': {

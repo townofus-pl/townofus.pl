@@ -24,7 +24,7 @@ export const MiraSentry: Role = {
     color: '#6496C8',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Sentry.png',
-    description: 'Sentry może stawiać dodatkowe kamery na mapie, a następnie oglądać je z Security lub przez przenośne kamery.',
+    description: 'Sentry stawia dodatkowe kamery w miejscu, w którym stoi (Deploy), a obraz z nich można oglądać w Security. Kamery pojawiają się od razu albo dopiero po spotkaniu, działają określoną liczbę rund, a ich liczba jest ograniczona; kolejne dostaje za zadania. W zależności od ustawień ma też przenośne kamery z baterią (View), które pozwalają oglądać obraz z dowolnego miejsca.',
     settings: {
         ...probabilityOfAppearing(0),
         'Placement Cooldown': {

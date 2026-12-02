@@ -24,7 +24,7 @@ export const MiraHunter: Role = {
     color: '#29AB87',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Hunter.png',
-    description: "Hunter może śledzić graczy i dostaje zielony sygnał, gdy śledzony użyje jakiejkolwiek zdolności (nick tego gracza zrobi się czarny). Hunter ma wtedy możliwość zabicia gracza w dowolnym momencie gry, bez żadnych konsekwencji, jeśli zabije on Crewmate'a (pod warunkiem, że nie jest on aktywowanym Veteranem).",
+    description: 'Hunter może śledzić gracza zdolnością Stalk (śledzenie trwa ograniczony czas, liczba użyć jest ograniczona, a kolejne można dostać za zadania w zależności od ustawień). Jeśli śledzony użyje zdolności (w zależności od ustawień dowolnej albo tylko takiej, która wymaga interakcji), trafia na listę złapanych, a Hunter może zabijać tylko złapanych graczy. W zależności od ustawień Hunter odchodzi w niesławie po spotkaniu, jeśli zabije Crewmate’a złapanego w tej samej rundzie, a po wyrzuceniu zabija ostatniego gracza, który na niego zagłosował.',
     settings: {
         ...probabilityOfAppearing(0),
         'Hunter Kill Cooldown': {
