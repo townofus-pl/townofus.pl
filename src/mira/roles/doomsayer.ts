@@ -24,7 +24,7 @@ export const MiraDoomsayer: Role = {
     color: '#00FF80',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Doomsayer.png',
-    description: 'Doomsayer wygrywa po poprawnym odgadnięciu wymaganej liczby ról graczy podczas spotkań. Błędne zgadnięcie go nie zabija. Jeśli odpowiednia opcja jest włączona, może obserwować graczy, aby na następnym spotkaniu otrzymać wskazówkę zawężającą listę ich możliwych ról. Zależnie od ustawień wszystkie poprawne zgadnięcia mogą być wymagane podczas jednego spotkania.',
+    description: 'Doomsayer wygrywa, poprawnie zgadując role wymaganej liczby graczy na spotkaniach (domyślnie 3, a gdy żyje mniej niż 3 innych graczy: 2); trafiony gracz ginie, a błędne zgadnięcie nie zabija Doomsayera. W zależności od ustawień wszystkie zgadnięcia muszą paść w jednym spotkaniu i wszystkie być trafne (inaczej nikt nie ginie), a Observe daje na następnym spotkaniu wskazówkę o roli wybranego gracza. Po wygranej w zależności od ustawień kończy grę, odchodzi z niej albo nic się nie dzieje. Domyślnie żywy Doomsayer wstrzymuje koniec gry; gdy nie ma już kogo zgadywać albo wykonał wszystkie zgadnięcia (w trybie zgadywania po kolei), po następnym spotkaniu zostaje wyrzucony.',
     settings: {
         ...probabilityOfAppearing(0),
         'Observe Cooldown': {

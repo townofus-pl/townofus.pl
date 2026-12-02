@@ -20,7 +20,7 @@ export const MiraAmnesiac: Role = {
     color: '#80B3FF',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Amnesiac.png',
-    description: 'Amnesiac nie ma własnego warunku zwycięstwa ani zadań. Może odnaleźć martwe ciało i przypomnieć sobie rolę zmarłego gracza, przejmując jej umiejętności oraz warunek zwycięstwa. Jeśli jest to rola unikatowa, otrzymuje zamiast niej podstawową rolę danej frakcji. Zależnie od ustawień może widzieć strzałki wskazujące martwe ciała.',
+    description: 'Amnesiac nie ma własnego warunku zwycięstwa: używa Remember przy martwym ciele, aby przejąć rolę zmarłego gracza wraz z jej warunkiem zwycięstwa. Jeśli po przejęciu rola osiąga swój limit liczby graczy (np. jest unikatowa; nie dotyczy Vampire), zmarły dostaje w zamian podstawową rolę swojej frakcji (Crewmate, Impostor, a neutralny: Mercenary). W zależności od ustawień Amnesiac widzi strzałki do martwych ciał oraz dziedziczy modyfikator zmarłego i zdolność Assassin (Impostor i Neutral Killing).',
     settings: {
         ...probabilityOfAppearing(0),
         'Inherit Faction Modifiers': {

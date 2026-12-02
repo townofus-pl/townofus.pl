@@ -13,6 +13,10 @@ export const MiraJesterAbilities = {
         name: 'Haunt (Nawiedź)',
         icon: '/images/mira/abilities/JesterHauntButton.png',
     },
+    Poke: {
+        name: 'Poke (Szturchnij)',
+        icon: '/images/mira/abilities/JesterPokeButton.png',
+    },
 };
 
 export const MiraJester: Role = {
@@ -24,7 +28,7 @@ export const MiraJester: Role = {
     color: '#FFBFCC',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Jester.png',
-    description: 'Jester wygrywa, jeśli zostanie wyrzucony na spotkaniu. Jeżeli ustawiono odpowiednią opcję: Po wygranej Jester może zabić jedną z osób, które na niego zagłosowały.',
+    description: 'Jester wygrywa, jeśli zostanie wyrzucony na spotkaniu. Po wygranej w zależności od ustawień gra się kończy, albo Jester odchodzi i może zdolnością Haunt zabić jednego z graczy, którzy na niego głosowali, albo nic się nie dzieje. W zależności od ustawień może też używać wentylacji, wywoływać spotkania awaryjne i używać Poke, które wywołuje interakcję z wybranym graczem i uruchamia reakcje niektórych ról.',
     settings: {
         ...probabilityOfAppearing(0),
         'Can Use Button': {
@@ -77,6 +81,6 @@ export const MiraJester: Role = {
             type: SettingTypes.Boolean,
         },
     },
-    abilities: [MiraJesterAbilities.Vent, MiraJesterAbilities.Haunt],
+    abilities: [MiraJesterAbilities.Vent, MiraJesterAbilities.Haunt, MiraJesterAbilities.Poke],
 };
 

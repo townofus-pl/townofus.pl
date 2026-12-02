@@ -24,7 +24,7 @@ export const MiraInquisitor: Role = {
     color: '#D94291',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Inquisitor.png',
-    description: 'Inquisitor otrzymuje listę heretyckich ról i wygrywa, gdy wymagana liczba jego celów zostanie wyeliminowana. Podczas spotkań może używać Inquire, aby sprawdzać, czy wybrany gracz jest heretykiem. Może też sam zabijać zdolnością Vanquish, ale zabicie osoby, która nie jest heretykiem, odbiera mu tę możliwość do końca gry. Heretycy nie muszą zginąć z jego ręki.',
+    description: 'Inquisitor dostaje listę 3-5 heretyków (liczba zależy od ustawień) i widzi ich role. Gdy wszyscy heretycy nie żyją, Inquisitor wygrywa i po następnym spotkaniu odchodzi z gry. Inquire (jeśli włączone) oznacza gracza, a na następnym spotkaniu Inquisitor dowiaduje się, czy jest heretykiem; Vanquish zabija gracza, ale zabicie nie-heretyka odbiera tę zdolność do końca gry. Wygrywa też, gdy zostanie jedynym żywym graczem. W zależności od ustawień (domyślnie włączone) wstrzymuje koniec gry, gdy żyje najwyżej 3 graczy, nie wszyscy heretycy nie żyją, a on może jeszcze używać Vanquish.',
     settings: {
         ...probabilityOfAppearing(0),
         'Vanquish Cooldown': {
