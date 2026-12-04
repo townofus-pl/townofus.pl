@@ -29,11 +29,7 @@ export const MiraArsonist: Role = {
     team: Teams.Neutral,
     icon: '/images/mira/roles/Arsonist.png',
     "description": (<>
-        <p>Arsonist wygrywa jako ostatni zabójca. Ma dwie zdolności:</p>
-        <ul className="list-disc list-inside">
-            <li>Polewanie innych graczy benzyną,</li>
-            <li>Zapalanie polanych graczy w pobliżu (Legacy mode: zapala wszystkich polanych graczy podchodząc do dowolnego polanego).</li>
-        </ul>
+        <p>Arsonist wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Douse polewa graczy benzyną, a Ignite zabija polanych graczy.</p>
         </>),    
         settings: {
         ...probabilityOfAppearing(0),

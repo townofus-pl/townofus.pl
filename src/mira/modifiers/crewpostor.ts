@@ -14,7 +14,7 @@ export const MiraCrewpostor: Modifier = {
     color: '#00B7FF',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Crewpostor.png',
-    description: 'Crewpostor jest modyfikatorem sojuszu załogi i zmusza gracza do pracy na rzecz frakcji Impostorów.',
+    description: 'Crewmate, który pracuje dla Impostorów i wygrywa tylko razem z nimi. Nie robisz zadań. Gdy zginą wszyscy Impostorzy, a ty żyjesz, stajesz się Traitorem. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Crewpostor Replaces a Real Impostor': {

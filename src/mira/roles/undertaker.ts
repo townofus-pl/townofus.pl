@@ -25,7 +25,7 @@ export const MiraUndertaker: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Undertaker.png',
-    description: 'Undertaker może przeciągać martwe ciała po mapie i upuszczać je gdzie indziej, aby utrudnić ich zgłoszenie.',
+    description: 'Undertaker może chwycić martwe ciało, przeciągać je po mapie i upuścić w innym miejscu, aby utrudnić jego znalezienie, ale przeciągane ciało nadal można zgłosić. Podczas przeciągania porusza się wolniej. Ciało zostaje upuszczone na początku spotkania.',
     settings: {
         ...probabilityOfAppearing(0),
         'Drag Cooldown': {

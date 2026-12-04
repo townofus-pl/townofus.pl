@@ -14,7 +14,7 @@ export const MiraImmovable: Modifier = {
     color: '#e6e6cc',
     team: Teams.All,
     icon: '/images/mira/modifiers/Immovable.png',
-    description: 'Nie możesz zostać przeteleportowany na spotkanie i nie działają na Ciebie teleporty ani disperse.',
+    description: 'Po spotkaniu wracasz dokładnie w to miejsce, w którym stałeś. Disperser i Transporter nie mogą cię przenieść. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

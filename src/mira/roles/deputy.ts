@@ -24,7 +24,7 @@ export const MiraDeputy: Role = {
     color: '#FFCC00',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Deputy.png',
-    description: 'Deputy może oznaczyć gracza zdolnością Camp. Gdy oznaczony gracz zginie, Deputy dostaje czerwony alert. Na kolejnym spotkaniu może spróbować zastrzelić zabójcę oznaczonego gracza.',
+    description: 'Deputy może oznaczyć gracza zdolnością Camp (raz na rundę, oznaczenie znika po spotkaniu). Gdy ktoś zabije oznaczonego gracza, Deputy dostaje alert, a na następnym spotkaniu może raz strzelić do podejrzewanego zabójcy: trafienie go zabija, pudło nie ma konsekwencji.',
     settings: {
         ...probabilityOfAppearing(0),
         'Warn Killer Upon Killing Camped Target': {

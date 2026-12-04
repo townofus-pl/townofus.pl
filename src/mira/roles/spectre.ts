@@ -20,7 +20,7 @@ export const MiraSpectre: Role = {
     color: '#662961',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Spectre.png',
-    description: 'Po śmierci roli neutralnej gracz może odrodzić się jako Spectre i wygrać przez ukończenie zadań bez złapania. Jeżeli ustawiono odpowiednią opcję: Po wygranej Spectre może zabić wybranego gracza.',
+    description: 'Spectre to rola pośmiertna: po śmierci gracza z roli neutralnej, który nie wygrał (i nie został właśnie wyrzucony), może on wrócić jako Spectre. Wygrywa, gdy wykona wszystkie zadania, zanim żywy gracz go kliknie (kliknąć można go dopiero, gdy zostanie mu niewiele zadań). Wygrana liczy się od razu po ukończeniu zadań.',
     settings: {
         ...probabilityOfAppearing(0),
         'Tasks Left Before Clickable': {

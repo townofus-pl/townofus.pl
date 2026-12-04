@@ -20,7 +20,7 @@ export const MiraPlaguebearer: Role = {
     color: '#E6FFB3',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Plaguebearer.png',
-    description: 'Plaguebearer musi zarazić wszystkich pozostałych żywych graczy, aby przemienić się w Pestilence i wygrać jako ostatni zabójca. Może zarażać wybrane osoby zdolnością Infect. Infekcja rozprzestrzenia się również przez interakcje między graczami, w tym zgłaszanie zarażonych ciał.',
+    description: 'Plaguebearer nie zabija: zaraża graczy zdolnością Infect, a infekcja rozprzestrzenia się też przez interakcje między graczami, w tym zgłaszanie zarażonych ciał. Gdy zarazi wszystkich pozostałych żywych graczy, zmienia się w Pestilence i dopiero wtedy zabija. Wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą).',
     settings: {
         ...probabilityOfAppearing(0),
         'Instant Pestilence Chance': {

@@ -20,7 +20,7 @@ export const MiraFairy: Role = {
     color: '#B3FFFF',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Fairy.png',
-    description: 'Fairy musi chronić swój cel przed śmiercią lub wyrzuceniem i wygrywa, jeśli cel wygra.',
+    description: 'Fairy dostaje losowy cel (nie Neutral Evil ani Neutral Outlier) i wygrywa, jeśli jej cel wygra. Zdolnością Protect na krótko chroni cel przed zabiciem. Jeśli cel zginie lub zostanie wyrzucony, Fairy zmienia rolę.',
     settings: {
         ...probabilityOfAppearing(0),
         'Protect Cooldown': {

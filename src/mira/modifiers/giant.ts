@@ -14,7 +14,7 @@ export const MiraGiant: Modifier = {
     color: '#ffb34d',
     team: Teams.All,
     icon: '/images/mira/modifiers/Giant.png',
-    description: 'Jesteś większy niż zwykli gracze i poruszasz się wolniej.',
+    description: 'Jesteś większy niż zwykli gracze i poruszasz się wolniej. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Giant Speed': {

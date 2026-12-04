@@ -24,7 +24,7 @@ export const MiraVampire: Role = {
     color: '#A32929',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Vampire.png',
-    description: 'Vampire wygrywa jako ostatni zabójca lub ostatnia drużyna. Może gryźć graczy, by ich konwertować albo zabijać.',
+    description: 'Vampire wygrywa razem z drugim Vampire (jeśli taki jest), gdy są jedynymi żywymi zabójcami i nie jest ich mniej niż pozostałych graczy (Neutral Benign się nie liczą). Bite zamienia gracza w Vampire, o ile żyje mniej niż 2 Vampire i cel można skonwertować (nie Impostor ani Neutral Killing); w pozostałych przypadkach Bite zabija.',
     settings: {
         ...probabilityOfAppearing(0),
         'Bite Cooldown': {

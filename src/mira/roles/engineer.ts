@@ -24,7 +24,7 @@ export const MiraEngineer: Role = {
     color: '#FFA60A',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Engineer.png',
-    description: 'Engineer może korzystać z wentów oraz zdalnie naprawiać aktywne sabotaże.',
+    description: 'Engineer może korzystać z wentów oraz zdalnie naprawiać aktywny sabotaż (reaktor, tlen, komunikację, światła) z dowolnego miejsca mapy.',
     settings: {
         ...probabilityOfAppearing(0),
         'Vent Uses Per Game': {

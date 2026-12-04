@@ -14,7 +14,7 @@ export const MiraTaskmaster: Modifier = {
     color: '#93D2EF',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Taskmaster.png',
-    description: 'Na początku każdej rundy Taskmaster automatycznie kończy jedno zadanie.',
+    description: 'Po każdym spotkaniu automatycznie kończysz jedno losowe zadanie. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

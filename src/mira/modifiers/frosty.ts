@@ -14,7 +14,7 @@ export const MiraFrosty: Modifier = {
     color: '#99ffff',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Frosty.png',
-    description: 'Po śmierci Frosty zabójca zostaje spowolniony.',
+    description: 'Gdy zostaniesz zabity, zabójca zostaje spowolniony, a jego prędkość stopniowo wraca do normy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Chill Duration': {

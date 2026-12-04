@@ -25,7 +25,7 @@ export const MiraHypnotist: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Hypnotist.png',
-    description: 'Hypnotist może hipnotyzować graczy, a podczas spotkania aktywować Masową histerię, by wywołać różne efekty wizualne w następnej rundzie.',
+    description: 'Hypnotist może zahipnotyzować pobliskiego gracza (nie Impostora), każdego tylko raz. Podczas spotkania może uwolnić Mass Hysteria: od następnej rundy zahipnotyzowani widzą innych graczy w losowo zmienionej postaci (m.in. kamuflaż, morf, niewidzialność lub inny kształt ciała), w każdej kolejnej rundzie aż do spotkania, dopóki Hypnotist żyje, a po użyciu histerii nie można już nikogo hipnotyzować.',
     settings: {
         ...probabilityOfAppearing(0),
         'Hypnotise Cooldown': {

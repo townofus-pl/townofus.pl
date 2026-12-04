@@ -14,7 +14,7 @@ export const MiraUnderdog: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/Underdog.png',
-    description: 'Masz niższy kill cooldown, gdy grasz solo lub Twój teammate nie żyje.',
+    description: 'Impostor z krótszym kill cooldownem, gdy jest ostatnim żywym Impostorem. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Cooldown Bonus': {

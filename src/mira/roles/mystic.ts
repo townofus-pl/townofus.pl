@@ -14,7 +14,7 @@ export const MiraMystic: Role = {
     color: '#4D99E6',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Mystic.png',
-    description: 'Mystic otrzymuje sygnał, gdy ktoś zginie: niebieski błysk oraz strzałkę wskazującą kierunek śmierci.',
+    description: 'Mystic dostaje niebieski błysk, gdy ktoś zostanie zabity, oraz strzałkę wskazującą miejsce śmierci.',
     settings: {
         ...probabilityOfAppearing(0),
         'Dead Body Arrow Duration': {

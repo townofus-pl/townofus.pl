@@ -14,7 +14,7 @@ export const MiraScientist: Modifier = {
     color: '#00C365',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Scientist.png',
-    description: 'Scientist ma dostęp do Vitals zawsze i wszędzie, z limitem baterii.',
+    description: 'Możesz sprawdzać Vitals z dowolnego miejsca, dopóki masz ładunek baterii. Domyślnie nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Move With Vitals': {

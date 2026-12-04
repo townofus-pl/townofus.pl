@@ -14,7 +14,7 @@ export const MiraDoubleShot: Modifier = {
     color: '#7e708f',
     team: Teams.Assailant,
     icon: '/images/mira/modifiers/DoubleShot.png',
-    description: 'Dostajesz drugą próbę, gdy chybisz strzał na spotkaniu.',
+    description: 'Assassin dostaje drugą szansę: pierwsza błędna próba zgadnięcia na spotkaniu nie kończy się jego śmiercią. Dostają go tylko Impostorzy i Neutral Killers z Assassinem. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

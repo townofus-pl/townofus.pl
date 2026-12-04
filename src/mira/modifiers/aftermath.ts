@@ -14,7 +14,7 @@ export const MiraAftermath: Modifier = {
     color: '#A6FFA6',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Aftermath.png',
-    description: 'Po śmierci Aftermath zabójca zostaje zmuszony do użycia swoich umiejętności, celując w ciało albo siebie.',
+    description: 'Gdy zostaniesz zabity, zabójca jest zmuszony natychmiast użyć jednej ze swoich gotowych zdolności (nie każda zdolność się do tego nadaje). Jeśli zdolność wymaga celu, celem jest twoje ciało albo sam zabójca. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

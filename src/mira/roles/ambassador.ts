@@ -21,7 +21,7 @@ export const MiraAmbassador: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Ambassador.png',
-    description: 'Ambassador podczas spotkania wybiera siebie lub innego Impostora do przeszkolenia, a zmiana roli następuje na początku następnej rundy. Role Concealing i Support mogą zmieniać się w inne dostępne role z tych dwóch kategorii, a role Killing i Power mogą zmieniać się w dostępne role Impostorów poza kategorią Power. Ambassador lub wybrany gracz musi mieć wymaganą w ustawieniach liczbę zabójstw. Dostępność przeszkolenia zależy też od numeru rundy, limitu użyć i przerwy między przeszkoleniami. Każdego gracza można przeszkolić tylko raz. Zależnie od ustawień gracz musi zaakceptować proponowaną zmianę.',
+    description: 'Ambassador może podczas spotkania wybrać siebie lub innego Impostora do przeszkolenia w inną rolę, a zmiana następuje na początku następnej rundy. Role Killing i Power mogą stać się dowolną dostępną rolą poza Power, a role Concealing i Support tylko rolami Concealing lub Support; roli, którą ma już inny Impostor, nie da się wybrać, a każdego gracza można przeszkolić tylko raz.',
     settings: {
         ...probabilityOfAppearing(0),
         'Max Retrains Available': {

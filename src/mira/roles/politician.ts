@@ -24,7 +24,7 @@ export const MiraPolitician: Role = {
     color: '#660099',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Politician.png',
-    description: "Politician musi skutecznie prowadzić kampanię pośród przynajmniej połowy Crewmate'ów, aby ujawnić się jako Mayor.",
+    description: 'Politician prowadzi kampanię zdolnością Campaign, oznaczając wybranych graczy; liczą się tylko oznaczeni żywi Crewmate’ci. Na spotkaniu może się ujawnić jako Mayor, jeśli kampanią objął co najmniej połowę żywych Crewmate’ów (albo nie ma już innych). Nieudane ujawnienie nic nie daje.',
     settings: {
         ...probabilityOfAppearing(0),
         'Campaign Cooldown': {

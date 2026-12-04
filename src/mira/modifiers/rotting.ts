@@ -14,7 +14,7 @@ export const MiraRotting: Modifier = {
     color: '#A97F68',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Rotting.png',
-    description: 'Po ustawionym czasie ciało gracza znika, przez co nie da się go zgłosić.',
+    description: 'Po pewnym czasie od twojej śmierci ciało rozpuszcza się i znika, więc nie da się go już zgłosić. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Rot Delay': {
