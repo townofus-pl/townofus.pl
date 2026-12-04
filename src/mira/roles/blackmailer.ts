@@ -21,7 +21,7 @@ export const MiraBlackmailer: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Blackmailer.png',
-    description: 'Blackmailer może zaszantażować gracza, który w następnym spotkaniu nie może pisać na czacie. Dopóki liczba żywych graczy przekracza próg z ustawień, zaszantażony nie może też głosować i po pewnym czasie jego głos zamienia się w automatyczne pominięcie. Naraz szantażowany jest jeden gracz, a w zależności od ustawień ten sam gracz może być wybrany dwa razy z rzędu, szantaż widzi tylko cel i Blackmailer, a Blackmailer może zabijać razem z drużyną.',
+    description: 'Blackmailer może zaszantażować gracza, który w następnym spotkaniu nie może pisać na czacie. Przy dużej liczbie żywych graczy zaszantażony nie może też głosować i po pewnym czasie jego głos zamienia się w automatyczne pominięcie. Naraz szantażowany jest jeden gracz.',
     settings: {
         ...probabilityOfAppearing(0),
         'Number Of Blackmail Uses Per Game': {

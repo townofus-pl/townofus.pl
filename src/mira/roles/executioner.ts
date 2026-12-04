@@ -20,7 +20,7 @@ export const MiraExecutioner: Role = {
     color: '#633B1F',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Executioner.png',
-    description: 'Executioner dostaje na początku gry losowy cel spośród Crewmates (bez ról Crewmate Power i Vigilante) i wygrywa, gdy ten cel zostanie wyrzucony na spotkaniu. Jeśli cel zginie w inny sposób, Executioner zmienia rolę (w zależności od ustawień: Jester, Survivor, Amnesiac, Mercenary lub Crewmate). Po wygranej w zależności od ustawień kończy grę albo odchodzi z gry, a przy ustawieniu Torments może zdolnością Torment zabić jednego z graczy, którzy głosowali na jego cel.',
+    description: 'Executioner dostaje na początku gry losowy cel spośród Crewmates (bez ról Crewmate Power i Vigilante) i wygrywa, gdy ten cel zostanie wyrzucony na spotkaniu. Jeśli cel zginie w inny sposób, Executioner zmienia rolę.',
     settings: {
         ...probabilityOfAppearing(0),
         'On Target Death. Executioner Becomes': {

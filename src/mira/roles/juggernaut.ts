@@ -24,7 +24,7 @@ export const MiraJuggernaut: Role = {
     color: '#8C004D',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Juggernaut.png',
-    description: 'Juggernaut wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Każde zabójstwo skraca jego cooldown zabijania o stałą wartość z ustawień, więc im więcej zabije, tym szybciej zabija. W zależności od ustawień może używać wentylacji.',
+    description: 'Juggernaut wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Każde zabójstwo skraca jego cooldown zabijania, więc im więcej zabije, tym szybciej zabija.',
     settings: {
         ...probabilityOfAppearing(0),
         'Initial Kill Cooldown': {

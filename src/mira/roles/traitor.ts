@@ -21,7 +21,7 @@ export const MiraTraitor: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Traitor.png',
-    description: 'Jeśli po spotkaniu nie ma już żywych Impostorów, jeden wybrany wcześniej w tajemnicy Crewmate staje się Traitorem i gra dla Impostorów, o ile spełnione są warunki z ustawień (m.in. minimalna liczba żywych graczy, brak żywych Neutral Killing). Rolą Traitora nie może zostać m.in. Mayor, Jailor, Politician, Swapper ani Snitch. Traitor może zmienić rolę (Change Role) na jedną z trzech zaproponowanych ról Impostora lub wylosowaną i w zależności od ustawień dostaje zdolność Assassina. Traitora można zgadnąć tylko wtedy, gdy rola Traitor lub modyfikator Crewpostor jest włączona w ustawieniach.',
+    description: 'Jeśli po spotkaniu nie ma już żywych Impostorów, jeden wybrany wcześniej w tajemnicy Crewmate staje się Traitorem i gra dla Impostorów. Rolą Traitora nie może zostać m.in. Mayor, Jailor, Politician, Swapper ani Snitch. Traitor może zmienić rolę (Change Role) na jedną z trzech zaproponowanych ról Impostora lub wylosowaną.',
     settings: {
         ...probabilityOfAppearing(0),
         'Minimum People Alive When Traitor Can Spawn': {

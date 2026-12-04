@@ -20,7 +20,7 @@ export const MiraSpy: Role = {
     color: '#CCA3CC',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Spy.png',
-    description: 'Spy widzi na tablicy Admin dokładne kolory graczy w każdym pokoju, a nie tylko ich liczbę. W zależności od ustawień ma też przenośny Admin z baterią ładowaną co rundę i za wykonane zadania, a ciała na Admin widzą tylko wybrane osoby.',
+    description: 'Spy widzi na tablicy Admin dokładne kolory graczy w każdym pokoju, a nie tylko ich liczbę.',
     settings: {
         ...probabilityOfAppearing(0),
         'Who Sees Bodies On Admin': {

@@ -21,7 +21,7 @@ export const MiraMiner: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Miner.png',
-    description: 'Miner może postawić nową wentylację w miejscu, w którym stoi. Wentylacje Minera nie łączą się z wentylacjami z mapy, tylko ze sobą nawzajem, tworząc osobny łańcuch. W zależności od ustawień nowa wentylacja pojawia się dla wszystkich po krótkim opóźnieniu albo dopiero po pierwszym użyciu, a liczba wentylacji może być ograniczona.',
+    description: 'Miner może postawić nową wentylację w miejscu, w którym stoi. Wentylacje Minera nie łączą się z wentylacjami z mapy, tylko ze sobą nawzajem, tworząc osobny łańcuch.',
     settings: {
         ...probabilityOfAppearing(0),
         'Number Of Miner Vents Per Game': {

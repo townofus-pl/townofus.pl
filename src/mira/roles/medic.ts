@@ -20,7 +20,7 @@ export const MiraMedic: Role = {
     color: '#006400',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Medic.png',
-    description: 'Medic daje wybranemu graczowi tarczę, która chroni go przed zabiciem; tarcza znika po śmierci Medica. W zależności od ustawień tarcza pęka przy próbie zabójstwa, Medic może przenieść ją na kogoś innego w kolejnej rundzie (ograniczona liczba razy), a wybrane osoby dostają błysk przy próbie ataku. Po szybkim zgłoszeniu ciała Medic może dostać raport z nickiem zabójcy albo informacją, czy jego kolor jest jasny, czy ciemny.',
+    description: 'Medic daje wybranemu graczowi tarczę, która chroni go przed zabiciem; tarcza znika po śmierci Medica.',
     settings: {
         ...probabilityOfAppearing(0),
         'Show Shielded Player': {

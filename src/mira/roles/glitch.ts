@@ -32,7 +32,7 @@ export const MiraGlitch: Role = {
     color: '#00FF00',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Glitch.png',
-    description: 'Glitch wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Oprócz zabijania może na chwilę naśladować wygląd innego gracza (Mimic) oraz hackować (Hack): zhakowany gracz od pierwszej próby użycia zdolności nie może przez pewien czas używać żadnych przycisków akcji ani zgłaszać ciał. W zależności od ustawień Glitch może używać wentylacji zawsze, nigdy albo tylko bez Mimica.',
+    description: 'Glitch wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Oprócz zabijania może na chwilę naśladować wygląd innego gracza (Mimic) oraz hackować (Hack): zhakowany gracz od pierwszej próby użycia zdolności nie może przez pewien czas używać żadnych przycisków akcji ani zgłaszać ciał.',
     settings: {
         ...probabilityOfAppearing(0),
         'Kill Cooldown': {

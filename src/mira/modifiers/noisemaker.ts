@@ -14,7 +14,7 @@ export const MiraNoisemaker: Modifier = {
     color: '#E8699D',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Noisemaker.png',
-    description: 'Gdy zostaniesz zabity, wszyscy gracze na kilka sekund (domyślnie 5) widzą strzałkę wskazującą twoje ciało. Host decyduje, czy alert dostają też Impostorzy i Neutral Killers oraz czy wymagane jest istnienie ciała. Można go zgadnąć.',
+    description: 'Gdy zostaniesz zabity, wszyscy gracze na kilka sekund widzą strzałkę wskazującą twoje ciało. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Impostors Alerted': {

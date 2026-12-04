@@ -20,7 +20,7 @@ export const MiraProsecutor: Role = {
     color: '#B38000',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Prosecutor.png',
-    description: 'Prosecutor może na spotkaniu oskarżyć wybranego gracza: wrzuca na niego pięć głosów i ignoruje wszystkie inne, więc cel zostaje wyrzucony. Liczba oskarżeń jest ograniczona, a oskarżenie Crewmate’a kończy się karą zależną od ustawień (wyrzucenie Prosecutora, wyrzucenie celu z utratą użyć albo obu). Widzi też, kto na kogo głosował, nawet przy anonimowych głosach.',
+    description: 'Prosecutor może na spotkaniu oskarżyć wybranego gracza: wrzuca na niego pięć głosów i ignoruje wszystkie inne, więc cel zostaje wyrzucony. Oskarżenie Crewmate’a jest karane. Widzi też, kto na kogo głosował, nawet przy anonimowych głosach.',
     settings: {
         ...probabilityOfAppearing(0),
         'On Wrongful Prosecution': {

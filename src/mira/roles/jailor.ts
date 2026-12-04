@@ -24,7 +24,7 @@ export const MiraJailor: Role = {
     color: '#A6A6A6',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Jailor.png',
-    description: 'Jailor może uwięzić gracza zdolnością Jail (w zależności od ustawień nie tego samego dwa razy z rzędu). Na spotkaniu wszyscy widzą więźnia, uwięziony nie może używać zdolności spotkaniowych, a Jailor rozmawia z nim prywatnie i może go stracić (Execute, ograniczona liczba egzekucji). Egzekucja Crewmate’a odbiera Jailorowi możliwość dalszego więzienia, a Imitator naśladujący Jailora nie może wykonywać egzekucji.',
+    description: 'Jailor może uwięzić gracza zdolnością Jail. Na spotkaniu wszyscy widzą więźnia, uwięziony nie może używać zdolności spotkaniowych, a Jailor rozmawia z nim prywatnie i może go stracić (Execute). Egzekucja Crewmate’a odbiera Jailorowi możliwość dalszego więzienia, a Imitator naśladujący Jailora nie może wykonywać egzekucji.',
     settings: {
         ...probabilityOfAppearing(0),
         'Jail Cooldown': {

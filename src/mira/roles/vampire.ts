@@ -24,7 +24,7 @@ export const MiraVampire: Role = {
     color: '#A32929',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Vampire.png',
-    description: 'Vampire wygrywa razem z drugim Vampire (jeśli taki jest), gdy są jedynymi żywymi zabójcami i nie jest ich mniej niż pozostałych graczy (Neutral Benign się nie liczą). Bite zamienia gracza w Vampire, o ile żyje mniej niż 2 Vampire, nie osiągnięto limitu Vampire w grze (domyślnie 2) i cel można skonwertować (nie Impostor ani Neutral Killing, inni neutralni i Lovers w zależności od ustawień); w pozostałych przypadkach Bite zabija. W zależności od ustawień nowy Vampire może dalej konwertować i dostaje zdolność Assassin.',
+    description: 'Vampire wygrywa razem z drugim Vampire (jeśli taki jest), gdy są jedynymi żywymi zabójcami i nie jest ich mniej niż pozostałych graczy (Neutral Benign się nie liczą). Bite zamienia gracza w Vampire, o ile żyje mniej niż 2 Vampire i cel można skonwertować (nie Impostor ani Neutral Killing); w pozostałych przypadkach Bite zabija.',
     settings: {
         ...probabilityOfAppearing(0),
         'Bite Cooldown': {

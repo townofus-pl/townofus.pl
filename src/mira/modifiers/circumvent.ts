@@ -14,7 +14,7 @@ export const MiraCircumvent: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/Circumvent.png',
-    description: 'Impostor z ograniczoną liczbą wejść do ventów, losowaną z zakresu ustawionego przez hosta. Gdy się skończą, nie możesz już ventować. Można go zgadnąć.',
+    description: 'Impostor z ograniczoną liczbą wejść do ventów. Gdy się skończą, nie możesz już ventować. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

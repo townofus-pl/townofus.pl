@@ -14,7 +14,7 @@ export const MiraSnitch: Role = {
     color: '#D4AF37',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Snitch.png',
-    description: 'Snitch musi ukończyć wszystkie zadania, aby ujawnić Impostorów: dostaje strzałki do nich, a w zależności od ustawień widzi ich nicki na czerwono także na spotkaniach. Gdy zostanie mu określona liczba zadań, Impostorzy dostają strzałkę wskazującą na Snitcha. W zależności od ustawień Snitch widzi też Traitora i Neutralnych zabójców.',
+    description: 'Snitch musi ukończyć wszystkie zadania, aby ujawnić Impostorów: dostaje strzałki do nich. Gdy zostaje mu niewiele zadań, Impostorzy dostają strzałkę wskazującą na Snitcha.',
     settings: {
         ...probabilityOfAppearing(0),
         'Snitch Reveals Neutral Killers': {

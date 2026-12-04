@@ -25,7 +25,7 @@ export const MiraMorphling: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Morphling.png',
-    description: 'Morphling może pobrać próbkę (Sample) pobliskiego gracza, a potem zamienić się w niego (Morph) na czas z ustawień, z możliwością przerwania przemiany wcześniej. Próbka znika po spotkaniu, więc trzeba pobrać ją od nowa. W zależności od ustawień liczba próbek (na grę) i przemian (na rundę) może być ograniczona, a wentylacje są dostępne zawsze, nigdy albo tylko poza przemianą.',
+    description: 'Morphling może pobrać próbkę (Sample) pobliskiego gracza, a potem zamienić się w niego (Morph), z możliwością przerwania przemiany wcześniej. Próbka znika po spotkaniu, więc trzeba pobrać ją od nowa.',
     settings: {
         ...probabilityOfAppearing(0),
         'Samples Per Game': {

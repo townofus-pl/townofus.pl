@@ -24,7 +24,7 @@ export const MiraEngineer: Role = {
     color: '#FFA60A',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Engineer.png',
-    description: 'Engineer może korzystać z wentów (limit użyć, cooldown i czas pobytu zależą od ustawień) oraz zdalnie naprawiać aktywny sabotaż (reaktor, tlen, komunikację, światła) z dowolnego miejsca mapy po krótkim opóźnieniu. Liczba napraw jest ograniczona, a w zależności od ustawień dostaje kolejne za wykonane zadania.',
+    description: 'Engineer może korzystać z wentów oraz zdalnie naprawiać aktywny sabotaż (reaktor, tlen, komunikację, światła) z dowolnego miejsca mapy.',
     settings: {
         ...probabilityOfAppearing(0),
         'Vent Uses Per Game': {

@@ -14,7 +14,7 @@ export const MiraAurial: Role = {
     color: '#B34D99',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Aurial.png',
-    description: 'Aurial czuje, gdy inny gracz w pobliżu użyje zdolności, i przez kilka sekund widzi strzałkę wskazującą miejsce jej użycia. Jeśli gracz był blisko, strzałka ma jego kolor, jeśli trochę dalej, jest biała; zabójstwa nie są wyczuwane.',
+    description: 'Aurial czuje, gdy inny gracz w pobliżu użyje zdolności, i widzi strzałkę wskazującą miejsce jej użycia. Jeśli gracz był blisko, strzałka ma jego kolor, jeśli trochę dalej, jest biała; zabójstwa nie są wyczuwane.',
     settings: {
         ...probabilityOfAppearing(0),
         'Radiate Colour Range': {

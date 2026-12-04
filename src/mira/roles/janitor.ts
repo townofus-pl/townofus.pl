@@ -21,7 +21,7 @@ export const MiraJanitor: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Janitor.png',
-    description: 'Janitor może sprzątać martwe ciała: po krótkim opóźnieniu, w którym musi stać przy ciele, ciało znika i nie można go zgłosić, a na panelu Vitals wygląda zgodnie z ustawieniem hosta (jako brakujące, martwe lub rozłączone). Sprzątanie ma własny cooldown, który w zależności od ustawień łączy się z cooldownem zabijania, i może mieć limit użyć. W zależności od ustawień Janitor może też zabijać razem z drużyną.',
+    description: 'Janitor może sprzątać martwe ciała: po krótkim opóźnieniu, w którym musi stać przy ciele, ciało znika i nie można go zgłosić. Sprzątanie ma własny cooldown.',
     settings: {
         ...probabilityOfAppearing(0),
         'Clean Uses Per Game': {

@@ -24,7 +24,7 @@ export const MiraOracle: Role = {
     color: '#BF00BF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Oracle.png',
-    description: 'Oracle może użyć Confess na graczu: na następnym spotkaniu dostaje trzy nicki, wśród których co najmniej jedna osoba jest zła (które role Neutralne się liczą, zależy od ustawień). Jeśli Oracle zginie, frakcja wyspowiadanego gracza zostaje ujawniona wszystkim z dokładnością zależną od ustawień. Zdolnością Bless chroni gracza przed wyrzuceniem i zabiciem przez zgadnięcie roli podczas spotkania.',
+    description: 'Oracle może użyć Confess na graczu: na następnym spotkaniu dostaje trzy nicki, wśród których co najmniej jedna osoba jest zła. Jeśli Oracle zginie, frakcja wyspowiadanego gracza zostaje ujawniona wszystkim. Zdolnością Bless chroni gracza przed wyrzuceniem i zabiciem przez zgadnięcie roli podczas spotkania.',
     settings: {
         ...probabilityOfAppearing(0),
         'Confess Cooldown': {

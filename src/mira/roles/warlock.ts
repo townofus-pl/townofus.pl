@@ -14,7 +14,7 @@ export const MiraWarlock: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Warlock.png',
-    description: 'Warlock ładuje atak, gdy skończy się cooldown zabijania, a pełne naładowanie (100%) trwa określony w ustawieniach czas, który wydłuża się po każdym zabójstwie w poprzednim ciągu. Zabójstwo przed pełnym naładowaniem jest zwykłym zabójstwem i zeruje ładowanie, a zabójstwo przy 100% uruchamia krótki ciąg, w którym Warlock może zabić kilku graczy bez cooldownu (każdego tylko raz). Ładowanie zeruje się na początku każdej rundy.',
+    description: 'Warlock ładuje atak, gdy skończy się cooldown zabijania, a pełne naładowanie (100%) trwa pewien czas, który wydłuża się po każdym zabójstwie w poprzednim ciągu. Zabójstwo przed pełnym naładowaniem jest zwykłym zabójstwem i zeruje ładowanie, a zabójstwo przy 100% uruchamia krótki ciąg, w którym Warlock może zabić kilku graczy bez cooldownu (każdego tylko raz). Ładowanie zeruje się na początku każdej rundy.',
     settings: {
         ...probabilityOfAppearing(0),
             'Time It Takes To Fully Charge': {

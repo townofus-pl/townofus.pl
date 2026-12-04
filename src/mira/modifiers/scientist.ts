@@ -14,7 +14,7 @@ export const MiraScientist: Modifier = {
     color: '#00C365',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Scientist.png',
-    description: 'Możesz sprawdzać Vitals z dowolnego miejsca, dopóki masz ładunek baterii. Bateria ładuje się z zadań i na początku rundy. Domyślnie nie można go zgadnąć.',
+    description: 'Możesz sprawdzać Vitals z dowolnego miejsca, dopóki masz ładunek baterii. Domyślnie nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Move With Vitals': {

@@ -28,7 +28,7 @@ export const MiraMedusa: Role = {
     color: '#783edc',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Medusa.png',
-    description: 'Medusa wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Petrify zabija ofiarę bez zostawiania ciała i zostawia na mapie posąg, który po pewnym czasie zamienia się w kamień; jeśli nie rozpadnie się przed spotkaniem, zostaje na mapie na stałe, a nie można go zgłosić. W zależności od ustawień Stone Gaze (ograniczona liczba użyć) petryfikuje każdego, kto wejdzie z Medusą w interakcję, ale nie chroni przed próbą zabójstwa.',
+    description: 'Medusa wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Petrify zabija ofiarę bez zostawiania ciała i zostawia na mapie posąg, który po pewnym czasie zamienia się w kamień; jeśli nie rozpadnie się przed spotkaniem, zostaje na mapie na stałe, a nie można go zgłosić.',
     settings: {
         ...probabilityOfAppearing(0),
         'Petrify Cooldown': {

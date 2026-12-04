@@ -34,11 +34,11 @@ export const MiraHerbalist: Role = {
     team: Teams.Impostor,
     icon: '/images/mira/roles/Herbalist.png',
     description: (<>
-        <p>Herbalist przełącza osobnym przyciskiem tryb głównego przycisku: Kill, Expose, Confuse i Protect. Zwykłe zabijanie to tryb Kill z normalnym cooldownem zabijania, a zioła mają wspólny cooldown z ustawień i osobne limity użyć (0 oznacza brak limitu).</p>
+        <p>Herbalist przełącza osobnym przyciskiem tryb głównego przycisku: Kill, Expose, Confuse i Protect. Zwykłe zabijanie to tryb Kill z normalnym cooldownem zabijania.</p>
         <ul className="list-disc list-inside">
             <li>Expose ujawnia rolę pobliskiego gracza spoza Impostorów wszystkim Impostorom.</li>
-            <li>Confuse po krótkim opóźnieniu sprawia, że ofiara przez pewien czas widzi wszystkich graczy w losowo zmienionym wyglądzie i bez nazw, do najbliższego spotkania.</li>
-            <li>Protect chroni pobliskiego gracza, także innego Impostora, przez pewien czas tak jak bariera Clerica.</li>
+            <li>Confuse sprawia, że ofiara widzi wszystkich graczy w losowo zmienionym wyglądzie i bez nazw, do najbliższego spotkania.</li>
+            <li>Protect chroni pobliskiego gracza, także innego Impostora, tak jak bariera Clerica.</li>
         </ul>
     </>),
     settings: {

@@ -20,7 +20,7 @@ export const MiraSwapper: Role = {
     color: '#66E666',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Swapper.png',
-    description: 'Swapper wybiera na spotkaniu dwóch żywych graczy, a na końcu głosowania ich głosy zostają zamienione, więc jeśli pierwszy dostał najwięcej głosów, wyrzucony zostaje drugi. W zależności od ustawień Swapper może wywoływać spotkania przyciskiem awaryjnym.',
+    description: 'Swapper wybiera na spotkaniu dwóch żywych graczy, a na końcu głosowania ich głosy zostają zamienione, więc jeśli pierwszy dostał najwięcej głosów, wyrzucony zostaje drugi.',
     settings: {
         ...probabilityOfAppearing(0),
         'Can Call Button': {

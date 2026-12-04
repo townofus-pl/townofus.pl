@@ -14,7 +14,7 @@ export const MiraMini: Modifier = {
     color: '#ccffe6',
     team: Teams.All,
     icon: '/images/mira/modifiers/Mini.png',
-    description: 'Jesteś mniejszy niż zwykli gracze i poruszasz się szybciej (mnożnik zależy od ustawień hosta). Nie można go zgadnąć.',
+    description: 'Jesteś mniejszy niż zwykli gracze i poruszasz się szybciej. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Mini Speed': {

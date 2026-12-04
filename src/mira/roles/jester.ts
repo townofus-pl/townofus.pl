@@ -28,7 +28,7 @@ export const MiraJester: Role = {
     color: '#FFBFCC',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Jester.png',
-    description: 'Jester wygrywa, jeśli zostanie wyrzucony na spotkaniu. Po wygranej w zależności od ustawień gra się kończy, albo Jester odchodzi i może zdolnością Haunt zabić jednego z graczy, którzy na niego głosowali, albo nic się nie dzieje. W zależności od ustawień może też używać wentylacji, wywoływać spotkania awaryjne i używać Poke, które wywołuje interakcję z wybranym graczem i uruchamia reakcje niektórych ról.',
+    description: 'Jester wygrywa, jeśli zostanie wyrzucony na spotkaniu. Poke wywołuje interakcję z wybranym graczem i uruchamia reakcje niektórych ról.',
     settings: {
         ...probabilityOfAppearing(0),
         'Can Use Button': {

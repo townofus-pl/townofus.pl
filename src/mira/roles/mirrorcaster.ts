@@ -24,7 +24,7 @@ export const MiraMirrorcaster: Role = {
     color: '#90A2C3',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Mirrorcaster.png',
-    description: 'Mirrorcaster nakłada na gracza Magic Mirror (ograniczona liczba i czas działania), który pochłania bezpośredni atak na niego; Mirrorcaster zostaje ostrzeżony i w zależności od ustawień dowiaduje się, kim był napastnik (rola, podgrupa albo frakcja). Pochłonięty atak może uwolnić zdolnością Unleash, zabijając pobliskiego gracza, a niektóre ataki i role ignorują Magic Mirror.',
+    description: 'Mirrorcaster nakłada na gracza Magic Mirror, który pochłania bezpośredni atak na niego; Mirrorcaster zostaje ostrzeżony. Pochłonięty atak może uwolnić zdolnością Unleash, zabijając pobliskiego gracza, a niektóre ataki i role ignorują Magic Mirror.',
     settings: {
         ...probabilityOfAppearing(0),
         'Who Gets Murder Attempt Indicator': {

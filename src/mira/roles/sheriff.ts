@@ -20,7 +20,7 @@ export const MiraSheriff: Role = {
     color: '#FFFF00',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Sheriff.png',
-    description: 'Sheriff może strzelać do podejrzanych graczy i zabija Impostorów oraz te role Neutralne, na które pozwalają ustawienia. Strzał w kogokolwiek innego to misfire: w zależności od ustawień ginie Sheriff, cel, obaj albo nikt, a po misfire Sheriff nie może już strzelać. Domyślnie nie strzela w pierwszej rundzie.',
+    description: 'Sheriff może strzelać do podejrzanych graczy i zabija Impostorów oraz niektóre role Neutralne. Strzał w kogokolwiek innego to misfire, po którym Sheriff nie może już strzelać.',
     settings: {
         ...probabilityOfAppearing(0),
         'Kill Cooldown': {

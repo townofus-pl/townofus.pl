@@ -20,7 +20,7 @@ export const MiraTimeLord: Role = {
     color: '#8789D3',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/TimeLord.png',
-    description: 'Time Lord może cofnąć czas zdolnością Rewind: wszyscy gracze są na chwilę cofani wzdłuż swojej niedawnej trasy. W zależności od ustawień cofają się też wykonane zadania, a ofiary zabójstw z tego okna wracają do życia do następnej rundy albo na stałe. Liczba użyć jest ograniczona, a kolejne można zdobyć za zadania.',
+    description: 'Time Lord może cofnąć czas zdolnością Rewind: wszyscy gracze są na chwilę cofani wzdłuż swojej niedawnej trasy.',
     settings: {
         ...probabilityOfAppearing(0),
         'Rewind Cooldown': {

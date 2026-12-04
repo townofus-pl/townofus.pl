@@ -24,7 +24,7 @@ export const MiraBarkeeper: Role = {
     color: '#e3d477',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Barkeeper.png',
-    description: 'Barkeeper częstuje gracza drinkiem, który po kilku sekundach blokuje jego zdolności (Roleblock); w zależności od ustawień odwraca mu też sterowanie, a po blokadzie gracz ma kaca, w trakcie którego nie da się go zablokować ponownie. Może też rozlać drinka na ziemi: gracz, który w niego wejdzie, jest przyspieszony, jeśli plama jest świeża, albo spowolniony, jeśli zdążyła się zestarzeć, a każda plama działa na gracza tylko raz.',
+    description: 'Barkeeper częstuje gracza drinkiem, który po chwili blokuje jego zdolności (Roleblock); po blokadzie gracz ma kaca, w trakcie którego nie da się go zablokować ponownie. Może też rozlać drinka na ziemi: gracz, który w niego wejdzie, jest przyspieszony, jeśli plama jest świeża, albo spowolniony, jeśli zdążyła się zestarzeć, a każda plama działa na gracza tylko raz.',
     settings: {
         ...probabilityOfAppearing(0),
         'Roleblock Cooldown': {

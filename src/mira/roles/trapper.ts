@@ -20,7 +20,7 @@ export const MiraTrapper: Role = {
     color: '#A7D1B3',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Trapper.png',
-    description: 'Trapper rozstawia pułapki na mapie (Trap, ograniczona liczba, w zależności od ustawień usuwane po każdej rundzie). Gracz, który postoi w pułapce wystarczająco długo, zostaje zarejestrowany, a jeśli złapano ich co najmniej tylu, ile wymagają ustawienia, na następnym spotkaniu Trapper dostaje listę ich ról w losowej kolejności.',
+    description: 'Trapper rozstawia pułapki na mapie (Trap). Gracz, który postoi w pułapce wystarczająco długo, zostaje zarejestrowany, a na następnym spotkaniu Trapper dostaje listę ról złapanych graczy w losowej kolejności.',
     settings: {
         ...probabilityOfAppearing(0),
         'Trap Cooldown': {

@@ -20,7 +20,7 @@ export const MiraMedium: Role = {
     color: '#A680FF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Medium.png',
-    description: 'Medium może na chwilę opuścić ciało zdolnością Mediate: jako duch lata po mapie i widzi duchy martwych graczy, których ciała zostały na mapie (w zależności od ustawień najstarszego, najnowszego, losowego albo wszystkich). Duch Medium staje się po pewnym czasie widoczny dla żywych, a gdy minie czas medytacji, Medium wraca do ciała; można też przerwać medytację wcześniej.',
+    description: 'Medium może na chwilę opuścić ciało zdolnością Mediate: jako duch lata po mapie i widzi duchy martwych graczy, których ciała zostały na mapie. Duch Medium staje się widoczny dla żywych, a gdy minie czas medytacji, Medium wraca do ciała; można też przerwać medytację wcześniej.',
     settings: {
         ...probabilityOfAppearing(0),
         'Mediate Cooldown': {

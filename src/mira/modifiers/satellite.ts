@@ -20,7 +20,7 @@ export const MiraSatellite: Modifier = {
     color: '#99BDD6',
     team: Teams.All,
     icon: '/images/mira/modifiers/Satellite.png',
-    description: 'Możesz nadać sygnał, który pokazuje strzałki do wszystkich ciał na mapie. Liczba użyć jest ograniczona, a domyślnie możesz go użyć raz na rundę. Nie można go zgadnąć.',
+    description: 'Możesz nadać sygnał, który pokazuje strzałki do wszystkich ciał na mapie. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Button Cooldown': {

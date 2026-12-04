@@ -20,7 +20,7 @@ export const MiraButtonBarry: Modifier = {
     color: '#e600ff',
     team: Teams.All,
     icon: '/images/mira/modifiers/ButtonBarry.png',
-    description: 'Możesz zwołać emergency meeting z dowolnego miejsca na mapie, o ile zostały ci jeszcze awaryjne spotkania. Liczba użyć jest ograniczona (ustawia host), a domyślnie nie możesz go użyć w pierwszej rundzie. Nie można go zgadnąć.',
+    description: 'Możesz zwołać emergency meeting z dowolnego miejsca na mapie, o ile zostały ci jeszcze awaryjne spotkania. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Button Cooldown': {

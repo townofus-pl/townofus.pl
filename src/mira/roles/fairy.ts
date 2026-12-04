@@ -20,7 +20,7 @@ export const MiraFairy: Role = {
     color: '#B3FFFF',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Fairy.png',
-    description: 'Fairy dostaje losowy cel (nie Neutral Evil ani Neutral Outlier): z szansą z ustawień (domyślnie 20%) Impostora lub Neutral Killing, a przy 0% zawsze Crewmate. Wygrywa, jeśli jej cel wygra. Zdolnością Protect na krótko (domyślnie 10 s) chroni cel przed zabiciem, ale ma ograniczoną liczbę użyć. Jeśli cel zginie lub zostanie wyrzucony, Fairy zmienia rolę (w zależności od ustawień: domyślnie Amnesiac).',
+    description: 'Fairy dostaje losowy cel (nie Neutral Evil ani Neutral Outlier) i wygrywa, jeśli jej cel wygra. Zdolnością Protect na krótko chroni cel przed zabiciem. Jeśli cel zginie lub zostanie wyrzucony, Fairy zmienia rolę.',
     settings: {
         ...probabilityOfAppearing(0),
         'Protect Cooldown': {

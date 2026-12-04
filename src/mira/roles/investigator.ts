@@ -14,7 +14,7 @@ export const MiraInvestigator: Role = {
     color: '#00B3B3',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Investigator.png',
-    description: 'Investigator widzi ślady stóp innych graczy, więc może śledzić ich ruchy i sprawdzać alibi. Ślady znikają po kilku sekundach, w zależności od ustawień są anonimowe (szare) lub pojawiają się też przy wentach, a ślady Swoopera są niewidoczne.',
+    description: 'Investigator widzi ślady stóp innych graczy, więc może śledzić ich ruchy i sprawdzać alibi. Ślady z czasem znikają, a ślady Swoopera są niewidoczne.',
     settings: {
         ...probabilityOfAppearing(0),
         'Footprints Added Based On': {

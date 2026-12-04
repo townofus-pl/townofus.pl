@@ -20,7 +20,7 @@ export const MiraWarden: Role = {
     color: '#9900FF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Warden.png',
-    description: 'Warden fortyfikuje gracza, a dopóki Warden i fortyfikowany żyją, nikt nie może wejść z fortyfikowanym w interakcję poza spotkaniem. Próba interakcji nie działa, a Warden i atakujący dostają fioletowy błysk. W zależności od ustawień fortyfikację widzi tylko cel, tylko Warden, obaj albo wszyscy.',
+    description: 'Warden fortyfikuje gracza, a dopóki Warden i fortyfikowany żyją, nikt nie może wejść z fortyfikowanym w interakcję poza spotkaniem. Próba interakcji nie działa, a Warden i atakujący dostają fioletowy błysk.',
     settings: {
         ...probabilityOfAppearing(0),
         'Show Fortified Player': {

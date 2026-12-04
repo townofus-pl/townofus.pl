@@ -20,7 +20,7 @@ export const MiraSpyModifier: Modifier = {
     color: '#CCA3CC',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Spy.png',
-    description: 'Na Adminie widzisz nie tylko liczbę osób w pokojach, ale też ich kolory. Domyślnie masz też przenośnego Admina z ograniczoną baterią (host może to wyłączyć). Domyślnie nie można go zgadnąć.',
+    description: 'Na Adminie widzisz nie tylko liczbę osób w pokojach, ale też ich kolory. Domyślnie nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Who Sees Bodies On Admin': {

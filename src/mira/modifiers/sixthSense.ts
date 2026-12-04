@@ -14,7 +14,7 @@ export const MiraSixthSense: Modifier = {
     color: '#d9ff8c',
     team: Teams.All,
     icon: '/images/mira/modifiers/SixthSense.png',
-    description: 'Dostajesz błysk na ekranie, gdy ktoś użyje na Tobie zdolności albo spróbuje Cię zabić. Nie można go zgadnąć.',
+    description: 'Dostajesz błysk na ekranie, gdy ktoś użyje na tobie zdolności albo spróbuje cię zabić. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

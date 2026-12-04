@@ -20,7 +20,7 @@ export const MiraImitator: Role = {
     color: '#B3D94D',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Imitator.png',
-    description: 'Imitator wybiera na spotkaniu martwego gracza i od następnej rundy ma jego rolę; bez wybranego celu pozostaje Imitatorem. Nie może naśladować Mayora, Politiciana, Monarcha ani Time Lorda, a jako Jailor nie wykonuje egzekucji, jako Prosecutor nie oskarża, a jako Vigilante nie ma bezpiecznych strzałów. W zależności od ustawień może też naśladować podstawowego Crewmate’a oraz crewmate’owe odpowiedniki ról Neutralnych i Impostorów.',
+    description: 'Imitator wybiera na spotkaniu martwego gracza i od następnej rundy ma jego rolę; bez wybranego celu pozostaje Imitatorem. Nie może naśladować Mayora, Politiciana, Monarcha ani Time Lorda, a jako Jailor nie wykonuje egzekucji, jako Prosecutor nie oskarża, a jako Vigilante nie ma bezpiecznych strzałów.',
     settings: {
         ...probabilityOfAppearing(0),
         'Imitate Neutral Counterparts': {

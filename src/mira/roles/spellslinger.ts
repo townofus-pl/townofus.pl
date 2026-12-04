@@ -25,7 +25,7 @@ export const MiraSpellslinger: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Spellslinger.png',
-    description: 'Spellslinger może nakładać hexy na graczy spoza Impostorów (Hex), ale liczba hexów jest ograniczona. Gdy wszyscy żywi gracze poza Impostorami są zaklęci, może uruchomić Hex Bombę, która po odliczaniu daje Impostorom zwycięstwo, jeśli Spellslinger wciąż żyje. Bomby nie da się zatrzymać inaczej niż zabijając Spellslingera, a każde spotkanie skraca pozostały czas o wartość z ustawień i ostrzega wszystkich o bombie.',
+    description: 'Spellslinger może nakładać hexy na graczy spoza Impostorów (Hex). Gdy wszyscy żywi gracze poza Impostorami są zaklęci, może uruchomić Hex Bombę, która po odliczaniu daje Impostorom zwycięstwo, jeśli Spellslinger wciąż żyje. Bomby nie da się zatrzymać inaczej niż zabijając Spellslingera, a każde spotkanie skraca pozostały czas i ostrzega wszystkich o bombie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Hex Cooldown': {

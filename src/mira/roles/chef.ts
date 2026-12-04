@@ -24,7 +24,7 @@ export const MiraChef: Role = {
     color: '#DAA267',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Chef.png',
-    description: 'Chef gotuje martwe ciała (Cook, tyle użyć, ile wymaganych posiłków) i podaje je żywym graczom (Serve), każdemu tylko raz. Posiłek z ciała gracza z modyfikatorem Mini, Giant lub Flash zmienia prędkość zjadającego na czas z ustawień (domyślnie 60 s). Po podaniu wymaganej liczby posiłków (domyślnie 3) Chef wygrywa razem z dowolną drużyną, która wygra grę. Dopóki żyje, ma w zapasie posiłki i są jeszcze niepodani gracze, gra się nie kończy.',
+    description: 'Chef gotuje martwe ciała (Cook) i podaje je żywym graczom (Serve), każdemu tylko raz. Posiłek z ciała gracza z modyfikatorem Mini, Giant lub Flash zmienia prędkość zjadającego. Po podaniu wymaganej liczby posiłków Chef wygrywa razem z dowolną drużyną, która wygra grę. Dopóki żyje, ma w zapasie posiłki i są jeszcze niepodani gracze, gra się nie kończy.',
     settings: {
         ...probabilityOfAppearing(0),
         'Cook Cooldown': {

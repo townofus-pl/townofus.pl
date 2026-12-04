@@ -25,7 +25,7 @@ export const MiraEscapist: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Escapist.png',
-    description: 'Escapist może oznaczyć jedno miejsce na mapie (Mark) i teleportować się do niego z dowolnego miejsca (Recall). Oznaczenie zostaje do końca rundy, więc Recall można powtarzać zgodnie z cooldownem i limitem użyć z ustawień, a po spotkaniu trzeba oznaczyć miejsce od nowa.',
+    description: 'Escapist może oznaczyć jedno miejsce na mapie (Mark) i teleportować się do niego z dowolnego miejsca (Recall). Oznaczenie zostaje do końca rundy, więc Recall można powtarzać, a po spotkaniu trzeba oznaczyć miejsce od nowa.',
     settings: {
         ...probabilityOfAppearing(0),
         'Recall Uses Per Game': {
