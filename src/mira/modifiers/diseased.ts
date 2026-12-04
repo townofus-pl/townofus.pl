@@ -14,7 +14,7 @@ export const MiraDiseased: Modifier = {
     color: '#808080',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Diseased.png',
-    description: 'Gdy zostaniesz zabity poza spotkaniem, kill cooldown zabójcy (i cooldowny niektórych jego zdolności) jest mnożony przez wartość ustawioną przez hosta. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Gdy zostaniesz zabity, kill cooldown zabójcy (i cooldowny niektórych jego zdolności) jest mnożony przez wartość ustawioną przez hosta. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Cooldown Multiplier': {

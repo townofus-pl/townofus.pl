@@ -14,7 +14,7 @@ export const MiraTiebreaker: Modifier = {
     color: '#99e699',
     team: Teams.All,
     icon: '/images/mira/modifiers/Tiebreaker.png',
-    description: 'Jeśli głosowanie kończy się remisem, a ty zagłosowałeś, twój głos liczy się dodatkowo, co zwykle rozstrzyga remis. Tego modyfikatora nie da się zgadnąć.',
+    description: 'Jeśli głosowanie kończy się remisem, a ty zagłosowałeś, twój głos liczy się dodatkowo, co zwykle rozstrzyga remis. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

@@ -14,7 +14,7 @@ export const MiraTaskmaster: Modifier = {
     color: '#93D2EF',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Taskmaster.png',
-    description: 'Po każdym spotkaniu automatycznie kończysz jedno losowe zadanie. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Po każdym spotkaniu automatycznie kończysz jedno losowe zadanie. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

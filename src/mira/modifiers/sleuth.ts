@@ -14,7 +14,7 @@ export const MiraSleuth: Modifier = {
     color: '#803333',
     team: Teams.All,
     icon: '/images/mira/modifiers/Sleuth.png',
-    description: 'Widzisz role graczy, których ciała zgłosiłeś. Tego modyfikatora nie da się zgadnąć.',
+    description: 'Widzisz role graczy, których ciała zgłosiłeś. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

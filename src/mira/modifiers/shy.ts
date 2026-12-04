@@ -14,7 +14,7 @@ export const MiraShy: Modifier = {
     color: '#ffb3cc',
     team: Teams.All,
     icon: '/images/mira/modifiers/Shy.png',
-    description: 'Gdy stoisz w miejscu, po chwili stajesz się coraz bardziej przezroczysty, aż do poziomu z ustawień. Ruch przywraca widoczność. Tego modyfikatora nie da się zgadnąć.',
+    description: 'Gdy stoisz w miejscu, po chwili stajesz się coraz bardziej przezroczysty, aż do poziomu z ustawień. Ruch przywraca widoczność. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Transparency Delay': {

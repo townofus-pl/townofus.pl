@@ -14,7 +14,7 @@ export const MiraFrosty: Modifier = {
     color: '#99ffff',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Frosty.png',
-    description: 'Gdy zostaniesz zabity poza spotkaniem, zabójca zostaje spowolniony na czas ustawiony przez hosta (domyślnie 10 s), a jego prędkość stopniowo wraca do normy. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Gdy zostaniesz zabity, zabójca zostaje spowolniony na czas ustawiony przez hosta (domyślnie 10 s), a jego prędkość stopniowo wraca do normy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Chill Duration': {

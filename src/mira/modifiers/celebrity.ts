@@ -14,7 +14,7 @@ export const MiraCelebrity: Modifier = {
     color: '#ff9999',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Celebrity.png',
-    description: 'Gdy zostaniesz zabity poza spotkaniem, na najbliższym spotkaniu pojawia się komunikat i wiadomość w czacie ze szczegółami twojej śmierci: miejscem, czasem i rolą zabójcy. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Gdy zostaniesz zabity, na najbliższym spotkaniu pojawia się komunikat i wiadomość w czacie ze szczegółami twojej śmierci: miejscem, czasem i rolą zabójcy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

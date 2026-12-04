@@ -14,7 +14,7 @@ export const MiraRadar: Modifier = {
     color: '#ff0080',
     team: Teams.All,
     icon: '/images/mira/modifiers/Radar.png',
-    description: 'Dostajesz strzałkę wskazującą najbliższego żywego gracza. Tego modyfikatora nie da się zgadnąć.',
+    description: 'Dostajesz strzałkę wskazującą najbliższego żywego gracza. Nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

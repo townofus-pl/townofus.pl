@@ -14,7 +14,7 @@ export const MiraAftermath: Modifier = {
     color: '#A6FFA6',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Aftermath.png',
-    description: 'Gdy zostaniesz zabity poza spotkaniem, zabójca jest zmuszony natychmiast użyć jednej ze swoich gotowych zdolności (nie każda zdolność się do tego nadaje). Jeśli zdolność wymaga celu, celem jest twoje ciało albo sam zabójca. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Gdy zostaniesz zabity, zabójca jest zmuszony natychmiast użyć jednej ze swoich gotowych zdolności (nie każda zdolność się do tego nadaje). Jeśli zdolność wymaga celu, celem jest twoje ciało albo sam zabójca. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

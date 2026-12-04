@@ -14,7 +14,7 @@ export const MiraMultitasker: Modifier = {
     color: '#ff804d',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Multitasker.png',
-    description: 'Okna zadań i większości minigier są półprzezroczyste, dzięki czemu widzisz, co dzieje się za nimi. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Okna zadań i większości minigier są półprzezroczyste, dzięki czemu widzisz, co dzieje się za nimi. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

@@ -14,7 +14,7 @@ export const MiraScout: Modifier = {
     color: '#466057',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Scout.png',
-    description: 'Przy włączonym świetle twój zasięg widzenia jest dwa razy większy niż u zwykłego Crewmate, ale przy zgaszonym świetle jest o połowę mniejszy. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Przy włączonym świetle twój zasięg widzenia jest dwa razy większy niż u zwykłego Crewmate, ale przy zgaszonym świetle jest o połowę mniejszy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

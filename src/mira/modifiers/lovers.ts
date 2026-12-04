@@ -14,7 +14,7 @@ export const MiraLovers: Modifier = {
     color: '#FF69B4',
     team: Teams.All,
     icon: '/images/mira/modifiers/Lover.png',
-    description: 'Dwoje graczy, którzy mogą prywatnie czatować ze sobą w trakcie rundy. Wygrywają razem, jeśli oboje żyją, gdy zostaje trzech graczy lub mniej. Domyślnie śmierć jednego zabija też drugiego. Assassin i Vigilante mogą go zgadnąć (host może to zmienić w ustawieniach).',
+    description: 'Dwoje graczy, którzy mogą prywatnie czatować ze sobą w trakcie rundy. Wygrywają razem, jeśli oboje żyją, gdy zostaje trzech graczy lub mniej. Domyślnie śmierć jednego zabija też drugiego. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Both Lovers Die and Revive Together': {

@@ -14,7 +14,7 @@ export const MiraTorch: Modifier = {
     color: '#fdfd98',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Torch.png',
-    description: 'Zgaszone światła nie ograniczają Twojego pola widzenia. Assassin może go zgadnąć (host może to zmienić w ustawieniach), Vigilante nie.',
+    description: 'Zgaszone światła nie ograniczają Twojego pola widzenia. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },
