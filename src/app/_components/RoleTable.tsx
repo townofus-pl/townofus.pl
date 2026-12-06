@@ -8,6 +8,7 @@ import { buildSeasonUrl } from '@/app/dramaafera/_utils/seasonHelpers';
 import { convertRoleToUrlSlug, FIRST_MIRA_SEASON } from '@/app/dramaafera/_utils/gameUtils';
 import { getRoleIconPath, getPlayerAvatarPath } from '@/app/dramaafera/_utils/gameUtils';
 import ResultImage from './ResultImage';
+import TableTooltip from './TableTooltip';
 import { getWinRatioColor } from '@/app/dramaafera/_utils/winRatioColor';
 import PlayerStatsBreakdown from './PlayerStatsBreakdown';
 import { addGame, type RoleBreakdown } from '@/app/dramaafera/_utils/statsBreakdown';
@@ -172,7 +173,7 @@ export default function RoleTable({ roles, reversedGames, detailedGames, date, h
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto xl:[scrollbar-width:none] xl:[&::-webkit-scrollbar]:hidden">
       <table className="w-full border border-zinc-700 bg-zinc-800/80 rounded-lg table-fixed" style={{ minWidth: `${30 + reversedGames.length * 2.5}rem` }}>
         <thead>
           <tr className="bg-zinc-900/80">
@@ -270,7 +271,7 @@ export default function RoleTable({ roles, reversedGames, detailedGames, date, h
                         {res && detailedGames[i]?.detailedStats?.playersData
                           .filter((player) => (player.roleHistory?.[0] || player.role || 'Unknown') === role.name)
                           .map((player) => (
-                            <span key={player.nickname} className="relative group inline-flex">
+                              <TableTooltip key={player.nickname} label={player.nickname}>
                               <ResultImage
                                 src={getPlayerAvatarPath(player.nickname)}
                                 label={player.nickname}
@@ -278,10 +279,7 @@ export default function RoleTable({ roles, reversedGames, detailedGames, date, h
                                 colorblindMode={colorblindMode}
                                 avatar
                               />
-                              <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 px-3 py-2 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 max-w-xs shadow-lg border border-gray-700">
-                                {player.nickname}
-                              </span>
-                            </span>
+                              </TableTooltip>
                           ))}
                       </span>
                     </td>

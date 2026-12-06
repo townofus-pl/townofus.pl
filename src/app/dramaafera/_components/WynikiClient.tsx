@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 
 import PlayerTable from "@/app/_components/PlayerTable";
 import RoleTable from "@/app/_components/RoleTable";
+import SessionHighlightsDialog from './SessionHighlightsDialog';
 import type { GameDateEntry, SessionSummary } from "@/app/dramaafera/_services";
 import { CURRENT_SEASON } from "@/app/dramaafera/_constants/seasons";
 import { getSessionResults } from "@/app/dramaafera/_actions/seasonActions";
@@ -22,6 +23,7 @@ interface WynikiClientProps {
 
 export default function WynikiClient({ initialDates, initialResults, seasonId, listaCweli = [] }: WynikiClientProps) {
     const [colorblindMode, setColorblindMode] = useColorblindMode();
+    const [showHighlights, setShowHighlights] = useState(false);
 
     // Merge dates and Lista Cweli into combined list
     const combinedDates = useMemo(() => {
@@ -176,6 +178,7 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
     }, [seasonId, selectedDate, selectedDateType, selectedPlainDate, combinedDates, fetchResultsData, fetchListaCweliData]);
 
     const handleDateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setShowHighlights(false);
         const compoundValue = e.target.value;
         setSelectedDate(compoundValue);
 
@@ -289,6 +292,23 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                         seasonId={seasonId}
                     />
 
+                    {/* Statystyki zwycięstw */}
+                    <div className="mt-8 flex flex-wrap justify-center gap-6 text-lg">
+                        <button type="button" onClick={() => setShowHighlights(true)} aria-haspopup="dialog"
+                            className="order-last rounded-lg border border-yellow-500/50 bg-yellow-500/10 px-6 py-3 font-semibold text-yellow-300 transition-colors hover:bg-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400">
+                            Ciekawe statystyki
+                        </button>
+                        <div className="bg-blue-900/60 rounded-lg px-6 py-3 border border-blue-700/50 text-blue-200 font-semibold flex items-center gap-2">
+                            <span className="text-blue-400 text-2xl"></span>Wygrane Crewmatów: <span className="text-blue-300 font-bold">{resultsData.crewmateWins}</span>
+                        </div>
+                        <div className="bg-red-900/60 rounded-lg px-6 py-3 border border-red-700/50 text-red-200 font-semibold flex items-center gap-2">
+                            <span className="text-red-400 text-2xl"></span>Wygrane Impostorów: <span className="text-red-300 font-bold">{resultsData.impostorWins}</span>
+                        </div>
+                        <div className="bg-yellow-900/60 rounded-lg px-6 py-3 border border-yellow-700/50 text-yellow-200 font-semibold flex items-center gap-2">
+                            <span className="text-yellow-400 text-2xl"></span>Wygrane Neutrali: <span className="text-yellow-300 font-bold">{resultsData.neutralWins}</span>
+                        </div>
+                    </div>
+
                     {/* Tabela ról */}
                     <h3 className="text-3xl font-bold mb-6 mt-12 text-center">Statystyki ról</h3>
                     <RoleTable
@@ -301,18 +321,7 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                         seasonId={seasonId}
                     />
 
-                    {/* Statystyki zwycięstw */}
-                    <div className="mt-8 flex flex-wrap justify-center gap-6 text-lg">
-                        <div className="bg-blue-900/60 rounded-lg px-6 py-3 border border-blue-700/50 text-blue-200 font-semibold flex items-center gap-2">
-                            <span className="text-blue-400 text-2xl"></span>Wygrane Crewmatów: <span className="text-blue-300 font-bold">{resultsData.crewmateWins}</span>
-                        </div>
-                        <div className="bg-red-900/60 rounded-lg px-6 py-3 border border-red-700/50 text-red-200 font-semibold flex items-center gap-2">
-                            <span className="text-red-400 text-2xl"></span>Wygrane Impostorów: <span className="text-red-300 font-bold">{resultsData.impostorWins}</span>
-                        </div>
-                        <div className="bg-yellow-900/60 rounded-lg px-6 py-3 border border-yellow-700/50 text-yellow-200 font-semibold flex items-center gap-2">
-                            <span className="text-yellow-400 text-2xl"></span>Wygrane Neutrali: <span className="text-yellow-300 font-bold">{resultsData.neutralWins}</span>
-                        </div>
-                    </div>
+                    {showHighlights && <SessionHighlightsDialog session={resultsData} seasonId={seasonId} onClose={() => setShowHighlights(false)} />}
                 </div>
             )}
 
