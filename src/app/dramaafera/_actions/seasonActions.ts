@@ -4,6 +4,7 @@ import { getSessionSummaryByDate, getHostInfo, getRanking, getLatestEmperorId, g
 import { getDatabaseClient } from '@/app/dramaafera/_services/db';
 import { getSessionGamesByDate } from '@/app/dramaafera/_services/season/getSessionSummaryByDate';
 import { SESSION_REFRESH_GAME_LIMIT } from '@/app/dramaafera/_utils/sessionSummary';
+import { getLatestRankedGameId } from '@/app/dramaafera/_services/season/getRanking';
 
 // Akcja serwera do pobierania wyników sesji dla danej daty i sezonu
 export async function getSessionResults(date: string, seasonId: number) {
@@ -44,12 +45,15 @@ export async function getHostInfoAction(date: string, seasonId: number) {
 }
 
 // Akcja serwera do pobierania rankingu dla danego sezonu (używana do auto-odświeżania)
-export async function getRankingAction(seasonId: number) {
+export async function getRankingAction(seasonId: number, knownGameId: number | null) {
+  const latestGameId = await getLatestRankedGameId(seasonId);
+  if (latestGameId === knownGameId) return null;
+
   const [{ ranking }, latestEmperorId] = await Promise.all([
     getRanking(seasonId),
     getLatestEmperorId(seasonId),
   ]);
-  return { ranking, latestEmperorId };
+  return { ranking, latestEmperorId, latestGameId };
 }
 
 export async function getSeasonRankingHistoriesAction(seasonId: number) {
