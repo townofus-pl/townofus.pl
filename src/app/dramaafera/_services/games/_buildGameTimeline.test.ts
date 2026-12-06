@@ -67,3 +67,13 @@ test('shows only the reveal phase of the Miner ability', () => {
   expect(result.events[0].timestamp).toBe('00:01');
   expect(result.events[0].ability?.name).toBe('Mine');
 });
+
+test('shows the guess icon when an Assassin guesses with a role that has no Guess ability', () => {
+  const kill = { ...action('kill'), performerRole: 'Morphling', isCorrect: true };
+  const { events } = buildGameTimeline([
+    { ...kill, detail: '{"isGuess":true}' },
+    kill,
+  ], 4);
+  expect(events[0].killAbility?.icon).toBe('/images/mira/abilities/Guess.png');
+  expect(events[1].killAbility?.icon).toBe('/images/mira/abilities/KillButton.png');
+});

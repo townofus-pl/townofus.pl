@@ -13,7 +13,10 @@ export default function RemainingPlayersSlide({ isFullscreen, weeklyStats, step 
     const [screenHeight, setScreenHeight] = useState(800);
 
     useEffect(() => {
-        setScreenHeight(window.innerHeight);
+        const updateHeight = () => setScreenHeight(window.innerHeight);
+        updateHeight();
+        window.addEventListener('resize', updateHeight);
+        return () => window.removeEventListener('resize', updateHeight);
     }, []);
 
     // Sortuj według punktów DAP (malejąco) - tak samo jak w hostinfo
@@ -118,7 +121,7 @@ export default function RemainingPlayersSlide({ isFullscreen, weeklyStats, step 
                 >
                     {isVisible && <AvatarImageFill nickname={player.nickname} />}
                 </div>
-                <div className={`min-w-0 flex-1 truncate font-bold text-white leading-tight ${fontSize}`}>
+                <div className={`min-w-0 flex-1 [overflow-wrap:anywhere] font-bold text-white leading-tight ${fontSize}`}>
                     {player.nickname}
                 </div>
                 <div className="shrink-0 whitespace-nowrap text-center text-amber-300">
@@ -129,37 +132,40 @@ export default function RemainingPlayersSlide({ isFullscreen, weeklyStats, step 
         );
     }
 
+    const sidebarRows = Math.ceil(allPlayersAlphabetically.length / 2);
+    const sidebarAvatarSize = `min(100px, 5vw, calc(90dvh / ${sidebarRows + (sidebarRows - 1) * 0.12}))`;
+    const playerAvatars = (
+        <div
+            className="absolute left-[1.5vw] top-1/2 grid -translate-y-1/2 grid-cols-2"
+            style={{ gap: `calc(${sidebarAvatarSize} * 0.12)` }}
+        >
+            {allPlayersAlphabetically.map(player => {
+                const isRevealed = revealedNicknames.has(player.nickname);
+                return (
+                    <Image
+                        key={player.nickname}
+                        src={`/images/avatars/${player.nickname}.png`}
+                        alt={player.nickname}
+                        width={100}
+                        height={100}
+                        className="rounded-full border-2 border-amber-500 object-cover transition-[filter,opacity] duration-500"
+                        style={{
+                            width: sidebarAvatarSize,
+                            height: sidebarAvatarSize,
+                            filter: isRevealed ? 'grayscale(100%)' : 'none',
+                            opacity: isRevealed ? 0.3 : 1,
+                        }}
+                    />
+                );
+            })}
+        </div>
+    );
+
     // Krok 0: Tylko napis
     if (step === 0) {
         return (
             <div className="relative w-full h-full flex items-center justify-center">
-                {/* Lista avatarów po lewej - widoczna od początku */}
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 grid grid-cols-2 gap-3" style={{ maxHeight: '90vh', overflowY: 'auto' }}>
-                    {allPlayersAlphabetically.map(player => {
-                        const isRevealed = revealedNicknames.has(player.nickname);
-                        return (
-                            <div 
-                                key={player.nickname}
-                                className="relative"
-                                style={{
-                                    width: `${avatarSize}px`,
-                                    height: `${avatarSize}px`,
-                                    filter: isRevealed ? 'grayscale(100%)' : 'none',
-                                    opacity: isRevealed ? 0.5 : 1,
-                                    transition: 'filter 0.5s ease, opacity 0.5s ease'
-                                }}
-                            >
-                                <Image
-                                    src={`/images/avatars/${player.nickname}.png`}
-                                    alt={player.nickname}
-                                    width={avatarSize}
-                                    height={avatarSize}
-                                    className="rounded-full border-2 border-amber-500"
-                                />
-                            </div>
-                        );
-                    })}
-                </div>
+                {playerAvatars}
 
                 {/* Centralny napis */}
                 <h1 
@@ -208,38 +214,12 @@ export default function RemainingPlayersSlide({ isFullscreen, weeklyStats, step 
 
     return (
         <div className="absolute inset-0 flex flex-col justify-center items-center" style={{ padding: '9vh 0' }}>
-            {/* Lista avatarów po lewej - widoczna podczas odkrywania graczy */}
-            <div className="absolute left-8 top-1/2 -translate-y-1/2 grid grid-cols-2 gap-3" style={{ maxHeight: '90vh', overflowY: 'auto' }}>
-                {allPlayersAlphabetically.map(player => {
-                    const isRevealed = revealedNicknames.has(player.nickname);
-                    return (
-                        <div 
-                            key={player.nickname}
-                            className="relative"
-                            style={{
-                                width: `${avatarSize}px`,
-                                height: `${avatarSize}px`,
-                                filter: isRevealed ? 'grayscale(100%)' : 'none',
-                                opacity: isRevealed ? 0.3 : 1,
-                                transition: 'filter 0.5s ease, opacity 0.5s ease'
-                            }}
-                        >
-                            <Image
-                                src={`/images/avatars/${player.nickname}.png`}
-                                alt={player.nickname}
-                                width={avatarSize}
-                                height={avatarSize}
-                                className="rounded-full border-2 border-amber-500"
-                            />
-                        </div>
-                    );
-                })}
-            </div>
+            {playerAvatars}
 
-            <div className="relative w-full flex flex-col items-center" style={{ gap: `${gapSize}px` }}>
+            <div className="relative flex w-3/4 flex-col items-center" style={{ gap: `${gapSize}px` }}>
                 {/* Gracz 4. wyśrodkowany na górze (jeśli nieparzysta liczba) */}
                 {hasCenter && centerRow.length > 0 && (
-                    <div className="flex justify-center" style={{ width: '45%', maxWidth: isFullscreen ? '450px' : '350px' }}>
+                    <div className="flex justify-center" style={{ width: 'calc((100% - 1rem) / 2)', maxWidth: isFullscreen ? 590 : 430 }}>
                         {centerRow.map(renderPlayerTile)}
                     </div>
                 )}
@@ -252,8 +232,8 @@ export default function RemainingPlayersSlide({ isFullscreen, weeklyStats, step 
                             key={`column-${columnIndex}`}
                             className="flex flex-col-reverse" 
                             style={{ 
-                                width: '45%',
-                                maxWidth: isFullscreen ? '450px' : '350px',
+                                width: 'calc((100% - 1rem) / 2)',
+                                maxWidth: isFullscreen ? 590 : 430,
                                 gap: `${gapSize}px`
                             }}
                         >
