@@ -7,6 +7,7 @@ import type { UIGameData, UIPlayerData } from '@/app/dramaafera/_services/games/
 import { buildSeasonUrl } from '@/app/dramaafera/_utils/seasonHelpers';
 import { convertNickToUrlSlug, determineTeam, getRoleIconPath } from '@/app/dramaafera/_utils/gameUtils';
 import ResultImage from './ResultImage';
+import TableTooltip from './TableTooltip';
 import { getWinRatioColor } from '@/app/dramaafera/_utils/winRatioColor';
 import { Teams } from '@/constants/teams';
 import PlayerStatsBreakdown from './PlayerStatsBreakdown';
@@ -173,7 +174,7 @@ export default function PlayerTable({ players, reversedGames, detailedGames, dat
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto xl:[scrollbar-width:none] xl:[&::-webkit-scrollbar]:hidden">
       <table className="w-full border border-zinc-700 bg-zinc-800/80 rounded-lg table-fixed" style={{ minWidth: `${28 + reversedGames.length * 2.5}rem` }}>
         <thead>
           <tr className="bg-zinc-900/80">
@@ -275,15 +276,12 @@ export default function PlayerTable({ players, reversedGames, detailedGames, dat
                       >
                         <span className="flex items-center justify-center w-full h-full" style={{ minHeight: '2.5rem' }}>
                           {res && !role && <span>{res}</span>}
-                          {res && role && (
-                            <ResultImage src={getRoleIconPath(role, seasonId)} label={role} won={res === 'W'} colorblindMode={colorblindMode} />
-                          )}
+                            {res && role && (
+                              <TableTooltip label={role}>
+                                <ResultImage src={getRoleIconPath(role, seasonId)} label={role} won={res === 'W'} colorblindMode={colorblindMode} />
+                              </TableTooltip>
+                            )}
                         </span>
-                        {role && (
-                          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 px-3 py-2 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 max-w-xs shadow-lg border border-gray-700">
-                            {role}
-                          </div>
-                        )}
                       </td>
                     );
                   })}

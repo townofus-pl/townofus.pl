@@ -34,6 +34,8 @@ describe('the switcher round trip', () => {
     };
 
     it('carries a season-scoped page across', () => {
+        expect(switchTo('/dramaafera/statystyki', 2)).toBe('/dramaafera/sezon/2/statystyki');
+        expect(switchTo('/dramaafera/sezon/2/statystyki', CURRENT_SEASON)).toBe('/dramaafera/statystyki');
         expect(switchTo('/dramaafera/ranking', 3)).toBe('/dramaafera/sezon/3/ranking');
         expect(switchTo('/dramaafera/sezon/3/historia-gier/20260916', 2)).toBe(
             '/dramaafera/sezon/2/historia-gier/20260916',

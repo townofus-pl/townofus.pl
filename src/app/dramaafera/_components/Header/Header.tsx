@@ -14,7 +14,7 @@ export const Header = () => (
             <Navigation/>
         </div>
         <SeasonSwitcher className="lg:col-start-2 lg:row-start-3 lg:self-end lg:justify-self-end"/>
-        <p className="font-barlow text-base text-gray-500 lg:col-start-2 lg:row-start-1 lg:justify-self-end lg:self-start">
+        <p className="font-barlow text-base text-gray-500 lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:justify-self-end lg:self-start">
             Created by Malkiz, Quarties &amp; OrzechMC
         </p>
     </header>

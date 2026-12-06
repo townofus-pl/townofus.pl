@@ -55,6 +55,12 @@ const navigationItemConfigs: NavigationItemConfig[] = [
         seasonDependent: true,
     },
     {
+        subPath: '/statystyki',
+        href: "/dramaafera/statystyki",
+        label: "Statystyki",
+        seasonDependent: true,
+    },
+    {
         subPath: '/playlista',
         href: "/dramaafera/playlista",
         label: "Playlista",
@@ -109,6 +115,7 @@ export const Navigation = () => {
             'overflow-hidden',
             'flex-col',
             'md:flex-row',
+            'md:flex-wrap',
             'gap-2',
             'md:flex'
         ];
