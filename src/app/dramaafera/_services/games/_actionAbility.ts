@@ -20,6 +20,14 @@ export function getKillAbility(roleName: string, season: number, detail: string 
     const ability = role?.abilities.find(candidate => candidate.name.split('(')[0].trim() === name);
     if (ability) return { ...ability, name };
   }
+  if (isGuess) {
+    return {
+      name: 'Guess',
+      icon: season >= FIRST_MIRA_SEASON
+        ? '/images/mira/abilities/Guess.png'
+        : '/images/abilities/guess.png',
+    };
+  }
   return season >= FIRST_MIRA_SEASON ? MiraCommonAbilities.Kill : CommonAbilities.Kill;
 }
 

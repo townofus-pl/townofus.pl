@@ -3,6 +3,7 @@ import { videotext } from './constants';
 import { AvatarImageFill } from './AvatarImage';
 
 interface IntroSlideProps {
+    logoSrc: string;
     isFullscreen: boolean;
     currentStep: number;
     introInitialDelayPassed: boolean;
@@ -11,7 +12,7 @@ interface IntroSlideProps {
 
 // Funkcja renderująca finalne intro z logo
 // `animate` = false pauzuje taśmę, gdy intro jest zasłonięte (kroki 0-6) — obrazki i tak się doładowują
-function renderFinalIntro(isFullscreen: boolean, randomAvatars: string[], animate: boolean) {
+function renderFinalIntro(isFullscreen: boolean, randomAvatars: string[], animate: boolean, logoSrc: string) {
     // Jeśli nie ma jeszcze wygenerowanych avatarów, nie renderuj tła
     if (randomAvatars.length === 0) {
         return (
@@ -19,7 +20,7 @@ function renderFinalIntro(isFullscreen: boolean, randomAvatars: string[], animat
                 {/* Główna zawartość intro bez tła */}
                 <div className="absolute inset-0 flex items-center justify-center z-10">
                     <Image
-                        src="/images/DAXD.png"
+                        src={logoSrc}
                         alt="Drama Afera Intro"
                         width={isFullscreen ? 2000 : 700}
                         height={isFullscreen ? 2000 : 700}
@@ -79,7 +80,7 @@ function renderFinalIntro(isFullscreen: boolean, randomAvatars: string[], animat
             {/* Główna zawartość intro */}
             <div className="absolute inset-0 flex items-center justify-center z-10">
                 <Image
-                    src="/images/DAXD.png"
+                    src={logoSrc}
                     alt="Drama Afera Intro"
                     width={isFullscreen ? 1800 : 700}
                     height={isFullscreen ? 1800 : 700}
@@ -96,12 +97,12 @@ function renderFinalIntro(isFullscreen: boolean, randomAvatars: string[], animat
     );
 }
 
-export default function IntroSlide({ isFullscreen, currentStep, introInitialDelayPassed, randomAvatars }: IntroSlideProps) {
+export default function IntroSlide({ isFullscreen, currentStep, introInitialDelayPassed, randomAvatars, logoSrc }: IntroSlideProps) {
     // Tablica tekstów dla kroków 0-6 (automatyczna sekwencja)
     const introTexts = ['A', 'AMONG', 'US', 'DRA', 'DRAMA', 'A', 'AFE'];
     
     // ZAWSZE renderuj finalne intro (z logo) na dole jako bazę
-    const finalIntroContent = renderFinalIntro(isFullscreen, randomAvatars, currentStep >= 7);
+    const finalIntroContent = renderFinalIntro(isFullscreen, randomAvatars, currentStep >= 7, logoSrc);
     
     // Kroki 0-6: OGROMNE teksty (placeholdery) - wyświetlane NA WIERZCHU finalnego intro
     if (currentStep >= 0 && currentStep < 7) {

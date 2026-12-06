@@ -16,6 +16,7 @@ import { getRoleIconPath } from '@/app/dramaafera/_utils/gameUtils';
 import { getModifierIcons } from './getModifierIcons';
 
 const AUDIO_PRELOAD_TIMEOUT_MS = 15_000;
+const PRESENTATION_MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'numeric', timeZone: 'Europe/Warsaw' });
 
 export default function PodsumowanieClient({
     date,
@@ -31,6 +32,10 @@ export default function PodsumowanieClient({
     playerRankingChangesCache,
     seasonId,
 }: PodsumowanieClientProps) {
+    const [isDecember] = useState(() => PRESENTATION_MONTH.format(new Date()) === '12');
+    const introLogo = isDecember ? '/images/DAsanta.png' : '/images/DAXD.png';
+    const audioSrc = isDecember ? '/sounds/DAswieta.mp3' : '/sounds/among us DRAMA AFERA.mp3';
+    const backgroundVideoId = isDecember ? 'mpfQE5OXVuk' : '6BFhVrifW-0';
     const [currentSlide, setCurrentSlide] = useState(0);
     const [currentStep, setCurrentStep] = useState(0);
     const [isPresentationFullscreen, setIsPresentationFullscreen] = useState(false);
@@ -169,7 +174,7 @@ export default function PodsumowanieClient({
             ...rankingAfterSession.map(p => p.nickname),
         ]);
         return [...new Set([
-            '/images/DAXD.png',
+            introLogo,
             '/images/podium.png',
             '/images/star.svg',
             '/images/avatars/placeholder.png',
@@ -182,7 +187,7 @@ export default function PodsumowanieClient({
                 ];
             })),
         ])];
-    }, [weeklyStats, emperorPoll, topSigmas, topCwele, emperorHistory, rankingAfterSession, topPlayerGames, seasonId]);
+    }, [weeklyStats, emperorPoll, topSigmas, topCwele, emperorHistory, rankingAfterSession, topPlayerGames, seasonId, introLogo]);
 
     useEffect(() => {
         let cancelled = false;
@@ -226,7 +231,7 @@ export default function PodsumowanieClient({
         const timeoutId = setTimeout(finishPreload, AUDIO_PRELOAD_TIMEOUT_MS);
         audio.addEventListener('canplaythrough', finishPreload);
         audio.addEventListener('error', finishPreload);
-        audio.src = '/sounds/among us DRAMA AFERA.mp3';
+        audio.src = audioSrc;
         audio.load();
 
         return () => {
@@ -236,7 +241,7 @@ export default function PodsumowanieClient({
             audio.load();
             backgroundMusicRef.current = null;
         };
-    }, [imagesReady, hasGames]);
+    }, [imagesReady, hasGames, audioSrc]);
 
     const resetBackgroundMusic = useCallback(() => {
         if (fadeIntervalRef.current) {
@@ -641,7 +646,7 @@ export default function PodsumowanieClient({
                             {/* YouTube video - odtwarzanie z wyciszonym dźwiękiem (tylko obraz) - ładowane od początku */}
                             <div className="absolute inset-0 overflow-hidden" style={{ opacity: 1 }}>
                                 <iframe
-                                    src="https://www.youtube-nocookie.com/embed/6BFhVrifW-0?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&start=0&playlist=6BFhVrifW-0&volume=0"
+                                    src={`https://www.youtube-nocookie.com/embed/${backgroundVideoId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&start=0&playlist=${backgroundVideoId}&volume=0`}
                                     className="absolute inset-0"
                                     style={{
                                         width: '100%',
@@ -654,7 +659,7 @@ export default function PodsumowanieClient({
                                         pointerEvents: 'none',
                                         border: 'none',
                                         opacity: 1,
-                                        filter: 'none'
+                                        filter: isDecember ? 'brightness(0.65)' : 'none'
                                     }}
                                     frameBorder="0"
                                      title="Wideo w tle Among Us"
@@ -701,6 +706,7 @@ export default function PodsumowanieClient({
                                             currentStep={currentStep}
                                             introInitialDelayPassed={introInitialDelayPassed}
                                             randomAvatars={randomAvatars}
+                                            logoSrc={introLogo}
                                         />
                                     </div>
                                     
