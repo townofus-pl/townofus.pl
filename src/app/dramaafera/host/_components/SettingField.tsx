@@ -19,7 +19,10 @@ export default function SettingField({ field, value, onChange }: {
     const kind = cfgValueKind(field);
     const numericEnum = (kind === 'integer' || kind === 'number') && field.description && !hasInfinityValue(field) && !hasOffValue(field) && !allowsNegativeOne(field)
         ? field.description : undefined;
-    const options = field.options?.map(option => ({ value: option, label: option })) ??
+    const options = field.options?.map(option => ({
+        value: option,
+        label: field.description?.[field.enumNames?.indexOf(option) ?? -1] ?? option,
+    })) ??
         (numericEnum ? Object.entries(numericEnum).map(([key, label]) => ({ value: key, label })) : undefined);
     const choices = options;
     const changed = value !== field.value;

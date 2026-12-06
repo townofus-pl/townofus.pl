@@ -1,7 +1,6 @@
 import { MiraModifiers, MiraRoles, MiraSettings } from '@/mira';
 import { SettingTypes, type Setting } from '@/constants/settings';
-import { MIRA_ROLE_SETTINGS } from '@/roles/_generated/miraSettings';
-import { normalizeLookupKey, stripConfigAffixes } from '../../_utils/miraConfig';
+import { findGeneratedSetting, normalizeLookupKey, stripConfigAffixes } from '../../_utils/miraConfig';
 import { SETTING_BINDINGS } from './settingBindings';
 import type { CfgField } from './cfgDocument';
 
@@ -15,6 +14,7 @@ export interface EditorField extends CfgField {
     color?: string;
     unit?: string;
     description?: Record<number, string>;
+    enumNames?: readonly string[];
     mapped: boolean;
 }
 
@@ -68,12 +68,13 @@ export function resolveEditorField(field: CfgField): EditorField {
             result.mapped = true;
             return result;
         }
-        const definition = MIRA_ROLE_SETTINGS[role.name]?.find(setting => setting.cfgKey === field.key);
+        const definition = findGeneratedSetting(field.section, field.key);
         const registry = registrySetting(field, role.settings, definition?.label);
         if (registry || definition) {
-            result.label = registry?.[0] ?? definition!.label;
-            result.description = registry?.[1].description ?? definition?.description;
-            result.unit = unit(registry?.[1].type ?? (definition ? SettingTypes[definition.type] : undefined));
+            result.label = definition?.label ?? registry![0];
+            result.description = definition?.description ?? registry?.[1].description;
+            result.enumNames = definition?.names;
+            result.unit = unit(definition ? SettingTypes[definition.type] : registry?.[1].type);
             result.mapped = true;
         }
         return result;
@@ -99,12 +100,15 @@ export function resolveEditorField(field: CfgField): EditorField {
 
     const settings: Record<string, Setting> | undefined = modifier?.settings ?? group?.settings;
     const registry = settings ? registrySetting(field, settings) : undefined;
-    const label = registry?.[0];
-    const definition = registry?.[1];
-    if (label && definition) {
-        result.label = label;
-        result.description = definition.description;
-        result.unit = unit(definition.type);
+    const definition = findGeneratedSetting(field.section, field.key);
+    if (definition || registry) {
+        result.label = definition?.label ?? registry![0];
+        result.description = definition?.description ?? registry?.[1].description;
+        result.enumNames = definition?.names;
+        result.unit = unit(definition ? SettingTypes[definition.type] : registry?.[1].type);
+        if (result.category === 'advanced' && field.section.startsWith('TownOfUs.Options.')) {
+            result.category = 'general';
+        }
         result.mapped = true;
     }
     return result;
