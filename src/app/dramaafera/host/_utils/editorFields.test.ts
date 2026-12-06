@@ -6,18 +6,18 @@ import { isHnsField, resolveEditorField, safeCfgFileName, sortRoleGroups } from 
 const prefix = '[Roles]\nNum TownOfUs.Roles.Crewmate.SheriffRole = 0\nChance TownOfUs.Roles.Crewmate.SheriffRole = 0\n';
 
 describe('editor field metadata', () => {
-    it('reads role labels and descriptions from src/mira, including renamed registry labels', () => {
+    it('prefers generated role labels and enum descriptions', () => {
         const document = parseCfgDocument(prefix + '[TownOfUs.Options.Roles.Crewmate.SheriffOptions]\nShootNeutralBenign = true\nMisfireType = 2\nKillCooldown = 25\n');
         const sheriff = MiraRoles.find(role => role.name === 'Sheriff')!;
         const benign = resolveEditorField(document.fields.find(field => field.key === 'ShootNeutralBenign')!);
-        expect(benign.label).toBe('Can Shot Neutral Benign Roles');
+        expect(benign.label).toBe('Can Shoot Neutral Benign Roles');
         const misfire = resolveEditorField(document.fields.find(field => field.key === 'MisfireType')!);
-        expect(misfire.description).toEqual(sheriff.settings['Misfire Kills'].description);
+        expect(misfire.description?.[2]).toBe('Self + Target');
         const replacement = jest.replaceProperty(sheriff, 'settings', Object.fromEntries(
             Object.entries(sheriff.settings).map(([label, setting]) => [label === 'Kill Cooldown' ? 'Odstęp strzałów' : label, setting]),
         ));
         try {
-            expect(resolveEditorField(document.fields.find(field => field.key === 'KillCooldown')!).label).toBe('Odstęp strzałów');
+            expect(resolveEditorField(document.fields.find(field => field.key === 'KillCooldown')!).label).toBe('Kill Cooldown');
         } finally {
             replacement.restore();
         }

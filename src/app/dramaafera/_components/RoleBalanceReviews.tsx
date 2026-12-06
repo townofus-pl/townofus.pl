@@ -26,6 +26,13 @@ const decisionTextColors: Record<RoleReviewDecision, string> = {
 };
 function sessionLabel(key: string) { return key.slice(6, 8) + '.' + key.slice(4, 6) + '.' + key.slice(0, 4); }
 function message(error: unknown) { return error instanceof Error && /^(Brak autoryzacji|Nieprawidłowy sezon|Sesja ma|Wybrana gra)/.test(error.message) ? error.message : 'Nie udało się pobrać danych. Odśwież panel i spróbuj ponownie.'; }
+function needsReview(row: RoleReviewRow) {
+    return (row.stats?.gamesPlayed ?? 0) >= ROLE_REVIEW_THRESHOLD;
+}
+
+function lastReviewTime(row: RoleReviewRow) {
+    return row.history[0] ? Date.parse(row.history[0].createdAt) : Number.NEGATIVE_INFINITY;
+}
 
 export default function RoleBalanceReviews({ seasonId }: { seasonId: number }) {
     const [historyInfo, setHistoryInfo] = useState<{ entry: RoleReviewHistory; role: string; roleName: string; color: string } | null>(null);
@@ -60,8 +67,10 @@ export default function RoleBalanceReviews({ seasonId }: { seasonId: number }) {
             await reload();
         } catch (e) { setError(message(e)); setBusy(false); }
     }
-    const pending = data?.rows.filter(r => (r.stats?.gamesPlayed ?? 0) >= ROLE_REVIEW_THRESHOLD).length ?? 0;
-    const rows = data?.rows.filter(r => !pendingOnly || (r.stats?.gamesPlayed ?? 0) >= ROLE_REVIEW_THRESHOLD) ?? [];
+    const pending = data?.rows.filter(needsReview).length ?? 0;
+    const rows = data?.rows
+        .filter(row => !pendingOnly || needsReview(row))
+        .sort((a, b) => Number(needsReview(b)) - Number(needsReview(a)) || lastReviewTime(a) - lastReviewTime(b) || 0) ?? [];
     return <section className="space-y-5 rounded-xl bg-zinc-900/70 p-4 font-barlow text-white md:p-6" aria-busy={busy}>
         <div className="flex flex-wrap items-center justify-between gap-4">
             <div><h2 className="font-brook text-3xl">Przeglądy balansu</h2><p className="text-gray-400">Sezon {seasonId} · Do przeglądu: {pending}</p></div>
@@ -156,15 +165,17 @@ function ReviewEditor({ row, data, seasonId, busy, setBusy, onError, onNotice, r
     };
     const canSubmit = row.revision !== null && data.through && row.after && compareReviewBoundary(data.through, row.after) >= 0 &&
         confirmed && decision && !(decision === 'unchanged' && settingsEdit && Object.keys(settingsEdit.changes).length) && choices.includes(decision);
-    async function submit(event: React.FormEvent) {
+    async function submit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (!canSubmit || !data.through || row.revision === null || !decision) return;
+        const roleDetails = event.currentTarget.closest('details');
         setBusy(true); onError(''); onNotice('');
         try {
             const result = await saveRoleBalanceReviewAction({ season: seasonId, roleName: row.roleName, revision: row.revision,
                 throughGameId: data.through.gameId, decision, note, sampleToken: row.sampleToken, confirmed,
                 ...(settingsEdit && Object.keys(settingsEdit.changes).length ? { settingsEdit: { token: settingsEdit.token, changes: settingsEdit.changes } } : {}) });
             if (!result.success) { onError(result.error); setBusy(false); return; }
+            if (roleDetails) roleDetails.open = false;
             onNotice('Zapisano przegląd roli ' + row.displayName + '. Rozpoczęto kolejną próbę.');
             await reload();
         } catch (error) { onError(message(error)); setBusy(false); }

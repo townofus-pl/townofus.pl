@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { MAX_SETTINGS_FILE_SIZE_BYTES } from '@/app/api/dramaafera/settings/utils';
 import { getSettingsDraftAction, saveSettingsDraftAction } from '../../_actions/settingsDraftActions';
 import { normalizeLookupKey } from '../../_utils/miraConfig';
 import { exportCfgDocument, parseCfgDocument, validateCfgValue, type CfgDocument } from '../_utils/cfgDocument';
 import { isHnsField, resolveEditorField, safeCfgFileName, sortRoleGroups, type EditorCategory, type EditorField } from '../_utils/editorFields';
+import { upgradeMiraPreset } from '../_utils/upgradeMiraPreset';
 import SettingField from './SettingField';
 
-interface Source { document: CfgDocument; name: string }
+interface Source { document: CfgDocument; name: string; omitted?: string[] }
 const categories: Array<{ id: EditorCategory; label: string }> = [
     { id: 'general', label: 'Ogólne' },
     { id: 'roles', label: 'Role' }, { id: 'modifiers', label: 'Modyfikatory' }, { id: 'advanced', label: 'Dodatkowe' },
@@ -54,11 +55,11 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
     const [confirmReset, setConfirmReset] = useState(false);
     const request = useRef(0);
     const draftToken = useRef('');
-    const savedContent = useRef('');
+    const [savedContent, setSavedContent] = useState('');
     const saving = useRef(false);
     const [saveStatus, setSaveStatus] = useState('');
     const [saveError, setSaveError] = useState('');
-    const [saveTick, setSaveTick] = useState(0);
+    const [isSaving, setIsSaving] = useState(false);
     const uploadId = useId();
     const searchId = useId();
     const nameId = useId();
@@ -84,9 +85,9 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
         if (!source || invalid.length) return null;
         return exportCfgDocument(source.document, changes);
     }, [source, changes, invalid.length]);
-    const unsaved = !!source && (content === null || content !== savedContent.current);
+    const unsaved = !!source && (content === null || content !== savedContent);
 
-    const publishBlocked = !source || unsaved || saving.current || loading || !!pendingSource || !!saveError;
+    const publishBlocked = !source || unsaved || isSaving || loading || !!pendingSource || !!saveError;
     useLayoutEffect(() => {
         onPublishBlockedChange(publishBlocked);
     }, [publishBlocked, onPublishBlockedChange]);
@@ -118,7 +119,7 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
             const document = parseCfgDocument(result.data.content);
             if (token !== request.current) return;
             draftToken.current = result.data.token;
-            savedContent.current = result.data.content;
+            setSavedContent(result.data.content);
             applySource({ document, name: result.data.exists ? 'draft-ustawien.cfg' : 'aktualne-ustawienia.cfg' });
             setSaveError('');
             setSaveStatus(result.data.exists ? 'Wczytano wspólny draft.' : 'Pierwsza zmiana utworzy wspólny draft aktualnych ustawień.');
@@ -127,12 +128,17 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
         } finally { if (token === request.current) setLoading(false); }
     };
 
-    useEffect(() => { void loadCurrent(); }, []); // Initial shared snapshot; subsequent reloads are explicit.
+    const loadInitialDraft = useEffectEvent(() => { void loadCurrent(); });
+    useEffect(() => {
+        const timer = window.setTimeout(loadInitialDraft, 0);
+        return () => window.clearTimeout(timer);
+    }, []);
 
     useEffect(() => {
-        if (!content || !draftToken.current || content === savedContent.current || saving.current || saveError || loading || pendingSource) return;
+        if (!content || !draftToken.current || content === savedContent || isSaving || saveError || loading || pendingSource) return;
         const timer = window.setTimeout(async () => {
             saving.current = true;
+            setIsSaving(true);
             setSaveStatus('Zapisywanie draftu…');
             try {
                 const result = await saveSettingsDraftAction(content, draftToken.current);
@@ -142,18 +148,18 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
                     return;
                 }
                 draftToken.current = result.data.token;
-                savedContent.current = result.data.content;
+                setSavedContent(result.data.content);
                 setSaveStatus('Draft zapisany w bazie.');
             } catch {
                 setSaveError('Nie udało się zapisać draftu. Sprawdź połączenie i spróbuj ponownie.');
                 setSaveStatus('Zmiany nie zostały zapisane.');
             } finally {
                 saving.current = false;
-                setSaveTick(tick => tick + 1);
+                setIsSaving(false);
             }
         }, 1200);
         return () => window.clearTimeout(timer);
-    }, [content, saveTick, saveError, loading, pendingSource]);
+    }, [content, savedContent, isSaving, saveError, loading, pendingSource]);
 
     const importFile = async (file: File) => {
         const token = ++request.current;
@@ -173,6 +179,28 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
     };
 
     useEffect(() => () => { request.current += 1; }, []);
+
+    const upgradePreset = async () => {
+        if (!source || content === null || saving.current) return;
+        const token = ++request.current;
+        setLoading(true); setError(''); setMessage('');
+        try {
+            const response = await fetch('/settings/mira-1.7.9-beta2.cfg');
+            if (!response.ok) throw new Error('Nie udało się pobrać szablonu Mira 1.7.9-beta2.');
+            const template = parseCfgDocument(await response.text());
+            const upgraded = upgradeMiraPreset(parseCfgDocument(content), template);
+            if (token !== request.current) return;
+            acceptSource({
+                document: upgraded.document,
+                name: 'mira-1.7.9-beta2.cfg',
+                omitted: upgraded.omitted.map(field => `${field.section} · ${field.key}`),
+            });
+        } catch (cause) {
+            if (token === request.current) setError(cause instanceof Error ? cause.message : 'Nie udało się uaktualnić pliku.');
+        } finally {
+            if (token === request.current) setLoading(false);
+        }
+    };
 
     const changeField = (field: EditorField, value: string) => {
         setChanges(previous => {
@@ -202,17 +230,24 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
                 <p className="mt-2 text-gray-300">Edytujesz wspólny draft ustawień. Poprawne zmiany zapisują się automatycznie w bazie i są dostępne dla wszystkich hostów. Aktualny zestaw do gry zmienia się dopiero po wgraniu pliku.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-                <button type="button" onClick={() => void loadCurrent()} disabled={loading || !!pendingSource || saving.current} className={buttonClass}>{loading ? 'Wczytywanie…' : 'Wczytaj draft ponownie'}</button>
+                <button type="button" onClick={() => void loadCurrent()} disabled={loading || !!pendingSource || isSaving} className={buttonClass}>{loading ? 'Wczytywanie…' : 'Wczytaj draft ponownie'}</button>
                 <label htmlFor={uploadId} className="text-sm text-gray-300">Importuj .cfg</label>
-                <input id={uploadId} type="file" accept=".cfg" disabled={loading || !!pendingSource || !draftToken.current || saving.current} className="max-w-full text-sm text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-700 file:px-3 file:py-2 file:text-white"
+                <input id={uploadId} type="file" accept=".cfg" disabled={loading || !!pendingSource || !source || isSaving} className="max-w-full text-sm text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-700 file:px-3 file:py-2 file:text-white"
                     onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void importFile(file); }} />
+                <button type="button" disabled={!source || content === null || loading || !!pendingSource || isSaving}
+                    className={buttonClass} onClick={() => void upgradePreset()}>Uaktualnij do Mira 1.7.9-beta2</button>
             </div>
-            <p role="status" aria-live="polite" className="text-sm text-gray-300">{saving.current ? 'Zapisywanie draftu…' : unsaved && !saveError ? 'Oczekujące zmiany w drafcie…' : saveStatus}</p>
-            {saveError && <div role="alert" className="space-y-3 rounded-lg border border-red-800 bg-red-950/40 p-3 text-red-200"><p>{saveError}</p><button type="button" className={buttonClass} onClick={() => { setSaveError(''); setSaveTick(tick => tick + 1); }}>Ponów zapis</button></div>}
+            <p role="status" aria-live="polite" className="text-sm text-gray-300">{isSaving ? 'Zapisywanie draftu…' : unsaved && !saveError ? 'Oczekujące zmiany w drafcie…' : saveStatus}</p>
+            {saveError && <div role="alert" className="space-y-3 rounded-lg border border-red-800 bg-red-950/40 p-3 text-red-200"><p>{saveError}</p><button type="button" className={buttonClass} onClick={() => setSaveError('')}>Ponów zapis</button></div>}
             {message && <p role="status" className="rounded-lg border border-zinc-600 bg-zinc-800 p-3 text-sm text-gray-200">{message}</p>}
             {error && <p role="alert" className="rounded-lg border border-red-800 bg-red-950/40 p-3 text-red-200">{error}</p>}
             {pendingSource && <div className="space-y-3 rounded-lg border border-yellow-600 bg-yellow-900/20 p-4" role="alert">
                 <p>Wczytanie „{pendingSource.name}” zastąpi wspólny draft i zapisze go w bazie. Bieżące zmiany w tym edytorze: {changedCount}.</p>
+                {pendingSource.omitted && <p>Nowe pola otrzymają wartości domyślne moda. Wspólne pola zachowają dotychczasowe wartości.</p>}
+                {!!pendingSource.omitted?.length && <details>
+                    <summary>{pendingSource.omitted.length} pól spoza szablonu zostanie pominiętych</summary>
+                    <ul>{pendingSource.omitted.map(field => <li key={field}>{field}</li>)}</ul>
+                </details>}
                 <div className="flex gap-3"><button type="button" className={buttonClass} onClick={() => applySource(pendingSource)}>Zastąp zestaw</button><button type="button" className={buttonClass} onClick={() => { setPendingSource(null); setMessage('Zachowano bieżący zestaw.'); }}>Zachowaj zmiany</button></div>
             </div>}
             {!source && <p className="rounded-xl border border-dashed border-zinc-600 p-6 text-gray-400">Zacznij od wczytania ustawień. Możesz importować własny preset, np. MIRA7.cfg.</p>}
