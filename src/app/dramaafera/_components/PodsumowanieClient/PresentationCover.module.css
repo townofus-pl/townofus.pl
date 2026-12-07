@@ -1,0 +1,134 @@
+.cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    container-type: inline-size;
+    width: 100%;
+    min-height: 390px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    color: #fff3dc;
+}
+
+.portraits,
+.shade {
+    position: absolute;
+    inset: 0;
+}
+
+.portraits {
+    left: 23%;
+    display: flex;
+    justify-content: center;
+    transform: scale(1.15);
+    background: #361512;
+    filter: sepia(.75) saturate(.9);
+}
+
+.portrait {
+    position: relative;
+    flex: 1;
+    margin-inline: -4%;
+    clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%);
+}
+
+.shade {
+    background:
+        linear-gradient(90deg, #1a0909 7%, #210c0bd9 35%, #471d1c4a 76%),
+        linear-gradient(0deg, #110708, transparent 36%);
+}
+
+.cover .logo {
+    position: absolute;
+    inset: 50% 3% auto auto;
+    width: 76.5cqw;
+    height: min(76.5cqw, 148%);
+    object-fit: contain;
+    transform: translate(20.6%, -50%);
+    filter: drop-shadow(0 6px 12px #150705);
+}
+
+.copy {
+    position: relative;
+    display: grid;
+    justify-self: start;
+    justify-items: start;
+    gap: 12px;
+    margin-left: 7%;
+    padding-bottom: 32px;
+}
+
+.copy h1 {
+    margin: 0;
+    font-size: clamp(35px, 7.3cqw, 88px);
+    line-height: .93;
+    text-shadow: 0 6px 32px #1a0706;
+}
+
+.date {
+    color: #f4c778;
+    font-size: clamp(13px, 1.8cqw, 18px);
+    letter-spacing: .11em;
+}
+
+.start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    margin-top: 8px;
+    padding: 10px 19px;
+    border: 1px solid #ffc96e;
+    border-radius: 8px;
+    background: #ffc363;
+    color: #281709;
+    font-weight: 700;
+    box-shadow: 0 5px 25px #0f050470;
+}
+
+.start:hover:enabled {
+    background: #ffda8f;
+}
+
+.start:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.keys {
+    position: absolute;
+    bottom: 15px;
+    left: 8%;
+    color: #e5cab5;
+    font-size: .75rem;
+}
+
+.keys kbd {
+    font: inherit;
+    color: #fff1dc;
+}
+
+.keys span {
+    margin-inline: 4px;
+    opacity: .55;
+}
+
+@container (max-width: 470px) {
+    .cover .logo {
+        inset: 0 0 auto auto;
+        width: 75cqw;
+        height: 225px;
+        transform: none;
+    }
+
+    .copy {
+        align-self: end;
+        margin-left: 7%;
+        padding: 0 12px 66px 0;
+    }
+
+    .keys {
+        left: 7%;
+    }
+}

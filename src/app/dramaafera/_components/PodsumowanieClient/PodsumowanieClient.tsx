@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { PodsumowanieClientProps } from './types';
 import { formatDate, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
 import IntroSlide from './IntroSlide';
+import PresentationCover from './PresentationCover';
 import EmperorPollSlide from './EmperorPollSlide';
 import RemainingPlayersSlide from './RemainingPlayersSlide';
 import PodiumSlide from './PodiumSlide';
@@ -57,7 +58,7 @@ export default function PodsumowanieClient({
     const [introInitialDelayPassed, setIntroInitialDelayPassed] = useState(false); // Czy minęło początkowe opóźnienie intro
 
     // Konfiguracja automatycznej sekwencji intro
-    const INTRO_INITIAL_DELAY = 760; // ms - opóźnienie przed pierwszym tekstem po zniknięciu czarnego ekranu
+    const INTRO_INITIAL_DELAY = 660; // ms od kliknięcia, które uruchamia muzykę
     // Czasy trwania dla każdego kroku (A, B, C, D, E, F, G) w ms
     const INTRO_STEP_DURATIONS = useMemo(() => [
         240, // A
@@ -66,7 +67,7 @@ export default function PodsumowanieClient({
         235, // DRA
         230, // MA
         225, // A
-        290  // FE
+        385  // AFE — logo wchodzi na akcent około 2,455 s od startu muzyki
     ], []);
 
     // Pre-compute confetti random values - regenerowane przy każdym włączeniu confetti
@@ -314,13 +315,11 @@ export default function PodsumowanieClient({
             
             const audio = backgroundMusicRef.current;
             if (audio) {
-                const audioTimerId = setTimeout(() => {
-                    if (!document.fullscreenElement || backgroundMusicRef.current !== audio) return;
-                    audio.play().catch(() => {
-                        // Intro może działać bez muzyki, jeśli odtwarzanie się nie uda.
-                    });
-                }, 100);
-                pendingTimersRef.current.push(audioTimerId);
+                // Odtwarzanie rozpoczyna się bezpośrednio w obsłudze gestu użytkownika.
+                audio.play().catch((error: unknown) => {
+                    if (error instanceof DOMException && error.name === 'AbortError') return;
+                    console.warn('Nie udało się odtworzyć muzyki intro.', error);
+                });
             }
             
             return;
@@ -520,6 +519,11 @@ export default function PodsumowanieClient({
                 document.documentElement.style.overflow = '';
                 
                 resetBackgroundMusic();
+                if (slides[currentSlide]?.id === 'intro') {
+                    setCurrentStep(0);
+                    setIntroInitialDelayPassed(false);
+                    setIntroBlackOverlay(true);
+                }
             }
         };
 
@@ -542,7 +546,7 @@ export default function PodsumowanieClient({
             document.body.style.overflow = '';
             document.documentElement.style.overflow = '';
         };
-    }, [isPresentationFullscreen, handleNext, resetBackgroundMusic]);
+    }, [isPresentationFullscreen, handleNext, resetBackgroundMusic, slides, currentSlide]);
 
     // useEffect do cleanup przy unmount komponentu
     useEffect(() => {
@@ -574,40 +578,16 @@ export default function PodsumowanieClient({
 
     return (
         <>
-            {/* Widok startowy - przycisk do uruchomienia prezentacji */}
             {!isPresentationFullscreen && (
-                <div className="min-h-screen bg-zinc-800 text-white flex items-center justify-center p-4">
-                    <div className="text-center">
-                        <h1 className="text-4xl font-brook font-bold text-amber-400 mb-4">
-                            🎮 Podsumowanie Tygodnia
-                        </h1>
-                        <p className="text-xl text-gray-300 mb-2">Prezentacja pełnoekranowa</p>
-                        <p className="text-lg text-amber-300 mb-8">({formatDate(date)})</p>
-                        
-                        {/* Przycisk uruchomienia prezentacji */}
-                        <button
-                            onClick={togglePresentationFullscreen}
-                            disabled={!imagesReady || !audioPreloadFinished}
-                            className="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-xl font-bold transition-colors shadow-2xl text-2xl mb-6 hover:scale-105 transform disabled:opacity-50 disabled:cursor-wait disabled:hover:scale-100 disabled:hover:bg-amber-600"
-                        >
-                            {!imagesReady
-                                ? `⏳ Ładowanie grafik ${preload.loaded}/${preload.total}`
-                                : !audioPreloadFinished
-                                    ? '⏳ Ładowanie dźwięku…'
-                                    : '🎬 Rozpocznij Prezentację'}
-                        </button>
-                        
-                        <div className="max-w-md mx-auto">
-                            <p className="text-sm text-gray-400 mb-2">
-                                💡 Prezentacja dostępna tylko w trybie pełnoekranowym
-                            </p>
-                            <p className="text-xs text-gray-500">
-                                <kbd className="bg-zinc-700 px-2 py-1 rounded">Escape</kbd> = wyjście • 
-                                <kbd className="bg-zinc-700 px-2 py-1 rounded ml-1">Spacja/Klik</kbd> = kolejny krok
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <PresentationCover
+                    dateLabel={formatDate(date)}
+                    logo={introLogo}
+                    portraits={randomAvatars.slice(0, Math.min(3, weeklyStats.length))}
+                    loadingLabel={!imagesReady
+                        ? `Ładowanie grafik ${preload.loaded}/${preload.total}`
+                        : !audioPreloadFinished ? 'Ładowanie dźwięku…' : null}
+                    onStart={togglePresentationFullscreen}
+                />
             )}
 
             {/* Pełnoekranowa prezentacja - renderowana przez Portal */}
