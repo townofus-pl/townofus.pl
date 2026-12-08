@@ -5,9 +5,9 @@ import {
     getPlayerRankingHistory,
     getEmperorHistory,
     getRankingAfterSession,
-    getSessionSummaryByDate,
     getEmperorPoll,
 } from '@/app/dramaafera/_services';
+import { getPresentationGamesByDate } from '@/app/dramaafera/_services/games/getAllGamesData';
 import PodsumowanieClient from '@/app/dramaafera/_components/PodsumowanieClient';
 import type { SigmaPlayer, RankingHistoryPoint } from '@/app/dramaafera/_components/PodsumowanieClient';
 import type { RankingHistoryPoint as ServiceRankingHistoryPoint } from '@/app/dramaafera/_services/players/types';
@@ -57,13 +57,13 @@ interface PodsumowaniePageContentProps {
 export async function PodsumowaniePageContent({ date, seasonId }: PodsumowaniePageContentProps) {
     // Fetch all data in parallel
     // Emperor poll: finalized D1 row first, static JSON for older sessions
-    const [weeklyStatsResult, topSigmasResult, emperorHistoryData, rankingAfterSessionData, sessionSummary, emperorPoll] =
+    const [weeklyStatsResult, topSigmasResult, emperorHistoryData, rankingAfterSessionData, topPlayerGames, emperorPoll] =
         await Promise.all([
             getWeeklyStats(date, seasonId),
             getTopSigmas(date, seasonId),
             getEmperorHistory(seasonId),
             getRankingAfterSession(date, seasonId),
-            getSessionSummaryByDate(date, seasonId),
+            getPresentationGamesByDate(date, seasonId),
             getEmperorPoll(date, seasonId),
         ]);
 
@@ -112,11 +112,6 @@ export async function PodsumowaniePageContent({ date, seasonId }: PodsumowaniePa
             cwelRankingHistory[nickname] = mapped;
         }
     }
-
-    // Get detailedGames as topPlayerGames (filter out nulls)
-    const topPlayerGames = sessionSummary.detailedGames.filter(
-        (g): g is NonNullable<typeof g> => g !== null,
-    );
 
     // Ranking after session
     const rankingAfterSession = rankingAfterSessionData ?? [];
