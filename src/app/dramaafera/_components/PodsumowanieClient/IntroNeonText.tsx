@@ -6,7 +6,17 @@ const BEND_DURATION_MS = 6400;
 const FRAME_INTERVAL_MS = 1000 / 30;
 const BAND_COUNT = 80;
 const MAX_RASTER_WIDTH = 1600;
-const SCAN_COLORS = ['#fff92b', '#fff50a', '#cfc200', '#e3d400'];
+const NEON_COLORS = {
+    gold: {
+        stripes: ['#fff92b', '#fff50a', '#cfc200', '#e3d400'],
+        glow: ['#d9b50090', '#eccc009c', '#fff32ae6'],
+    },
+    cwel: {
+        stripes: ['#ff0101', '#f80000', '#bc0000', '#e60000'],
+        glow: ['#e3090990', '#ff01019c', '#ff0101e6'],
+    },
+};
+type NeonColor = keyof typeof NEON_COLORS;
 
 function paintNeon(
     target: CanvasRenderingContext2D,
@@ -15,6 +25,7 @@ function paintNeon(
     fontSize: number,
     fontFamily: string,
     scale: number,
+    colors: (typeof NEON_COLORS)[NeonColor],
 ) {
     const { width, height } = face.canvas;
     face.clearRect(0, 0, width, height);
@@ -24,30 +35,27 @@ function paintNeon(
     face.letterSpacing = `${-.11 * fontSize}px`;
     face.textAlign = 'center';
     face.textBaseline = 'middle';
-    face.fillStyle = '#fff92b';
+    face.fillStyle = colors.stripes[0];
     face.fillText(text, width / 2 - .025 * fontSize, height / 2);
 
     face.globalCompositeOperation = 'source-atop';
     const stripe = .8 * scale;
     for (let row = 0; row * stripe < height; row++) {
-        face.fillStyle = SCAN_COLORS[row % SCAN_COLORS.length];
+        face.fillStyle = colors.stripes[row % colors.stripes.length];
         face.fillRect(0, Math.round(row * stripe), width, Math.round((row + 1) * stripe) - Math.round(row * stripe));
     }
 
-    for (const [radius, color] of [
-        [.23, '#d9b50090'],
-        [.09, '#eccc009c'],
-        [.025, '#fff32ae6'],
-    ] as const) {
+    for (const [index, radius] of [.23, .09, .025].entries()) {
         target.shadowBlur = radius * fontSize;
-        target.shadowColor = color;
+        target.shadowColor = colors.glow[index];
         target.drawImage(face.canvas, 0, 0);
     }
 
     return face.measureText(text).width + 1.6 * fontSize;
 }
 
-export default function IntroNeonText({ text }: { text: string }) {
+export default function IntroNeonText({ text, color = 'gold' }: { text: string; color?: NeonColor }) {
+    const colors = NEON_COLORS[color];
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const startedAt = useRef<number | null>(null);
     const buffers = useRef<{
@@ -118,7 +126,7 @@ export default function IntroNeonText({ text }: { text: string }) {
                 if (surface.width !== width) surface.width = width;
                 if (surface.height !== height) surface.height = height;
             }
-            const artworkWidth = paintNeon(artwork, face, text, rasterFontSize, fontFamily, scale);
+            const artworkWidth = paintNeon(artwork, face, text, rasterFontSize, fontFamily, scale, colors);
             firstBand = Math.max(0, Math.floor((1 - artworkWidth / width) * BAND_COUNT / 2));
             lastBand = BAND_COUNT - firstBand;
             amplitude = .04 * rasterFontSize;
@@ -145,12 +153,12 @@ export default function IntroNeonText({ text }: { text: string }) {
             cancelAnimationFrame(frame);
             reducedMotion.removeEventListener('change', updateMotion);
         };
-    }, [text]);
+    }, [text, colors]);
 
     return (
         <h1 className={`${videotext.className} ${styles.neonWord}`}>
             <canvas ref={canvasRef} className={styles.neonCanvas} aria-hidden="true" />
-            <span className={styles.neonFallback}>{text}</span>
+            <span className={styles.neonFallback} style={{ color: colors.stripes[0], textShadow: `0 0 .025em ${colors.glow[2]}, 0 0 .23em ${colors.glow[0]}` }}>{text}</span>
         </h1>
     );
 }

@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { PodsumowanieClientProps } from './types';
-import { formatDate, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
+import { formatDate, isPodiumHistoryStep, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
 import IntroSlide from './IntroSlide';
 import PresentationCover from './PresentationCover';
+import PresentationStage from './PresentationStage';
 import EmperorPollSlide from './EmperorPollSlide';
 import RemainingPlayersSlide from './RemainingPlayersSlide';
 import PodiumSlide from './PodiumSlide';
@@ -15,6 +16,7 @@ import EmperorHistorySlide from './EmperorHistorySlide';
 import FinalRankingSlide from './FinalRankingSlide';
 import { getRoleIconPath } from '@/app/dramaafera/_utils/gameUtils';
 import { getModifierIcons } from './getModifierIcons';
+import wipeStyles from './SlideWipe.module.css';
 
 const AUDIO_PRELOAD_TIMEOUT_MS = 15_000;
 const PRESENTATION_MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'numeric', timeZone: 'Europe/Warsaw' });
@@ -49,12 +51,12 @@ export default function PodsumowanieClient({
         }
         return {};
     });
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const [showConfetti, setShowConfetti] = useState(false);
+    const [wipePhase, setWipePhase] = useState<'cover' | 'reveal' | null>(null);
+    const pendingSlideChangeRef = useRef<(() => void) | null>(null);
+    const slideWipeAudioRef = useRef<HTMLAudioElement>(null);
     const [introBlackOverlay, setIntroBlackOverlay] = useState(true);
     const backgroundMusicRef = useRef<HTMLAudioElement | null>(null); // Ref zamiast state - nie triggeruje re-render
     const fadeIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null); // Ref dla interwału fade audio
-    const pendingTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]); // Ref dla oczekujących timerów
     const [introInitialDelayPassed, setIntroInitialDelayPassed] = useState(false); // Czy minęło początkowe opóźnienie intro
 
     // Konfiguracja automatycznej sekwencji intro
@@ -69,19 +71,6 @@ export default function PodsumowanieClient({
         225, // A
         385  // AFE — logo wchodzi na akcent około 2,455 s od startu muzyki
     ], []);
-
-    // Pre-compute confetti random values - regenerowane przy każdym włączeniu confetti
-    const generateConfettiPieces = () => {
-        const CONFETTI_COLORS = ['#fbbf24', '#f59e0b', '#d97706', '#ef4444', '#ec4899'];
-        return [...Array(50)].map(() => ({
-            left: Math.random() * 100,
-            color: CONFETTI_COLORS[Math.floor(Math.random() * 5)],
-            duration: 2 + Math.random() * 3,
-            delay: Math.random() * 0.5,
-            rotation: Math.random() * 360,
-        }));
-    };
-    const [confettiPieces, setConfettiPieces] = useState(generateConfettiPieces);
 
     // Sprawdź czy jest remis na 3. miejscu (dwóch graczy z takimi samymi punktami)
     const sortedStatsForTieCheck = [...weeklyStats].sort((a, b) => b.totalPoints - a.totalPoints);
@@ -110,7 +99,7 @@ export default function PodsumowanieClient({
         ...(remainingPlayersCount > 0 ? [{
             id: 'remaining',
             name: 'Pozostali gracze',
-            steps: remainingPlayersCount + 1 // +1 krok na napis "PODSUMOWANIE DAP..."
+            steps: remainingPlayersCount + 2 // Tytuł i lista przed odkryciem graczy
         }] : []),
         {
             id: 'podium',
@@ -210,7 +199,7 @@ export default function PodsumowanieClient({
     const [audioPreloadFinished, setAudioPreloadFinished] = useState(false);
 
     useEffect(() => {
-        if (!imagesReady || !hasGames) return;
+        if (!hasGames) return;
 
         const audio = new Audio();
         audio.preload = 'auto';
@@ -242,7 +231,7 @@ export default function PodsumowanieClient({
             audio.load();
             backgroundMusicRef.current = null;
         };
-    }, [imagesReady, hasGames, audioSrc]);
+    }, [hasGames, audioSrc]);
 
     const resetBackgroundMusic = useCallback(() => {
         if (fadeIntervalRef.current) {
@@ -304,8 +293,42 @@ export default function PodsumowanieClient({
         }
     }, [currentSlide, currentStep, introBlackOverlay, isPresentationFullscreen, introInitialDelayPassed, slides, INTRO_STEP_DURATIONS]);
 
+    const runSlideWipe = useCallback((advance: () => void) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            advance();
+            return;
+        }
+
+        pendingSlideChangeRef.current = advance;
+        setWipePhase('cover');
+
+        const audio = slideWipeAudioRef.current;
+        if (audio) {
+            audio.volume = .8;
+            audio.currentTime = 0;
+            void audio.play().catch(() => {
+                // Przejście działa także wtedy, gdy przeglądarka nie odtworzy efektu.
+            });
+        }
+    }, []);
+
+    const finishWipePhase = () => {
+        const advance = pendingSlideChangeRef.current;
+        if (!advance) return;
+
+        if (wipePhase === 'cover') {
+            advance();
+            setWipePhase('reveal');
+        } else {
+            pendingSlideChangeRef.current = null;
+            setWipePhase(null);
+        }
+    };
+
     // Funkcja do przejścia do kolejnego kroku/slajdu
     const handleNext = useCallback(() => {
+        if (pendingSlideChangeRef.current) return;
+
         const currentSlideConfig = slides[currentSlide];
         
         // Specjalna obsługa pierwszego slajdu intro - usuń czarną warstwę i uruchom muzykę
@@ -332,35 +355,26 @@ export default function PodsumowanieClient({
         
         // Jeśli są jeszcze kroki w bieżącym slajdzie
         if (currentStep < currentSlideConfig.steps - 1) {
-            const sortedStats = [...weeklyStats].sort((a, b) => b.totalPoints - a.totalPoints);
-            const hasThirdPlaceTie = sortedStats.length >= 4 && sortedStats[2].totalPoints === sortedStats[3].totalPoints;
-            
-            if (currentSlideConfig.id === 'podium' && 
-                ((hasThirdPlaceTie && currentStep === PODIUM_TIE_STEPS.firstPlaceReveal - 1) ||
-                 (!hasThirdPlaceTie && currentStep === PODIUM_STANDARD_STEPS.firstPlaceReveal - 1))) {
-                setShowConfetti(true);
-                setConfettiPieces(generateConfettiPieces());
-                const confettiTimer = setTimeout(() => setShowConfetti(false), 5000); // Confetti przez 5 sekund
-                pendingTimersRef.current.push(confettiTimer);
-            }
-            
-            // Fade transition między sigmami, cwelami i emperor-history (każdy krok od kroku 0)
-            if ((currentSlideConfig.id === 'sigmas' || currentSlideConfig.id === 'cwele' || currentSlideConfig.id === 'emperor-history') && currentStep >= 0) {
-                setIsTransitioning(true);
-                const t1 = setTimeout(() => {
-                    setCurrentStep(prev => prev + 1);
-                    const t2 = setTimeout(() => setIsTransitioning(false), 100);
-                    pendingTimersRef.current.push(t2);
-                }, 500);
-                pendingTimersRef.current.push(t1);
+            const nextStep = currentStep + 1;
+            const changesPodiumHistory =
+                currentSlideConfig.id === 'podium' && topPlayerGames.length > 0 &&
+                (isPodiumHistoryStep(currentStep, hasThirdPlaceTie) || isPodiumHistoryStep(nextStep, hasThirdPlaceTie));
+            if (
+                currentSlideConfig.id === 'sigmas' ||
+                currentSlideConfig.id === 'cwele' ||
+                currentSlideConfig.id === 'emperor-history' ||
+                currentSlideConfig.id === 'emperor-poll' ||
+                currentSlideConfig.id === 'final-ranking' ||
+                changesPodiumHistory ||
+                (currentSlideConfig.id === 'remaining' && currentStep === 0)
+            ) {
+                runSlideWipe(() => setCurrentStep(nextStep));
             } else {
-                setCurrentStep(currentStep + 1);
+                setCurrentStep(nextStep);
             }
         } 
         // Jeśli to ostatni krok w slajdzie, przejdź do następnego slajdu
         else if (currentSlide < totalSlides - 1) {
-            const nextSlideConfig = slides[currentSlide + 1];
-            
             // Ścisz muzykę po przejściu z intro (teraz już audio istnieje!) - płynne przejście
             if (currentSlideConfig.id === 'intro' && backgroundMusicRef.current) {
                 const audio = backgroundMusicRef.current;
@@ -389,39 +403,22 @@ export default function PodsumowanieClient({
                 }, stepDuration);
             }
             
-            // Fade transition przy przejściu z 'intro', 'remaining', 'sigmas', 'cwele', lub 'emperor-history' do następnego slajdu
-            if (currentSlideConfig.id === 'intro' || 
-                currentSlideConfig.id === 'sigmas' ||
-                currentSlideConfig.id === 'cwele' ||
-                currentSlideConfig.id === 'emperor-history' ||
-                (currentSlideConfig.id === 'remaining' && nextSlideConfig.id === 'podium')) {
-                setIsTransitioning(true);
-                
-                // Specjalne opóźnienie dla przejścia z intro - 1 sekunda zamiast 0.5s
-                const transitionDelay = currentSlideConfig.id === 'intro' ? 1000 : 500;
-                
-                const t3 = setTimeout(() => {
-                    setCurrentSlide(prev => prev + 1);
-                    setCurrentStep(0);
-                    const t4 = setTimeout(() => setIsTransitioning(false), 100);
-                    pendingTimersRef.current.push(t4);
-                }, transitionDelay);
-                pendingTimersRef.current.push(t3);
-            } else {
+            runSlideWipe(() => {
                 setCurrentSlide(currentSlide + 1);
                 setCurrentStep(0);
-            }
+            });
         }
         // Jeśli to ostatni slajd i ostatni krok, zresetuj
         else {
-            setCurrentSlide(0);
-            setCurrentStep(0);
-            setIntroBlackOverlay(true); // Przywróć czarną warstwę dla restartu
-            setIntroInitialDelayPassed(false); // Zresetuj stan początkowego opóźnienia
-            
-            resetBackgroundMusic();
+            runSlideWipe(() => {
+                setCurrentSlide(0);
+                setCurrentStep(0);
+                setIntroBlackOverlay(true);
+                setIntroInitialDelayPassed(false);
+                resetBackgroundMusic();
+            });
         }
-    }, [currentSlide, currentStep, slides, totalSlides, introBlackOverlay, weeklyStats, resetBackgroundMusic]);
+    }, [currentSlide, currentStep, slides, totalSlides, introBlackOverlay, hasThirdPlaceTie, topPlayerGames.length, resetBackgroundMusic, runSlideWipe]);
 
     // Efekt do aktualizacji wyświetlanych zmian rankingu w zależności od aktualnie wyświetlanego gracza
     useEffect(() => {
@@ -515,6 +512,9 @@ export default function PodsumowanieClient({
                 document.body.style.overflow = 'hidden';
                 document.documentElement.style.overflow = 'hidden';
             } else {
+                pendingSlideChangeRef.current = null;
+                setWipePhase(null);
+                slideWipeAudioRef.current?.pause();
                 document.body.style.overflow = '';
                 document.documentElement.style.overflow = '';
                 
@@ -555,8 +555,6 @@ export default function PodsumowanieClient({
                 clearInterval(fadeIntervalRef.current);
                 fadeIntervalRef.current = null;
             }
-            pendingTimersRef.current.forEach(t => clearTimeout(t));
-            pendingTimersRef.current = [];
         };
     }, []); // Puste dependencies - cleanup tylko przy unmount
 
@@ -578,6 +576,7 @@ export default function PodsumowanieClient({
 
     return (
         <>
+            <audio ref={slideWipeAudioRef} src="/sounds/sfx/whoosh.mp3" preload="auto" />
             {!isPresentationFullscreen && (
                 <PresentationCover
                     dateLabel={formatDate(date)}
@@ -593,14 +592,9 @@ export default function PodsumowanieClient({
             {/* Pełnoekranowa prezentacja - renderowana przez Portal */}
             {isPresentationFullscreen && typeof document !== 'undefined' && createPortal(
                 <div 
-                    className="fixed inset-0 w-screen h-screen bg-black flex items-center justify-center overflow-hidden"
+                    className="fixed inset-0 overflow-hidden bg-black"
                     onClick={handleClick}
                     style={{ 
-                        position: 'fixed',
-                        top: 0,
-                        left: 0,
-                        width: '100vw',
-                        height: '100vh',
                         zIndex: 2147483647, // Maksymalna wartość z-index
                         userSelect: 'none',
                         WebkitUserSelect: 'none',
@@ -608,19 +602,7 @@ export default function PodsumowanieClient({
                         msUserSelect: 'none'
                     }}
                 >
-                    {/* Kontener 16:9 - stałe proporcje na każdym ekranie */}
-                    <div
-                        style={{
-                            position: 'relative',
-                            width: '100%',
-                            height: '100%',
-                            maxWidth: '177.78vh', // 16:9 aspect ratio based on height
-                            maxHeight: '56.25vw',  // 16:9 aspect ratio based on width
-                            aspectRatio: '16/9',
-                            backgroundColor: 'black'
-                        }}
-                        className="text-white cursor-pointer select-none"
-                    >
+                    <PresentationStage>
                         {/* Zawartość prezentacji - tylko tryb pełnoekranowy (inlined renderPresentationContent) */}
                         <>
                             {/* YouTube video - odtwarzanie z wyciszonym dźwiękiem (tylko obraz) - ładowane od początku */}
@@ -639,7 +621,7 @@ export default function PodsumowanieClient({
                                         pointerEvents: 'none',
                                         border: 'none',
                                         opacity: 1,
-                                        filter: isDecember ? 'brightness(0.65)' : 'none'
+                                        filter: isDecember ? 'brightness(0.35)' : 'none'
                                     }}
                                     frameBorder="0"
                                      title="Wideo w tle Among Us"
@@ -648,39 +630,10 @@ export default function PodsumowanieClient({
                                 />
                             </div>
 
-                            {/* Confetti Effect */}
-                            {showConfetti && (
-                                <div className="absolute inset-0 z-40 pointer-events-none overflow-hidden">
-                                    {confettiPieces.map((piece, i) => (
-                                        <div
-                                            key={i}
-                                            className="absolute"
-                                            style={{
-                                                left: `${piece.left}%`,
-                                                top: '-10%',
-                                                width: '10px',
-                                                height: '10px',
-                                                backgroundColor: piece.color,
-                                                animation: `confettiFall ${piece.duration}s linear forwards`,
-                                                animationDelay: `${piece.delay}s`,
-                                                transform: `rotate(${piece.rotation}deg)`
-                                            }}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-
                             {/* SLAJD 0: Intro z czarną warstwą na górze */}
                             {slides[currentSlide]?.id === 'intro' && (
                                 <>
-                                    <div 
-                                        className="absolute inset-0"
-                                        style={{
-                                            opacity: isTransitioning ? 0 : 1,
-                                            transition: 'opacity 1s ease-out', // 1 sekunda fade out dla intro
-                                            zIndex: isTransitioning ? 20 : 10 // Intro na górze podczas fade out
-                                        }}
-                                    >
+                                    <div className="absolute inset-0 z-10">
                                         <IntroSlide
                                             isFullscreen={isFullscreen}
                                             currentStep={currentStep}
@@ -703,52 +656,31 @@ export default function PodsumowanieClient({
                                 </>
                             )}
 
-                            {/* SLAJD: Ankieta Emperor (jeśli istnieje) - natychmiast widoczny pod intro */}
-                            {(slides[currentSlide]?.id === 'emperor-poll' || (isTransitioning && slides[currentSlide]?.id === 'intro' && slides[currentSlide + 1]?.id === 'emperor-poll')) && (
-                                <div 
-                                    className="absolute inset-0"
-                                    style={{
-                                        opacity: 1,
-                                        zIndex: 5
-                                    }}
-                                >
-                                    {/* Podczas fadeoutu intro pokazujemy krok 0 (pytanie), potem normalne kroki */}
+                            {/* SLAJD: Ankieta Emperor */}
+                            {slides[currentSlide]?.id === 'emperor-poll' && emperorPoll && (
+                                <div className="absolute inset-0 z-[5]">
                                     <EmperorPollSlide
                                         isFullscreen={isFullscreen}
-                                        step={(isTransitioning && slides[currentSlide]?.id === 'intro') ? 0 : currentStep}
-                                        emperorPoll={emperorPoll!}
+                                        step={currentStep}
+                                        emperorPoll={emperorPoll}
                                     />
                                 </div>
                             )}
 
-                            {/* SLAJD: Pozostali gracze (jeśli istnieją) - natychmiast widoczny pod intro */}
-                            {(slides[currentSlide]?.id === 'remaining' || (isTransitioning && slides[currentSlide]?.id === 'intro' && slides[currentSlide + 1]?.id === 'remaining')) && (
-                                <div 
-                                    className="absolute inset-0"
-                                    style={{
-                                        opacity: slides[currentSlide]?.id === 'remaining' ? (isTransitioning ? 0 : 1) : 1,
-                                        transition: slides[currentSlide]?.id === 'remaining' && isTransitioning ? 'opacity 0.5s ease-out' : 'none',
-                                        zIndex: 5
-                                    }}
-                                >
-                                    {/* Podczas fadeoutu intro pokazujemy krok 0 (napis "PODSUMOWANIE..."), potem normalne kroki */}
+                            {/* SLAJD: Pozostali gracze */}
+                            {slides[currentSlide]?.id === 'remaining' && (
+                                <div className="absolute inset-0 z-[5]">
                                     <RemainingPlayersSlide
                                         isFullscreen={isFullscreen}
                                         weeklyStats={weeklyStats}
-                                        step={(isTransitioning && slides[currentSlide]?.id === 'intro') ? 0 : currentStep}
+                                        step={currentStep}
                                     />
                                 </div>
                             )}
 
                             {/* SLAJD: Podium */}
                             {slides[currentSlide]?.id === 'podium' && (
-                                <div 
-                                    className="absolute inset-0"
-                                    style={{
-                                        opacity: isTransitioning ? 0 : 1,
-                                        animation: isTransitioning ? 'none' : 'fadeIn 0.6s ease-in forwards'
-                                    }}
-                                >
+                                <div className="absolute inset-0">
                                     <PodiumSlide seasonId={seasonId}
                                         isFullscreen={isFullscreen}
                                         weeklyStats={weeklyStats}
@@ -765,7 +697,6 @@ export default function PodsumowanieClient({
                                 <SigmasSlide seasonId={seasonId}
                                     isFullscreen={isFullscreen}
                                     currentStep={currentStep}
-                                    isTransitioning={isTransitioning}
                                     topSigmas={topSigmas}
                                     weeklyStats={weeklyStats}
                                     sigmaRankingHistory={sigmaRankingHistory}
@@ -780,7 +711,6 @@ export default function PodsumowanieClient({
                                 <CweleSlide seasonId={seasonId}
                                     isFullscreen={isFullscreen}
                                     currentStep={currentStep}
-                                    isTransitioning={isTransitioning}
                                     topCwele={topCwele}
                                     weeklyStats={weeklyStats}
                                     cwelRankingHistory={cwelRankingHistory}
@@ -795,7 +725,6 @@ export default function PodsumowanieClient({
                                 <EmperorHistorySlide
                                     isFullscreen={isFullscreen}
                                     currentStep={currentStep}
-                                    isTransitioning={isTransitioning}
                                     emperorHistory={emperorHistory}
                                 />
                             )}
@@ -810,8 +739,17 @@ export default function PodsumowanieClient({
                                     date={date}
                                 />
                             )}
+                            {wipePhase && (
+                                <div className={wipeStyles.frame} aria-hidden="true">
+                                    <div
+                                        key={wipePhase}
+                                        className={`${wipeStyles.band} ${wipeStyles[wipePhase]}`}
+                                        onAnimationEnd={finishWipePhase}
+                                    />
+                                </div>
+                            )}
                         </>
-                    </div>
+                    </PresentationStage>
                 </div>,
                 document.body // Renderuje bezpośrednio w body, poza layout Next.js
             )}

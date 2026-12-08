@@ -1,6 +1,7 @@
 import { EmperorPoll } from './types';
 import { videotext } from './constants';
 import { AvatarImageSized } from './AvatarImage';
+import IntroNeonText from './IntroNeonText';
 
 interface EmperorPollSlideProps {
     isFullscreen: boolean;
@@ -9,22 +10,11 @@ interface EmperorPollSlideProps {
 }
 
 export default function EmperorPollSlide({ isFullscreen, step, emperorPoll }: EmperorPollSlideProps) {
-    // Krok 0: Pytanie
+    // Krok 0: Tytuł ankiety
     if (step === 0) {
         return (
-            <div className="relative flex items-center justify-center h-full">
-                <div className="text-center px-8">
-                    <h1 
-                        className={`${videotext.className} font-bold leading-tight ${isFullscreen ? 'text-9xl' : 'text-5xl'}`}
-                        style={{
-                            color: 'rgba(226, 185, 49, 1)',
-                            textShadow: '0 0 20px rgba(194, 165, 69, 0.5)',
-                            letterSpacing: isFullscreen ? '-0.05em' : '-0.02em'
-                        }}
-                    >
-                        KTO ZOSTANIE EMPEROREM<br />WEDŁUG ANKIETOWANYCH?
-                    </h1>
-                </div>
+            <div className="relative flex h-full w-full items-center justify-center [container-type:inline-size]">
+                <IntroNeonText text="ANKIETA" />
             </div>
         );
     }
@@ -40,10 +30,10 @@ export default function EmperorPollSlide({ isFullscreen, step, emperorPoll }: Em
 
     return (
         <div className="relative flex items-center justify-center h-full px-8">
-            <div className="flex flex-col items-center w-full max-w-7xl">
+            <div className={`${videotext.className} flex w-full max-w-7xl flex-col items-center`}>
                 {/* Tytuł */}
                 <h2 
-                    className={`${videotext.className} font-bold mb-8 ${isFullscreen ? 'text-9xl' : 'text-4xl'}`}
+                    className={`font-bold mb-8 ${isFullscreen ? 'text-9xl' : 'text-4xl'}`}
                     style={{ 
                         color: 'rgba(245, 216, 122, 1)',
                         letterSpacing: isFullscreen ? '-0.05em' : '-0.02em'
@@ -55,8 +45,8 @@ export default function EmperorPollSlide({ isFullscreen, step, emperorPoll }: Em
                 {/* Wykres słupkowy */}
                 <div className="flex items-end justify-center" style={{ gap: `${gap}px`, minHeight: `${chartHeight + 150}px` }}>
                     {sortedVotes.map((vote, index) => {
-                        const barHeight = Math.max(50, (vote.votes / maxVotes) * chartHeight);
                         const percentage = Math.round((vote.votes / safeTotalVotes) * 100);
+                        const barHeight = percentage === 0 ? 4 : Math.max(50, (vote.votes / maxVotes) * chartHeight);
 
                         return (
                             <div 
@@ -129,7 +119,7 @@ export default function EmperorPollSlide({ isFullscreen, step, emperorPoll }: Em
                                             }}
                                         />
                                     </div>
-                                    <div className={`font-bold text-white mt-2 text-center ${isFullscreen ? 'text-2xl' : 'text-lg'}`}>
+                                    <div className={`mt-2 text-center font-bold uppercase text-white ${isFullscreen ? 'text-2xl' : 'text-lg'}`}>
                                         {vote.nickname}
                                     </div>
                                 </div>

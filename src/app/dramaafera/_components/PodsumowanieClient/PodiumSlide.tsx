@@ -1,9 +1,11 @@
 import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 import { WeeklyPlayerStats } from './types';
 import { UIGameData } from '@/app/dramaafera/_services/games/types';
-import { videotext, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
+import { videotext, isPodiumHistoryStep, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
 import PlayerHistory from './PlayerHistory';
 import { AvatarImageFill } from './AvatarImage';
+import styles from './PodiumSlide.module.css';
 
 interface PodiumSlideProps {
     seasonId: number;
@@ -24,6 +26,12 @@ export default function PodiumSlide({
     currentStep,
     seasonId,
 }: PodiumSlideProps) {
+    const emperorBassRef = useRef<HTMLAudioElement>(null);
+    useEffect(() => {
+        const audio = emperorBassRef.current;
+        return () => audio?.pause();
+    }, []);
+
     // Sortuj według punktów DAP (malejąco) żeby mieć prawidłową TOP 3
     const sortedStats = [...weeklyStats].sort((a, b) => b.totalPoints - a.totalPoints);
     
@@ -34,10 +42,7 @@ export default function PodiumSlide({
     // Określenie opacity podium na podstawie kroku (overlay histori gier)
     // Przy remisie: krok 2=historia 1. z remisu, 3=historia 2. z remisu, 6=historia 2., 9=historia 1.
     // Normalnie: krok 2=historia 3., 5=historia 2., 8=historia 1.
-    const showHistorySteps: number[] = hasThirdPlaceTie 
-        ? [PODIUM_TIE_STEPS.tiedThirdPlaceHistory1, PODIUM_TIE_STEPS.tiedThirdPlaceHistory2, PODIUM_TIE_STEPS.secondPlaceHistory, PODIUM_TIE_STEPS.firstPlaceHistory]
-        : [PODIUM_STANDARD_STEPS.thirdPlaceHistory, PODIUM_STANDARD_STEPS.secondPlaceHistory, PODIUM_STANDARD_STEPS.firstPlaceHistory];
-    const podiumOpacity = showHistorySteps.includes(currentStep) ? 0 : 1;
+    const podiumOpacity = isPodiumHistoryStep(currentStep, hasThirdPlaceTie) ? 0 : 1;
     const secondPlaceStyle = {
         left: isFullscreen ? '13.5%' : '12%',
         top: isFullscreen ? '24%' : '8%',
@@ -53,15 +58,30 @@ export default function PodiumSlide({
     const showActualSecondPlace = hasThirdPlaceTie
         ? currentStep >= PODIUM_TIE_STEPS.secondPlaceReveal
         : currentStep >= PODIUM_STANDARD_STEPS.secondPlaceReveal;
-    const showActualFirstPlace = hasThirdPlaceTie
-        ? currentStep >= PODIUM_TIE_STEPS.firstPlaceReveal
-        : currentStep >= PODIUM_STANDARD_STEPS.firstPlaceReveal;
+    const emperorRevealStep = hasThirdPlaceTie
+        ? PODIUM_TIE_STEPS.firstPlaceReveal
+        : PODIUM_STANDARD_STEPS.firstPlaceReveal;
+    const showActualFirstPlace = currentStep >= emperorRevealStep;
+    const emperorImpact = currentStep === emperorRevealStep && Boolean(sortedStats[0]);
     
     return (
         <>
+            <audio ref={emperorBassRef} src="/sounds/sfx/emperor_bass.mp3" preload="auto" />
+            {showActualFirstPlace && sortedStats[0] && (
+                <div className={styles.emperorLight} aria-hidden="true" />
+            )}
             {/* Główne podium - używa grafiki podium.png */}
             <div 
-                className="absolute left-0 right-0 flex justify-center z-10" 
+                className={`absolute left-0 right-0 z-10 flex justify-center ${emperorImpact ? styles.impact : ''}`}
+                onAnimationStart={(event) => {
+                    if (!emperorImpact || event.target !== event.currentTarget) return;
+                    const audio = emperorBassRef.current;
+                    if (!audio) return;
+                    audio.currentTime = 0;
+                    void audio.play().catch(() => {
+                        // Efekt wizualny działa również bez dźwięku.
+                    });
+                }}
                 style={{ 
                     bottom: 0, 
                     margin: 0, 
@@ -94,7 +114,7 @@ export default function PodiumSlide({
                                         top: isFullscreen ? '-15%' : '3%',
                                         width: isFullscreen ? '260px' : '80px',
                                         opacity: 0,
-                                        animation: 'fadeIn 1s ease-out 0.5s forwards'
+                                        animation: 'fadeIn 0.32s ease-out 0.4s forwards'
                                     }}
                                 >
                                     <div 
@@ -110,7 +130,7 @@ export default function PodiumSlide({
                             )}
 
                             {/* Pierwszy gracz z remisu - górny kwadrat */}
-                            <div className="absolute" style={{ 
+                            <div className={`absolute ${styles.tile} ${styles.third}`} style={{
                                 right: isFullscreen ? '13.5%' : '12%', 
                                 top: isFullscreen ? '-5%' : '8%',
                                 width: isFullscreen ? '260px' : '80px',
@@ -118,13 +138,7 @@ export default function PodiumSlide({
                             }}>
                                 
                                 <div 
-                                    className={`relative w-full h-full transition-transform duration-1000 ${
-                                        currentStep >= 1 ? 'flip-card-flipped' : ''
-                                    }`}
-                                    style={{ 
-                                        transformStyle: 'preserve-3d',
-                                        perspective: '1000px'
-                                    }}
+                                    className={`${styles.card} ${currentStep >= 1 ? styles.flipped : ''}`}
                                 >
                                     {/* Tylna strona - znak zapytania */}
                                     <div 
@@ -168,7 +182,7 @@ export default function PodiumSlide({
                             </div>
 
                             {/* Drugi gracz z remisu - dolny kwadrat */}
-                            <div className="absolute" style={{ 
+                            <div className={`absolute ${styles.tile} ${styles.tiedThird}`} style={{
                                 right: isFullscreen ? '13.5%' : '12%', 
                                 top: isFullscreen ? '30%' : '35%',
                                 width: isFullscreen ? '260px' : '80px',
@@ -176,13 +190,7 @@ export default function PodiumSlide({
                             }}>
                                 
                                 <div 
-                                    className={`relative w-full h-full transition-transform duration-1000 ${
-                                        currentStep >= 1 ? 'flip-card-flipped' : ''
-                                    }`}
-                                    style={{ 
-                                        transformStyle: 'preserve-3d',
-                                        perspective: '1000px'
-                                    }}
+                                    className={`${styles.card} ${currentStep >= 1 ? styles.flipped : ''}`}
                                 >
                                     {/* Tylna strona - znak zapytania */}
                                     <div 
@@ -227,7 +235,7 @@ export default function PodiumSlide({
                         </>
                     ) : (
                         // NORMALNIE - jeden kafelek
-                        <div className="absolute" style={{ 
+                        <div className={`absolute ${styles.tile} ${styles.third}`} style={{
                             right: isFullscreen ? '13.5%' : '12%', 
                             top: isFullscreen ? '30%' : '12%',
                             width: isFullscreen ? '260px' : '80px',
@@ -242,7 +250,7 @@ export default function PodiumSlide({
                                         marginBottom: isFullscreen ? '20px' : '10px',
                                         width: isFullscreen ? '300px' : '150px',
                                         opacity: 0,
-                                        animation: 'fadeIn 1s ease-out 0.5s forwards'
+                                        animation: 'fadeIn 0.32s ease-out 0.4s forwards'
                                     }}
                                 >
                                     <div 
@@ -258,13 +266,7 @@ export default function PodiumSlide({
                             )}
                         
                         <div 
-                            className={`relative w-full h-full transition-transform duration-1000 ${
-                                currentStep >= 1 ? 'flip-card-flipped' : ''
-                            }`}
-                            style={{ 
-                                transformStyle: 'preserve-3d',
-                                perspective: '1000px'
-                            }}
+                            className={`${styles.card} ${currentStep >= 1 ? styles.flipped : ''}`}
                         >
                             {/* Tylna strona - znak zapytania */}
                             <div 
@@ -312,7 +314,7 @@ export default function PodiumSlide({
                     )}
 
                     {/* 2. miejsce - lewa pozycja */}
-                    <div className="absolute" style={secondPlaceStyle}>
+                    <div className={`absolute ${styles.tile} ${styles.second}`} style={secondPlaceStyle}>
                         {/* Napisy nad avatarem - pokazują się po odkryciu */}
                         {showActualSecondPlace && sortedStats[1] && (
                             <div 
@@ -322,7 +324,7 @@ export default function PodiumSlide({
                                     marginBottom: isFullscreen ? '20px' : '10px',
                                     width: isFullscreen ? '300px' : '150px',
                                     opacity: 0,
-                                    animation: 'fadeIn 1s ease-out 0.5s forwards'
+                                    animation: 'fadeIn 0.32s ease-out 0.4s forwards'
                                 }}
                             >
                                 <div 
@@ -338,9 +340,7 @@ export default function PodiumSlide({
                         )}
                         
                         <div 
-                            className={`flip-card-container ${
-                                showActualSecondPlace ? 'flip-card-flipped' : ''
-                            }`}
+                            className={`${styles.card} ${showActualSecondPlace ? styles.flipped : ''}`}
                         >
                             {/* Tylna strona - znak zapytania */}
                             <div 
@@ -387,7 +387,7 @@ export default function PodiumSlide({
                     </div>
 
                     {/* 1. miejsce - środkowa pozycja (najwyższa) */}
-                    <div className="absolute" style={firstPlaceStyle}>
+                    <div className={`absolute ${styles.tile}`} style={firstPlaceStyle}>
                         {/* Napisy nad avatarem - EMPEROR, nick, DAP */}
                         {showActualFirstPlace && sortedStats[0] && (
                             <div 
@@ -397,7 +397,7 @@ export default function PodiumSlide({
                                     marginBottom: isFullscreen ? '30px' : '15px',
                                     width: isFullscreen ? '700px' : '200px',
                                     opacity: 0,
-                                    animation: 'fadeIn 1s ease-out 0.5s forwards'
+                                    animation: 'fadeIn 0.32s ease-out 0.4s forwards'
                                 }}
                             >
                                 <div 
@@ -423,13 +423,7 @@ export default function PodiumSlide({
                         )}
                         
                         <div 
-                            className={`relative w-full h-full transition-transform duration-1000 ${
-                                showActualFirstPlace ? 'flip-card-flipped' : ''
-                            }`}
-                            style={{ 
-                                transformStyle: 'preserve-3d',
-                                perspective: '1000px'
-                            }}
+                            className={`${styles.card} ${showActualFirstPlace ? styles.flipped : ''}`}
                         >
                             {/* Tylna strona - znak zapytania */}
                             <div 
@@ -455,7 +449,7 @@ export default function PodiumSlide({
                             >
                                 {sortedStats[0] && (
                                     <div 
-                                        className="relative w-full h-full"
+                                        className={`relative h-full w-full ${styles.emperorPortrait}`}
                                         style={{
                                             border: '6px solid rgba(245, 216, 122, 1)',
                                             backgroundColor: 'rgba(0, 0, 0, 0.6)'
@@ -469,10 +463,6 @@ export default function PodiumSlide({
                                                 boxShadow: 'inset 0 0 60px rgba(197, 176, 98, 0.5), inset 0 0 25px rgba(207, 178, 72, 0.3)'
                                             }}
                                         />
-                                        {/* Korona */}
-                                        <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-5xl">
-                                            👑
-                                        </div>
                                     </div>
                                 )}
                             </div>

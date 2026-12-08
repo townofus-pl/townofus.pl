@@ -2,35 +2,22 @@ import Image from 'next/image';
 import { EmperorHistoryEntry } from './types';
 import { videotext } from './constants';
 import { AvatarImageFill } from './AvatarImage';
+import IntroNeonText from './IntroNeonText';
 
 interface EmperorHistorySlideProps {
     isFullscreen: boolean;
     currentStep: number;
-    isTransitioning: boolean;
     emperorHistory: EmperorHistoryEntry[];
 }
 
-export default function EmperorHistorySlide({ isFullscreen, currentStep, isTransitioning, emperorHistory }: EmperorHistorySlideProps) {
+export default function EmperorHistorySlide({ isFullscreen, currentStep, emperorHistory }: EmperorHistorySlideProps) {
     if (emperorHistory.length === 0) return null;
 
     // Krok 0: Tytuł
     if (currentStep === 0) {
         return (
-            <div 
-                className="relative w-full h-full flex items-center justify-center"
-                style={{
-                    opacity: isTransitioning ? 0 : 1,
-                    transition: 'opacity 0.5s ease-out'
-                }}
-            >
-                <h1 
-                    className={`${videotext.className} font-bold text-red-400 text-center ${isFullscreen ? 'text-9xl' : 'text-5xl'}`}
-                    style={{
-                        textShadow: '0 0 40px rgba(239, 68, 68, 0.7)'
-                    }}
-                >
-                    LISTA DE<br />EMPERADORES
-                </h1>
+            <div className="relative flex h-full w-full items-center justify-center [container-type:inline-size] [--intro-neon-size:9cqw]">
+                <IntroNeonText text="EMPERADORES" />
             </div>
         );
     }
@@ -38,18 +25,12 @@ export default function EmperorHistorySlide({ isFullscreen, currentStep, isTrans
     // Krok 1: Pokazanie całej listy
     return (
         <div 
-            className="relative w-full h-full flex flex-col items-center justify-center px-8"
-            style={{
-                opacity: isTransitioning ? 0 : 1,
-                transition: 'opacity 0.5s ease-out'
-            }}
+            className="relative flex h-full w-full flex-col items-center justify-center px-8"
         >
             {/* Tytuł na górze */}
-            <h1 
-                className={`${videotext.className} font-bold text-red-400 mb-6 ${isFullscreen ? 'text-6xl' : 'text-4xl'}`}
-                style={{
-                    textShadow: '0 0 40px rgba(239, 68, 68, 0.7)'
-                }}
+            <h1
+                className={`${videotext.className} mb-6 font-bold text-red-400 ${isFullscreen ? 'text-6xl' : 'text-4xl'}`}
+                style={{ textShadow: '0 0 40px rgba(239, 68, 68, 0.7)' }}
             >
                 LISTA DE EMPERADORES
             </h1>
