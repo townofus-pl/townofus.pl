@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import standardLogo from '../../../../../public/images/among_us_drama_afera_logo.png';
-import santaLogo from '../../../../../public/images/among_us_drama_afera_logo_santa.png';
 import type { PodsumowanieClientProps } from './types';
 import { formatDate, isPodiumHistoryStep, PODIUM_STANDARD_STEPS, PODIUM_TIE_STEPS } from './constants';
 import IntroSlide from './IntroSlide';
@@ -21,6 +19,8 @@ import { getModifierIcons } from './getModifierIcons';
 import wipeStyles from './SlideWipe.module.css';
 
 const AUDIO_PRELOAD_TIMEOUT_MS = 15_000;
+const STANDARD_LOGO = { src: '/images/among_us_drama_afera_logo.png', width: 218, height: 215 };
+const SANTA_LOGO = { src: '/images/among_us_drama_afera_logo_santa.png', width: 1066, height: 1072 };
 const PRESENTATION_MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'numeric', timeZone: 'Europe/Warsaw' });
 
 export default function PodsumowanieClient({
@@ -38,7 +38,7 @@ export default function PodsumowanieClient({
     seasonId,
 }: PodsumowanieClientProps) {
     const [isDecember] = useState(() => PRESENTATION_MONTH.format(new Date()) === '12');
-    const introLogo = isDecember ? santaLogo : standardLogo;
+    const introLogo = isDecember ? SANTA_LOGO : STANDARD_LOGO;
     const audioSrc = isDecember ? '/sounds/DAswieta.mp3' : '/sounds/among us DRAMA AFERA.mp3';
     const backgroundVideoId = isDecember ? 'mpfQE5OXVuk' : '6BFhVrifW-0';
     const [currentSlide, setCurrentSlide] = useState(0);
