@@ -1,0 +1,47 @@
+.frame {
+    position: absolute;
+    inset: 0;
+    z-index: 110;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.band {
+    position: absolute;
+    inset: -2% -6%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #cbb45c 3%,
+        #8b773b 8%,
+        #927c3d 78%,
+        #bfa650 95%,
+        #d2b961 97%,
+        transparent
+    );
+}
+
+.cover {
+    animation: cover .3s cubic-bezier(.59, .08, .73, .55) both;
+}
+
+.reveal {
+    animation: reveal .24s cubic-bezier(.24, .45, .46, 1) both;
+}
+
+@keyframes cover {
+    from { transform: translateX(-103%) skewX(2deg); }
+    to { transform: translateX(0) skewX(2deg); }
+}
+
+@keyframes reveal {
+    from { transform: translateX(0) skewX(2deg); }
+    to { transform: translateX(103%) skewX(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover,
+    .reveal {
+        animation-duration: 1ms;
+    }
+}

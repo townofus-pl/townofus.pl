@@ -73,7 +73,7 @@ export const RankingChart: FC<RankingChartProps> = ({ data, isFullscreen, weekDa
 
     const margin = { top: 20, right: 30, bottom: 40, left: 60 };
     const width = 800;
-    const height = 400;
+    const height = 610;
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
 
@@ -118,7 +118,6 @@ export const RankingChart: FC<RankingChartProps> = ({ data, isFullscreen, weekDa
         <svg 
             viewBox={`0 0 ${width} ${height}`}
             className="w-full h-auto"
-            style={{ maxHeight: isFullscreen ? '500px' : '300px' }}
         >
             <g transform={`translate(${margin.left}, ${margin.top})`}>
                 {/* Linie siatki poziome */}

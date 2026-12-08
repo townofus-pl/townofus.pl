@@ -1,0 +1,111 @@
+.textFrame {
+    container-type: inline-size;
+}
+
+.logoImpact {
+    animation: logo-shake var(--logo-impact-duration) step-end;
+}
+
+.impactBackdrop {
+    position: absolute;
+    inset: -6%;
+}
+
+.backdropShade {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 1%, #c450248c 0%, #89301655 31%, transparent 58%),
+        radial-gradient(ellipse at 50% 77%, #f37b38ad 0%, #b9461c78 29%, transparent 61%),
+        radial-gradient(ellipse at 50% 48%, transparent 19%, #0007 76%, #030100dd 100%),
+        linear-gradient(180deg, #170a04cc 0%, #050201c9 47%, #2a0d05c9 78%, #070301e0 100%);
+}
+
+.logoGlow {
+    position: absolute;
+    inset: 51% 6% -10%;
+    background: radial-gradient(ellipse at 50% 47%, #ff8c45ed, #e45c26bd 29%, #a6381a5e 51%, transparent 73%);
+    pointer-events: none;
+}
+
+.logoImage {
+    composes: colorGrade from './PresentationLogo.module.css';
+    --logo-shadow: drop-shadow(0 16px 21px #090301d9) drop-shadow(0 4px 8px #000b);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Stare PNG pokazywało 725 widocznych pikseli na 1920 pikseli obrazu. */
+    width: calc(101% * 725 / 1920);
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+    filter: var(--logo-color-grade) var(--logo-shadow);
+}
+
+.logoFringe {
+    animation: logo-fringe var(--logo-impact-duration) step-end;
+}
+
+@keyframes logo-shake {
+    0% { transform: translate(-1.25%, .67%); }
+    4.12% { transform: translate(2.5%, -5.62%); }
+    9.61% { transform: translate(.33%, -.8%); }
+    15.1% { transform: translate(-2%, -4%); }
+    20.59% { transform: translate(-.35%, -.33%); }
+    24.7% { transform: translate(-1.66%, 2.42%); }
+    31.56% { transform: translate(-.34%, .39%); }
+    35.68% { transform: translate(2.37%, 1.96%); }
+    41.18% { transform: translate(-.13%, -1.56%); }
+    46.66% { transform: translate(.37%, -.53%); }
+    50.79% { transform: translate(-.42%, .9%); }
+    56.26% { transform: translate(.14%, .63%); }
+    59.03% { transform: translate(-.04%, .15%); }
+    63.14% { transform: translate(-.88%, .44%); }
+    71.38% { transform: translate(-.36%, .09%); }
+    76.85% { transform: translate(-.11%, .07%); }
+    82.35% { transform: translate(-.16%, .11%); }
+    86.47% { transform: translate(-.58%, -.07%); }
+    91.97% { transform: translate(-.08%, .07%); }
+    96.09% { transform: translate(.27%, .3%); }
+    100% { transform: none; }
+}
+
+@keyframes logo-fringe {
+    from { filter: var(--logo-color-grade) var(--logo-fringe) var(--logo-shadow); }
+    to { filter: var(--logo-color-grade) var(--logo-shadow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logoImpact,
+    .logoFringe {
+        animation: none;
+    }
+}
+
+.neonWord {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 1em;
+    margin: 0;
+    font-size: var(--intro-neon-size, 16.7cqw);
+    font-weight: bold;
+    line-height: 1;
+    letter-spacing: -.11em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.neonCanvas {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2.2em;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.neonCanvas[data-ready='true'] + .neonFallback {
+    opacity: 0;
+}

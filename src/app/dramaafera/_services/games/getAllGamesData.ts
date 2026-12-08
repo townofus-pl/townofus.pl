@@ -24,7 +24,15 @@ import { getRoleAliases } from '@/app/dramaafera/_utils/roleAliases';
 // See `chunkedInQuery` and `MAX_BIND_VALUES` comments for context.
 // roleName is for role-profile summaries only: each game's playersData contains
 // only participants who held that role; game-wide winner/player totals are partial.
-export async function getAllGamesData(seasonId?: number, roleName?: string): Promise<UIGameData[]> {
+export function getAllGamesData(seasonId?: number, roleName?: string): Promise<UIGameData[]> {
+  return getGamesData(seasonId, roleName);
+}
+
+export function getPresentationGamesByDate(date: string, seasonId: number): Promise<UIGameData[]> {
+  return getGamesData(seasonId, undefined, date);
+}
+
+async function getGamesData(seasonId?: number, roleName?: string, date?: string): Promise<UIGameData[]> {
   const season = seasonId ?? CURRENT_SEASON;
   const prisma = await getDatabaseClient();
 
@@ -46,8 +54,11 @@ export async function getAllGamesData(seasonId?: number, roleName?: string): Pro
   const games = roleStats ? await chunkedInQuery(Array.from(new Set(roleStats.map(stat => stat.gameId))), chunk =>
     prisma.game.findMany({ where: { ...buildSeasonGameWhere(season), id: { in: chunk } } }),
   ) : await prisma.game.findMany({
-    where: buildSeasonGameWhere(seasonId),
-    orderBy: { startTime: 'desc' },
+    where: {
+      ...buildSeasonGameWhere(seasonId),
+      ...(date ? { gameIdentifier: { startsWith: date } } : {}),
+    },
+    orderBy: date ? { gameIdentifier: 'asc' } : { startTime: 'desc' },
   });
 
   if (games.length === 0) {
