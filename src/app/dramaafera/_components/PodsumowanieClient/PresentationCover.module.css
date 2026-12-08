@@ -44,9 +44,18 @@
     inset: 50% 3% auto auto;
     width: 76.5cqw;
     height: min(76.5cqw, 148%);
-    object-fit: contain;
+    display: grid;
+    place-items: center;
+    container-type: size;
     transform: translate(20.6%, -50%);
-    filter: drop-shadow(0 6px 12px #150705);
+}
+
+.logoImage {
+    composes: colorGrade from './PresentationLogo.module.css';
+    /* Zachowaj widoczną szerokość starego logo wewnątrz jego pełnej ramki. */
+    width: min(37.76cqw, 37.76cqh);
+    height: auto;
+    filter: var(--logo-color-grade) drop-shadow(0 6px 12px #150705);
 }
 
 .copy {

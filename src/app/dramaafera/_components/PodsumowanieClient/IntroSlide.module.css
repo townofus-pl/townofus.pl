@@ -29,15 +29,17 @@
 }
 
 .logoImage {
+    composes: colorGrade from './PresentationLogo.module.css';
     --logo-shadow: drop-shadow(0 16px 21px #090301d9) drop-shadow(0 4px 8px #000b);
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 101%;
+    /* Stare PNG pokazywało 725 widocznych pikseli na 1920 pikseli obrazu. */
+    width: calc(101% * 725 / 1920);
     max-width: none;
     height: auto;
     transform: translate(-50%, -50%);
-    filter: var(--logo-shadow);
+    filter: var(--logo-color-grade) var(--logo-shadow);
 }
 
 .logoFringe {
@@ -69,8 +71,8 @@
 }
 
 @keyframes logo-fringe {
-    from { filter: var(--logo-fringe) var(--logo-shadow); }
-    to { filter: var(--logo-shadow); }
+    from { filter: var(--logo-color-grade) var(--logo-fringe) var(--logo-shadow); }
+    to { filter: var(--logo-color-grade) var(--logo-shadow); }
 }
 
 @media (prefers-reduced-motion: reduce) {

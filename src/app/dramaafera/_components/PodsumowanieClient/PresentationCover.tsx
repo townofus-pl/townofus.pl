@@ -1,10 +1,10 @@
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { AvatarImageFill } from './AvatarImage';
 import styles from './PresentationCover.module.css';
 
 interface PresentationCoverProps {
     dateLabel: string;
-    logo: string;
+    logo: StaticImageData;
     portraits: string[];
     loadingLabel: string | null;
     onStart: () => void;
@@ -28,13 +28,9 @@ export default function PresentationCover({
                     ))}
                 </div>
                 <div className={styles.shade} aria-hidden="true" />
-                <Image
-                    src={logo}
-                    alt="Drama Afera"
-                    width={1920}
-                    height={1920}
-                    className={styles.logo}
-                />
+                <div className={styles.logo}>
+                    <Image src={logo} alt="Drama Afera" loading="eager" className={styles.logoImage} />
+                </div>
                 <div className={styles.copy}>
                     <p className={styles.date}>{dateLabel}</p>
                     <h1 id="presentation-title" className="font-brook">

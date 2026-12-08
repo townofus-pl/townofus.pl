@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { useId, type CSSProperties } from 'react';
 import { videotext } from './constants';
 import { AvatarImageFill } from './AvatarImage';
@@ -66,7 +66,7 @@ function LogoGlitchFilter({ id }: { id: string }) {
 }
 
 interface IntroSlideProps {
-    logoSrc: string;
+    logoSrc: StaticImageData;
     isFullscreen: boolean;
     currentStep: number;
     introInitialDelayPassed: boolean;
@@ -118,8 +118,6 @@ export default function IntroSlide({
                     <Image
                         src={logoSrc}
                         alt="Drama Afera Intro"
-                        width={isFullscreen ? 1800 : 700}
-                        height={isFullscreen ? 1800 : 700}
                         className={`${styles.logoImage} ${isLogoVisible ? styles.logoFringe : ''}`}
                         style={{ '--logo-fringe': `url("#${filterId}")` } as CSSProperties}
                     />

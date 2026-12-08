@@ -1,0 +1,3 @@
+.colorGrade {
+    --logo-color-grade: saturate(.84) contrast(.88) brightness(1.04);
+}
