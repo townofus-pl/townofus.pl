@@ -67,7 +67,6 @@ function LogoGlitchFilter({ id }: { id: string }) {
 
 interface IntroSlideProps {
     logoSrc: StaticImageData;
-    santaLogo: boolean;
     isFullscreen: boolean;
     currentStep: number;
     introInitialDelayPassed: boolean;
@@ -80,7 +79,6 @@ export default function IntroSlide({
     introInitialDelayPassed,
     randomAvatars,
     logoSrc,
-    santaLogo,
 }: IntroSlideProps) {
     const introText = INTRO_TEXTS[currentStep];
     const filterId = useId();
@@ -119,7 +117,6 @@ export default function IntroSlide({
                     <div className={styles.logoGlow} aria-hidden="true" />
                     <Image
                         src={logoSrc}
-                        data-santa-logo={santaLogo || undefined}
                         alt="Drama Afera Intro"
                         className={`${styles.logoImage} ${isLogoVisible ? styles.logoFringe : ''}`}
                         style={{ '--logo-fringe': `url("#${filterId}")` } as CSSProperties}

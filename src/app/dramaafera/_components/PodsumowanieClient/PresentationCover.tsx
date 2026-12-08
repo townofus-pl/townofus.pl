@@ -5,7 +5,6 @@ import styles from './PresentationCover.module.css';
 interface PresentationCoverProps {
     dateLabel: string;
     logo: StaticImageData;
-    santaLogo: boolean;
     portraits: string[];
     loadingLabel: string | null;
     onStart: () => void;
@@ -14,7 +13,6 @@ interface PresentationCoverProps {
 export default function PresentationCover({
     dateLabel,
     logo,
-    santaLogo,
     portraits,
     loadingLabel,
     onStart,
@@ -31,7 +29,7 @@ export default function PresentationCover({
                 </div>
                 <div className={styles.shade} aria-hidden="true" />
                 <div className={styles.logo}>
-                    <Image src={logo} alt="Drama Afera" loading="eager" className={styles.logoImage} data-santa-logo={santaLogo || undefined} />
+                    <Image src={logo} alt="Drama Afera" loading="eager" className={styles.logoImage} />
                 </div>
                 <div className={styles.copy}>
                     <p className={styles.date}>{dateLabel}</p>
