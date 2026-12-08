@@ -1,3 +1,7 @@
 .colorGrade {
     --logo-color-grade: saturate(.84) contrast(.88) brightness(1.04);
 }
+
+.colorGrade[data-santa-logo] {
+    --logo-color-grade: saturate(.95) contrast(.96) brightness(1.015);
+}

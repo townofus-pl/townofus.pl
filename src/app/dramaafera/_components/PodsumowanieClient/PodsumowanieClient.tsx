@@ -583,6 +583,7 @@ export default function PodsumowanieClient({
                 <PresentationCover
                     dateLabel={formatDate(date)}
                     logo={introLogo}
+                    santaLogo={isDecember}
                     portraits={randomAvatars.slice(0, Math.min(3, weeklyStats.length))}
                     loadingLabel={!imagesReady
                         ? `Ładowanie grafik ${preload.loaded}/${preload.total}`
@@ -642,6 +643,7 @@ export default function PodsumowanieClient({
                                             introInitialDelayPassed={introInitialDelayPassed}
                                             randomAvatars={randomAvatars}
                                             logoSrc={introLogo}
+                                            santaLogo={isDecember}
                                         />
                                     </div>
                                     
