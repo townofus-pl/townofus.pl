@@ -34,18 +34,15 @@ export async function getLatestRankedGameId(seasonId: number): Promise<number | 
   if (!prisma) return null;
 
   // Ingest commits the game before it commits the ranking. Wait for the ranking batch.
-  const [game] = await prisma.$queryRaw<{ id: number }[]>`
-    SELECT g.id
-    FROM games g
-    WHERE g.season = ${seasonId} AND g.deletedAt IS NULL
-      AND EXISTS (
-        SELECT 1 FROM player_rankings pr
-        WHERE pr.gameId = g.id AND pr.deletedAt IS NULL
-          AND pr.reason = ${PlayerRankingReason.GameResult}
-      )
-    ORDER BY g.id DESC
-    LIMIT 1
-  `;
+  const game = await prisma.game.findFirst({
+    where: {
+      season: seasonId,
+      deletedAt: null,
+      playerRankings: { some: { reason: PlayerRankingReason.GameResult, deletedAt: null } },
+    },
+    orderBy: { id: 'desc' },
+    select: { id: true },
+  });
   return game?.id ?? null;
 }
 
