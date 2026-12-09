@@ -9,6 +9,7 @@ import { getRankingAction, getSeasonRankingHistoriesAction } from "@/app/dramaaf
 import { getRankName, getRankIcon } from "@/app/dramaafera/_constants/rankTiers";
 import { buildSeasonUrl } from "@/app/dramaafera/_utils/seasonHelpers";
 import { convertNickToUrlSlug } from "@/app/dramaafera/_utils/gameUtils";
+import { startLiveSessionRefresh } from "../_utils/liveSessionRefresh";
 import { RankingChart } from "./RankingChart";
 
 type NumericRankingKey = {
@@ -55,6 +56,7 @@ export default function RankingClient({ initialData, initialEmperorId, initialGa
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [showChart, setShowChart] = useState(false);
     const showChartRef = useRef(false);
+    const loadingChartRef = useRef(false);
     const [rankingHistories, setRankingHistories] = useState<SeasonRankingHistory[] | null>(null);
     const [isLoadingChart, setIsLoadingChart] = useState(false);
     const [chartError, setChartError] = useState<string | null>(null);
@@ -68,7 +70,8 @@ export default function RankingClient({ initialData, initialEmperorId, initialGa
         }
         showChartRef.current = true;
         setShowChart(true);
-        if (rankingHistories) return;
+        if (rankingHistories || loadingChartRef.current) return;
+        loadingChartRef.current = true;
         setIsLoadingChart(true);
         setChartError(null);
         try {
@@ -76,6 +79,7 @@ export default function RankingClient({ initialData, initialEmperorId, initialGa
         } catch {
             setChartError("Nie udało się wczytać wykresu. Spróbuj ponownie.");
         } finally {
+            loadingChartRef.current = false;
             setIsLoadingChart(false);
         }
     };
@@ -85,41 +89,45 @@ export default function RankingClient({ initialData, initialEmperorId, initialGa
 
         let latestGameId = initialGameId;
         let active = true;
-        let timeout: ReturnType<typeof setTimeout>;
+        let chartNeedsRefresh = false;
         const poll = async () => {
             try {
                 setIsRefreshing(true);
                 const result = await getRankingAction(seasonId, latestGameId);
-                if (!active || !result) return;
+                if (!active) return;
 
-                latestGameId = result.latestGameId;
-                setPlayerStats(result.ranking);
-                setEmperorId(result.latestEmperorId);
-                setLastUpdateTime(new Date());
-                setRankingHistories(null);
-                if (showChartRef.current) {
-                    try {
-                        const histories = await getSeasonRankingHistoriesAction(seasonId);
-                        if (!active) return;
-                        setRankingHistories(histories);
-                        setChartError(null);
-                    } catch {
-                        if (active) setChartError("Nie udało się odświeżyć wykresu. Spróbuj ponownie.");
-                    }
+                if (result) {
+                    latestGameId = result.latestGameId;
+                    setPlayerStats(result.ranking);
+                    setEmperorId(result.latestEmperorId);
+                    setLastUpdateTime(new Date());
+                    chartNeedsRefresh = true;
+                }
+                if (!chartNeedsRefresh || loadingChartRef.current) return;
+                if (!showChartRef.current) {
+                    setRankingHistories(null);
+                    chartNeedsRefresh = false;
+                    return;
+                }
+                try {
+                    const histories = await getSeasonRankingHistoriesAction(seasonId);
+                    if (!active) return;
+                    setRankingHistories(histories);
+                    setChartError(null);
+                    chartNeedsRefresh = false;
+                } catch {
+                    if (active) setChartError("Nie udało się odświeżyć wykresu. Ponowimy próbę.");
                 }
             } catch (error) {
                 console.error('Błąd ładowania danych rankingu:', error);
             } finally {
-                if (active) {
-                    setIsRefreshing(false);
-                    timeout = setTimeout(poll, 15000);
-                }
+                if (active) setIsRefreshing(false);
             }
         };
-        timeout = setTimeout(poll, 15000);
+        const stop = startLiveSessionRefresh(poll);
         return () => {
             active = false;
-            clearTimeout(timeout);
+            stop();
         };
     }, [seasonId, initialGameId]);
 
@@ -149,7 +157,7 @@ export default function RankingClient({ initialData, initialEmperorId, initialGa
                         <div className="text-center mt-3 flex items-center justify-center gap-2">
                             <span className={`inline-block w-2 h-2 rounded-full ${isRefreshing ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`}></span>
                             <span className="text-sm text-gray-400">
-                                {isRefreshing ? 'Sprawdzanie aktualizacji...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie włączone'}
+                                {isRefreshing ? 'Sprawdzanie aktualizacji...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie w środy, 17:50–22:30 (czas polski)'}
                             </span>
                         </div>
                     )}

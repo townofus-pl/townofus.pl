@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useEffectEvent, useCallback, useRef } from "react";
 
 import PlayerTable from "@/app/_components/PlayerTable";
 import RoleTable from "@/app/_components/RoleTable";
@@ -12,6 +12,7 @@ import ListaCweliDialog from "./ListaCweliDialog";
 import type { ListaCweliDisplayEntry } from "@/app/dramaafera/_services/gameSessionList/types";
 import { buildSessionSummary, mergeSessionGames } from "@/app/dramaafera/_utils/sessionSummary";
 
+import { startLiveSessionRefresh } from "../_utils/liveSessionRefresh";
 import { useColorblindMode } from '@/app/dramaafera/_hooks/useColorblindMode';
 
 interface WynikiClientProps {
@@ -26,8 +27,9 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
     const [showHighlights, setShowHighlights] = useState(false);
 
     const [showListaCweli, setShowListaCweli] = useState(false);
-    const latestDate = initialDates[0]?.date;
-    const [selectedDate, setSelectedDate] = useState(latestDate ?? "");
+    const [availableDates, setAvailableDates] = useState<Pick<GameDateEntry, "date" | "displayDate">[]>(initialDates);
+    const latestDate = availableDates[0]?.date ?? "";
+    const [selectedDate, setSelectedDate] = useState(latestDate);
     const [resultsData, setResultsData] = useState(initialResults);
     const [dataLoading, setDataLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -43,15 +45,27 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
         setError(null);
         try {
             let data: SessionSummary;
+            let resultDate = date;
             if (current === undefined) {
                 data = await getSessionResults(date, seasonId);
             } else {
-                const recent = await refreshSessionResults(date, seasonId, current?.games.at(-1)?.id ?? null);
-                if (!recent || id !== requestId.current) return;
-                const merged = mergeSessionGames(current, recent);
-                data = merged ? buildSessionSummary(date, seasonId, merged) : await getSessionResults(date, seasonId);
+                const update = await refreshSessionResults(date, seasonId, current?.games.at(-1)?.id ?? null);
+                if (!update || id !== requestId.current) return;
+                resultDate = update.date;
+                const merged = mergeSessionGames(resultDate === date ? current : null, update.recent);
+                data = merged
+                    ? buildSessionSummary(resultDate, seasonId, merged)
+                    : await getSessionResults(resultDate, seasonId);
             }
             if (id === requestId.current) {
+                if (resultDate !== date) {
+                    setAvailableDates(dates => [
+                        { date: resultDate, displayDate: data.displayDate },
+                        ...dates.filter(entry => entry.date !== resultDate),
+                    ]);
+                    setSelectedDate(resultDate);
+                    setShowHighlights(false);
+                }
                 setResultsData(data);
                 setLastUpdateTime(new Date());
             }
@@ -69,12 +83,13 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
         }
     }, [seasonId]);
 
+    const refresh = useEffectEvent(() => fetchResultsData(selectedDate, resultsData));
+    const followsLatestSession = selectedDate === latestDate;
     useEffect(() => {
-        if (seasonId !== CURRENT_SEASON || !selectedDate || selectedDate !== latestDate || dataLoading || isRefreshing) return;
+        if (seasonId !== CURRENT_SEASON || !followsLatestSession || dataLoading) return;
 
-        const timeout = setTimeout(() => fetchResultsData(selectedDate, resultsData), 15000);
-        return () => clearTimeout(timeout);
-    }, [seasonId, selectedDate, latestDate, resultsData, dataLoading, isRefreshing, fetchResultsData]);
+        return startLiveSessionRefresh(() => refresh());
+    }, [seasonId, followsLatestSession, dataLoading]);
 
     const handleDateChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setShowHighlights(false);
@@ -94,14 +109,14 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                         <h1 className="col-start-2 row-start-1 justify-self-center text-lg min-[380px]:text-2xl sm:text-4xl font-bold text-white whitespace-nowrap">
                             Wyniki dnia
                         </h1>
-                        {initialDates.length > 0 && <select
+                        {availableDates.length > 0 && <select
                             value={selectedDate}
                             onChange={handleDateChange}
                             aria-label="Wybierz datę wyników"
                             className="col-span-3 row-start-2 justify-self-center bg-zinc-800 border border-gray-600 rounded-lg px-4 py-2 text-white text-xl sm:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 font-barlow hover:bg-zinc-700 transition-colors cursor-pointer"
                             style={{ minWidth: '200px' }}
                         >
-                            {initialDates.map((item) => (
+                            {availableDates.map((item) => (
                                 <option key={item.date} value={item.date} className="font-barlow text-base">
                                     {item.displayDate}
                                 </option>
@@ -128,14 +143,14 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                     <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
                         <div className={`w-2 h-2 rounded-full ${isRefreshing ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`}></div>
                         <span>
-                            {isRefreshing ? 'Odświeżanie...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie włączone'}
+                            {isRefreshing ? 'Odświeżanie...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie w środy, 17:50–22:30 (czas polski)'}
                         </span>
                     </div>
                 )}
             </div>
 
             {showListaCweli && <ListaCweliDialog lists={listaCweli} seasonId={seasonId} onClose={() => setShowListaCweli(false)} />}
-            {!initialDates.length && <p className="py-12 text-center text-lg text-gray-400">Brak dostępnych wyników</p>}
+            {!availableDates.length && <p className="py-12 text-center text-lg text-gray-400">Brak dostępnych wyników</p>}
 
             {/* Błąd */}
             {error && (
