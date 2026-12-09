@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { RankingPlayer, SeasonRankingHistory } from "@/app/dramaafera/_services";
@@ -9,6 +9,7 @@ import { getRankingAction, getSeasonRankingHistoriesAction } from "@/app/dramaaf
 import { getRankName, getRankIcon } from "@/app/dramaafera/_constants/rankTiers";
 import { buildSeasonUrl } from "@/app/dramaafera/_utils/seasonHelpers";
 import { convertNickToUrlSlug } from "@/app/dramaafera/_utils/gameUtils";
+import { startLiveSessionRefresh } from "../_utils/liveSessionRefresh";
 import { RankingChart } from "./RankingChart";
 
 type NumericRankingKey = {
@@ -42,26 +43,20 @@ function sortPlayers(players: RankingPlayer[], sortBy: NumericRankingKey, sortOr
 interface RankingClientProps {
     initialData: RankingPlayer[];
     initialEmperorId: number | null;
+    initialGameId: number | null;
     seasonId: number;
 }
 
-export default function RankingClient({ initialData, initialEmperorId, seasonId }: RankingClientProps) {
+export default function RankingClient({ initialData, initialEmperorId, initialGameId, seasonId }: RankingClientProps) {
     const [emperorId, setEmperorId] = useState(initialEmperorId);
     const [playerStats, setPlayerStats] = useState<RankingPlayer[]>(initialData);
     const [sortBy, setSortBy] = useState<NumericRankingKey>("currentRating");
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-    const [lastUpdateHash, setLastUpdateHash] = useState<string>(() =>
-        JSON.stringify(initialData.map(p => ({
-            id: p.playerId,
-            rating: p.currentRating,
-            games: p.totalGames,
-            dap: p.dap,
-        })))
-    );
     const [lastUpdateTime, setLastUpdateTime] = useState<Date | null>(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [showChart, setShowChart] = useState(false);
     const showChartRef = useRef(false);
+    const loadingChartRef = useRef(false);
     const [rankingHistories, setRankingHistories] = useState<SeasonRankingHistory[] | null>(null);
     const [isLoadingChart, setIsLoadingChart] = useState(false);
     const [chartError, setChartError] = useState<string | null>(null);
@@ -75,7 +70,8 @@ export default function RankingClient({ initialData, initialEmperorId, seasonId 
         }
         showChartRef.current = true;
         setShowChart(true);
-        if (rankingHistories) return;
+        if (rankingHistories || loadingChartRef.current) return;
+        loadingChartRef.current = true;
         setIsLoadingChart(true);
         setChartError(null);
         try {
@@ -83,64 +79,57 @@ export default function RankingClient({ initialData, initialEmperorId, seasonId 
         } catch {
             setChartError("Nie udało się wczytać wykresu. Spróbuj ponownie.");
         } finally {
+            loadingChartRef.current = false;
             setIsLoadingChart(false);
         }
     };
 
-    // Ref to access lastUpdateHash inside useCallback without making it a dependency
-    const lastUpdateHashRef = useRef(lastUpdateHash);
-    useEffect(() => { lastUpdateHashRef.current = lastUpdateHash; }, [lastUpdateHash]);
-
-    // Auto-refresh: tylko dla bieżącego sezonu, co 30 sekund
-    const fetchRankingData = useCallback(async () => {
-        try {
-            setIsRefreshing(true);
-
-            const result = await getRankingAction(seasonId);
-            setEmperorId(result.latestEmperorId);
-
-            // Oblicz hash danych aby sprawdzić czy się zmieniły
-            const dataHash = JSON.stringify(result.ranking.map(p => ({
-                id: p.playerId,
-                rating: p.currentRating,
-                games: p.totalGames,
-                dap: p.dap
-            })));
-
-            // Aktualizuj tylko jeśli dane się zmieniły
-            if (dataHash !== lastUpdateHashRef.current) {
-                setPlayerStats(result.ranking);
-                setLastUpdateHash(dataHash);
-                setLastUpdateTime(new Date());
-                if (showChartRef.current) {
-                    try {
-                        setRankingHistories(await getSeasonRankingHistoriesAction(seasonId));
-                        setChartError(null);
-                    } catch {
-                        setChartError("Nie udało się odświeżyć wykresu. Spróbuj ponownie.");
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('Błąd ładowania danych rankingu:', error);
-        } finally {
-            setIsRefreshing(false);
-        }
-    }, [seasonId]);
-
-    // Auto-odświeżanie co 5 minut (tylko bieżący sezon).
-    // Było 30 s, co przy ~157 tys. odczytanych wierszy na wywołanie zjadało ~19 mln wierszy
-    // na godzinę z jednej otwartej karty — przy dziennym limicie D1 wynoszącym 5 mln. Dane
-    // zmieniają się wyłącznie po wrzuceniu gry, czyli kilka razy w trakcie wieczoru. Zob. #299.
     useEffect(() => {
         if (seasonId !== CURRENT_SEASON) return;
 
-        const interval = setInterval(() => {
-            fetchRankingData();
-        }, 300000);
+        let latestGameId = initialGameId;
+        let active = true;
+        let chartNeedsRefresh = false;
+        const poll = async () => {
+            try {
+                setIsRefreshing(true);
+                const result = await getRankingAction(seasonId, latestGameId);
+                if (!active) return;
 
-        return () => clearInterval(interval);
-    }, [seasonId, fetchRankingData]);
+                if (result) {
+                    latestGameId = result.latestGameId;
+                    setPlayerStats(result.ranking);
+                    setEmperorId(result.latestEmperorId);
+                    setLastUpdateTime(new Date());
+                    chartNeedsRefresh = true;
+                }
+                if (!chartNeedsRefresh || loadingChartRef.current) return;
+                if (!showChartRef.current) {
+                    setRankingHistories(null);
+                    chartNeedsRefresh = false;
+                    return;
+                }
+                try {
+                    const histories = await getSeasonRankingHistoriesAction(seasonId);
+                    if (!active) return;
+                    setRankingHistories(histories);
+                    setChartError(null);
+                    chartNeedsRefresh = false;
+                } catch {
+                    if (active) setChartError("Nie udało się odświeżyć wykresu. Ponowimy próbę.");
+                }
+            } catch (error) {
+                console.error('Błąd ładowania danych rankingu:', error);
+            } finally {
+                if (active) setIsRefreshing(false);
+            }
+        };
+        const stop = startLiveSessionRefresh(poll);
+        return () => {
+            active = false;
+            stop();
+        };
+    }, [seasonId, initialGameId]);
 
     // Sortowanie z obsługą currentRating
     const sortedStats = sortPlayers(playerStats, sortBy, sortOrder);
@@ -168,7 +157,7 @@ export default function RankingClient({ initialData, initialEmperorId, seasonId 
                         <div className="text-center mt-3 flex items-center justify-center gap-2">
                             <span className={`inline-block w-2 h-2 rounded-full ${isRefreshing ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`}></span>
                             <span className="text-sm text-gray-400">
-                                {isRefreshing ? 'Sprawdzanie aktualizacji...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie włączone'}
+                                {isRefreshing ? 'Sprawdzanie aktualizacji...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie w środy, 17:50–22:30 (czas polski)'}
                             </span>
                         </div>
                     )}

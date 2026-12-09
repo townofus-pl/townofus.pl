@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
+import ResultsDialog from './ResultsDialog';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { SessionSummary } from '../_services/season/getSessionSummaryByDate';
@@ -30,15 +31,7 @@ function Mentions({ title, description, items }: { title: string; description: s
 export default function SessionHighlightsDialog({ session, seasonId, onClose }: {
   session: SessionSummary; seasonId: number; onClose: () => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const stats = useMemo(() => sessionHighlights(session.detailedGames, seasonId), [session.detailedGames, seasonId]);
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { element?.close(); document.body.style.overflow = previousOverflow; };
-  }, []);
   const rounds = (indices: number[]) => <span className="text-sm text-zinc-400"> [gry: {indices.map((round, index) => {
     const game = session.games[round - 1];
     return <span key={round}>{index > 0 && ', '}{game ? <Link className="text-yellow-300 underline hover:text-yellow-100"
@@ -63,19 +56,8 @@ export default function SessionHighlightsDialog({ session, seasonId, onClose }: 
     </div>)}
   </dl>;
 
-  return <dialog ref={dialog} onCancel={onClose} aria-labelledby="session-highlights-title"
-    className="m-auto max-h-[90dvh] w-[calc(100%-1rem)] max-w-4xl overflow-y-auto rounded-2xl border border-zinc-700 bg-zinc-900 p-0 text-white font-barlow backdrop:bg-black/75 backdrop:backdrop-blur-sm"
-    onClick={event => {
-      if (event.target !== event.currentTarget) return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
-    }}>
-    <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-zinc-700 bg-zinc-900 p-4 sm:p-6">
-      <div><p className="mb-1 text-sm text-zinc-400">Ciekawe statystyki · {session.displayDate}</p>
-        <h2 id="session-highlights-title" className="font-barlow font-bold text-xl text-yellow-300 sm:text-3xl">AMONG US RANKED - HONORABLE MENTIONS</h2></div>
-      <button type="button" autoFocus onClick={onClose} aria-label="Zamknij statystyki"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-zinc-600 text-2xl hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400">×</button>
-    </header>
+  return <ResultsDialog title="AMONG US RANKED - HONORABLE MENTIONS"
+    subtitle={`Ciekawe statystyki · ${session.displayDate}`} onClose={onClose}>
     <div className="space-y-6 p-4 sm:p-6">
       {stats.missingGames > 0 && <p role="status" className="rounded-lg border border-amber-700 bg-amber-950/40 p-3 text-amber-200">Brakuje danych {stats.missingGames} gier. Statystyki są niepełne; serie nie są łączone przez brakujące gry.</p>}
       <section className="rounded-xl border border-zinc-700 bg-zinc-800/50 p-4 sm:p-5">
@@ -118,5 +100,5 @@ export default function SessionHighlightsDialog({ session, seasonId, onClose }: 
       <Mentions title="HONORABLE MENTIONS - MOST SURVIVED ROUNDS (TOP5)" description="Suma faktycznie przeżytych rund gracza w całej sesji."
         items={stats.survivors.map(p => <>{player(p.name)}<span>- {p.survived} przeżytych rund</span></>)} />
     </div>
-  </dialog>;
+  </ResultsDialog>;
 }

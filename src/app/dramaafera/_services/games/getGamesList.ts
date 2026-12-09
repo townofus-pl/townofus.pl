@@ -184,6 +184,7 @@ export async function getGamesList(seasonId?: number): Promise<GameSummary[]> {
 export const getGamesListByDate = cache(async function getGamesListByDate(
   date: string,
   seasonId?: number,
+  limit?: number,
 ): Promise<GameSummary[]> {
   const prisma = await getDatabaseClient();
   if (!prisma) return [];
@@ -195,6 +196,7 @@ export const getGamesListByDate = cache(async function getGamesListByDate(
     },
     select: { id: true, gameIdentifier: true, startTime: true, endTime: true, map: true, season: true },
     orderBy: { gameIdentifier: 'desc' },
+    take: limit,
   });
 
   if (dbGames.length === 0) return [];

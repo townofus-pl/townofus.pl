@@ -1,5 +1,6 @@
 import { getDatabaseClient } from '../db';
 import { CURRENT_SEASON } from '@/app/dramaafera/_constants/seasons';
+import { PlayerRankingReason } from '@/app/api/_constants/rankingTypes';
 
 export interface RankingPlayer {
   rank: number;
@@ -26,6 +27,23 @@ interface RankingRow {
   dap: number;
   totalGames: number;
   wins: number;
+}
+
+export async function getLatestRankedGameId(seasonId: number): Promise<number | null> {
+  const prisma = await getDatabaseClient();
+  if (!prisma) return null;
+
+  // Ingest commits the game before it commits the ranking. Wait for the ranking batch.
+  const game = await prisma.game.findFirst({
+    where: {
+      season: seasonId,
+      deletedAt: null,
+      playerRankings: { some: { reason: PlayerRankingReason.GameResult, deletedAt: null } },
+    },
+    orderBy: { id: 'desc' },
+    select: { id: true },
+  });
+  return game?.id ?? null;
 }
 
 // Raw SQL rather than Prisma: the previous `player.findMany({ include: { gamePlayerStatistics } })`

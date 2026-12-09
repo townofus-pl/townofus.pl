@@ -1,17 +1,18 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { useState, useEffect, useEffectEvent, useCallback, useRef } from "react";
 
 import PlayerTable from "@/app/_components/PlayerTable";
 import RoleTable from "@/app/_components/RoleTable";
 import SessionHighlightsDialog from './SessionHighlightsDialog';
 import type { GameDateEntry, SessionSummary } from "@/app/dramaafera/_services";
 import { CURRENT_SEASON } from "@/app/dramaafera/_constants/seasons";
-import { getSessionResults } from "@/app/dramaafera/_actions/seasonActions";
-import { getGameSessionListForDisplay } from "@/app/dramaafera/_actions/listaCweliActions";
+import { getSessionResults, refreshSessionResults } from "@/app/dramaafera/_actions/seasonActions";
+import ListaCweliDialog from "./ListaCweliDialog";
 import type { ListaCweliDisplayEntry } from "@/app/dramaafera/_services/gameSessionList/types";
-import { AvatarImageFill } from "@/app/dramaafera/_components/PodsumowanieClient/AvatarImage";
+import { buildSessionSummary, mergeSessionGames } from "@/app/dramaafera/_utils/sessionSummary";
 
+import { startLiveSessionRefresh } from "../_utils/liveSessionRefresh";
 import { useColorblindMode } from '@/app/dramaafera/_hooks/useColorblindMode';
 
 interface WynikiClientProps {
@@ -25,242 +26,131 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
     const [colorblindMode, setColorblindMode] = useColorblindMode();
     const [showHighlights, setShowHighlights] = useState(false);
 
-    // Merge dates and Lista Cweli into combined list
-    const combinedDates = useMemo(() => {
-        const getSortableDateNumber = (date: string): number => {
-            const normalized = date.replace(/[^\d]/g, '');
-            const parsed = Number.parseInt(normalized, 10);
-            return Number.isNaN(parsed) ? 0 : parsed;
-        };
-
-        const combined: Array<{
-            date: string;
-            displayDate: string;
-            type: 'games' | 'lista';
-            gamesData?: GameDateEntry;
-            listaData?: ListaCweliDisplayEntry;
-        }> = [];
-
-        // Add game dates
-        initialDates.forEach((dateEntry) => {
-            combined.push({
-                date: dateEntry.date,
-                displayDate: dateEntry.displayDate,
-                type: 'games',
-                gamesData: dateEntry,
-            });
-        });
-
-        // Add Lista Cweli entries
-        listaCweli.forEach((lista) => {
-            combined.push({
-                date: lista.date,
-                displayDate: lista.displayDate,
-                type: 'lista',
-                listaData: lista,
-            });
-        });
-
-        // Sort by date descending
-        return combined.sort((a, b) => getSortableDateNumber(b.date) - getSortableDateNumber(a.date));
-    }, [initialDates, listaCweli]);
-
-    const [selectedDate, setSelectedDate] = useState<string>(
-        combinedDates[0] ? `${combinedDates[0].date}__${combinedDates[0].type}` : ""
-    );
-    const selectedPlainDate = selectedDate ? selectedDate.split('__')[0] : '';
-    const [resultsData, setResultsData] = useState<SessionSummary | null>(
-        combinedDates[0]?.type === 'games' ? initialResults : null
-    );
-    const [listaCweliData, setListaCweliData] = useState<ListaCweliDisplayEntry | null>(
-        combinedDates[0]?.type === 'lista' ? combinedDates[0]?.listaData ?? null : null
-    );
-    const [selectedDateType, setSelectedDateType] = useState<'games' | 'lista'>(combinedDates[0]?.type ?? 'games');
+    const [showListaCweli, setShowListaCweli] = useState(false);
+    const [availableDates, setAvailableDates] = useState<Pick<GameDateEntry, "date" | "displayDate">[]>(initialDates);
+    const latestDate = availableDates[0]?.date ?? "";
+    const [selectedDate, setSelectedDate] = useState(latestDate);
+    const [resultsData, setResultsData] = useState(initialResults);
     const [dataLoading, setDataLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [lastUpdateHash, setLastUpdateHash] = useState<string>(() =>
-        initialResults
-            ? JSON.stringify({
-                  players: initialResults.players.map(p => ({ name: p.name, wins: p.wins, loses: p.loses })),
-                  games: initialResults.games.length,
-              })
-            : ""
-    );
     const [lastUpdateTime, setLastUpdateTime] = useState<Date | null>(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
+    const requestId = useRef(0);
 
-    // Ref to access lastUpdateHash inside useCallback without making it a dependency
-    const lastUpdateHashRef = useRef(lastUpdateHash);
-    useEffect(() => { lastUpdateHashRef.current = lastUpdateHash; }, [lastUpdateHash]);
-
-    const listaCweliLastUpdateHashRef = useRef(JSON.stringify(listaCweliData));
-
-    // Pobieranie wyników przez server action
-    const fetchResultsData = useCallback(async (date: string, isAutoRefresh = false) => {
+    const fetchResultsData = useCallback(async (date: string, current?: SessionSummary | null) => {
+        const id = ++requestId.current;
+        const isAutoRefresh = current !== undefined;
+        setIsRefreshing(isAutoRefresh);
+        setDataLoading(!isAutoRefresh);
+        setError(null);
         try {
-            if (isAutoRefresh) {
-                setIsRefreshing(true);
+            let data: SessionSummary;
+            let resultDate = date;
+            if (current === undefined) {
+                data = await getSessionResults(date, seasonId);
             } else {
-                setDataLoading(true);
+                const update = await refreshSessionResults(date, seasonId, current?.games.at(-1)?.id ?? null);
+                if (!update || id !== requestId.current) return;
+                resultDate = update.date;
+                const merged = mergeSessionGames(resultDate === date ? current : null, update.recent);
+                data = merged
+                    ? buildSessionSummary(resultDate, seasonId, merged)
+                    : await getSessionResults(resultDate, seasonId);
             }
-            setError(null);
-
-            const data = await getSessionResults(date, seasonId);
-
-            // Oblicz hash danych aby sprawdzić czy się zmieniły
-            const dataHash = JSON.stringify({
-                players: data.players.map(p => ({ name: p.name, wins: p.wins, loses: p.loses })),
-                games: data.games.length
-            });
-
-            // Aktualizuj tylko jeśli dane się zmieniły lub to nie jest auto-refresh
-            if (dataHash !== lastUpdateHashRef.current || !isAutoRefresh) {
+            if (id === requestId.current) {
+                if (resultDate !== date) {
+                    setAvailableDates(dates => [
+                        { date: resultDate, displayDate: data.displayDate },
+                        ...dates.filter(entry => entry.date !== resultDate),
+                    ]);
+                    setSelectedDate(resultDate);
+                    setShowHighlights(false);
+                }
                 setResultsData(data);
-                setLastUpdateHash(dataHash);
                 setLastUpdateTime(new Date());
             }
         } catch (err) {
-            console.error('Błąd pobierania wyników:', err);
-            setError("Nie udało się pobrać wyników. Spróbuj ponownie później.");
-            setResultsData(null);
+            if (id === requestId.current) {
+                console.error('Błąd pobierania wyników:', err);
+                setError("Nie udało się pobrać wyników. Spróbuj ponownie później.");
+                if (!isAutoRefresh) setResultsData(null);
+            }
         } finally {
-            setDataLoading(false);
-            setIsRefreshing(false);
+            if (id === requestId.current) {
+                setDataLoading(false);
+                setIsRefreshing(false);
+            }
         }
     }, [seasonId]);
 
-    const fetchListaCweliData = useCallback(async (listId: number, isAutoRefresh = false) => {
-        try {
-            if (isAutoRefresh) {
-                setIsRefreshing(true);
-            } else {
-                setDataLoading(true);
-            }
-            setError(null);
-
-            const list = await getGameSessionListForDisplay(seasonId, listId);
-            const dataHash = JSON.stringify(list);
-
-            // Aktualizuj tylko jeśli dane się zmieniły lub to nie jest auto-refresh
-            if (dataHash !== listaCweliLastUpdateHashRef.current || !isAutoRefresh) {
-                setListaCweliData(list);
-                listaCweliLastUpdateHashRef.current = dataHash;
-                setLastUpdateTime(new Date());
-            }
-        } catch (err) {
-            console.error('Błąd pobierania Lista Cweli:', err);
-            setError("Nie udało się pobrać listy. Spróbuj ponownie później.");
-            setListaCweliData(null);
-            listaCweliLastUpdateHashRef.current = JSON.stringify(null);
-        } finally {
-            setDataLoading(false);
-            setIsRefreshing(false);
-        }
-    }, [seasonId]);
-
-    // Auto-odświeżanie co 5 minut tylko dla najnowszej pozycji w bieżącym sezonie (#299).
+    const refresh = useEffectEvent(() => fetchResultsData(selectedDate, resultsData));
+    const followsLatestSession = selectedDate === latestDate;
     useEffect(() => {
-        if (seasonId !== CURRENT_SEASON) return;
-        if (!selectedDate || !combinedDates.length) return;
+        if (seasonId !== CURRENT_SEASON || !followsLatestSession || dataLoading) return;
 
-        const newestItem = combinedDates[0];
-        if (selectedDate !== `${newestItem.date}__${newestItem.type}`) return;
+        return startLiveSessionRefresh(() => refresh());
+    }, [seasonId, followsLatestSession, dataLoading]);
 
-        const interval = setInterval(() => {
-            if (selectedDateType === 'games') {
-                fetchResultsData(selectedPlainDate, true);
-            } else if (newestItem.listaData) {
-                fetchListaCweliData(newestItem.listaData.id, true);
-            }
-        }, 300000);
-
-        return () => clearInterval(interval);
-    }, [seasonId, selectedDate, selectedDateType, selectedPlainDate, combinedDates, fetchResultsData, fetchListaCweliData]);
-
-    const handleDateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const handleDateChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setShowHighlights(false);
-        const compoundValue = e.target.value;
-        setSelectedDate(compoundValue);
-
-        const [dateValue, typeValueRaw] = compoundValue.split('__');
-        if (!dateValue || (typeValueRaw !== 'games' && typeValueRaw !== 'lista')) {
-            return;
-        }
-
-        const typeValue: 'games' | 'lista' = typeValueRaw;
-        const selectedItem = combinedDates.find(
-            item => item.date === dateValue && item.type === typeValue
-        );
-        if (selectedItem) {
-            setSelectedDateType(selectedItem.type);
-            if (selectedItem.type === 'games') {
-                fetchResultsData(dateValue);
-            } else if (selectedItem.listaData) {
-                fetchListaCweliData(selectedItem.listaData.id);
-            }
-        }
+        setSelectedDate(event.target.value);
+        fetchResultsData(event.target.value);
     };
-
-    if (combinedDates.length === 0) {
-        return (
-            <div className="min-h-screen rounded-xl bg-zinc-900/50 text-white container mx-auto px-4 py-8">
-                <div className="flex items-center justify-center py-12">
-                    <p className="text-gray-400 text-lg">Brak dostępnych wyników</p>
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen rounded-xl bg-zinc-900/50 text-white container mx-auto px-4 py-8">
-            {/* Nagłówek z wyborem daty — zawsze widoczny gdy są dostępne daty */}
-            {combinedDates.length > 0 && (
-                <div className="max-w-7xl mx-auto mb-8">
-                    <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-3 mb-2 lg:grid-cols-[1fr_auto_1fr]">
-                        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:items-center lg:justify-center lg:gap-3">
-                            <h1 className="col-start-1 row-start-1 text-xl min-[380px]:text-2xl sm:text-4xl font-bold text-white whitespace-nowrap">
-                                Wyniki dnia
-                            </h1>
-                            <select
-                                value={selectedDate}
-                                onChange={handleDateChange}
-                                aria-label="Wybierz datę wyników"
-                                className="col-span-2 row-start-2 justify-self-center bg-zinc-800 border border-gray-600 rounded-lg px-4 py-2 text-white text-xl sm:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 font-barlow hover:bg-zinc-700 transition-colors cursor-pointer"
-                                style={{ minWidth: '200px' }}
-                            >
-                                {combinedDates.map((item) => (
-                                    <option key={`${item.date}-${item.type}`} value={`${item.date}__${item.type}`} className="font-barlow text-base">
-                                        {item.displayDate} {item.type === 'lista' ? '(lista)' : ''}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                        <label className="col-start-2 row-start-1 justify-self-end lg:col-start-3 inline-flex min-h-11 items-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-700 bg-zinc-800/80 px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-zinc-200 whitespace-nowrap cursor-pointer hover:bg-zinc-700/80 focus-within:ring-2 focus-within:ring-blue-400">
-                            <input
-                                type="checkbox"
-                                checked={colorblindMode}
-                                onChange={(event) => setColorblindMode(event.target.checked)}
-                                aria-describedby="colorblind-mode-description"
-                                className="h-4 w-4 accent-blue-500 cursor-pointer"
-                            />
-                            Tryb dla daltonistów
-                        </label>
+            <div className="max-w-7xl mx-auto mb-8">
+                <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 gap-y-3 mb-2 lg:grid-cols-[1fr_auto_1fr]">
+                    <button type="button" onClick={() => setShowListaCweli(true)} aria-haspopup="dialog"
+                        className="col-start-1 row-start-1 min-h-11 justify-self-start rounded-lg border border-yellow-500/50 bg-yellow-500/10 px-2 py-2 text-sm font-semibold text-yellow-300 hover:bg-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 sm:px-4">
+                        Lista cweli
+                    </button>
+                    <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:items-center lg:justify-center lg:gap-3">
+                        <h1 className="col-start-2 row-start-1 justify-self-center text-lg min-[380px]:text-2xl sm:text-4xl font-bold text-white whitespace-nowrap">
+                            Wyniki dnia
+                        </h1>
+                        {availableDates.length > 0 && <select
+                            value={selectedDate}
+                            onChange={handleDateChange}
+                            aria-label="Wybierz datę wyników"
+                            className="col-span-3 row-start-2 justify-self-center bg-zinc-800 border border-gray-600 rounded-lg px-4 py-2 text-white text-xl sm:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 font-barlow hover:bg-zinc-700 transition-colors cursor-pointer"
+                            style={{ minWidth: '200px' }}
+                        >
+                            {availableDates.map((item) => (
+                                <option key={item.date} value={item.date} className="font-barlow text-base">
+                                    {item.displayDate}
+                                </option>
+                            ))}
+                        </select>}
                     </div>
-                    <p id="colorblind-mode-description" className="sr-only">
-                        Dodaje oznaczenia W — wygrana i L — przegrana przy ikonach ról i awatarach graczy.
-                    </p>
-
-                    {/* Wskaźnik auto-refresh dla najnowszej daty (tylko bieżący sezon) */}
-                    {seasonId === CURRENT_SEASON && selectedDate === (combinedDates[0] ? `${combinedDates[0].date}__${combinedDates[0].type}` : '') && (
-                        <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
-                            <div className={`w-2 h-2 rounded-full ${isRefreshing ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`}></div>
-                            <span>
-                                {isRefreshing ? 'Odświeżanie...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie włączone'}
-                            </span>
-                        </div>
-                    )}
+                    <label className="col-span-3 row-start-3 justify-self-end sm:col-span-1 sm:col-start-3 sm:row-start-1 inline-flex min-h-11 items-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-700 bg-zinc-800/80 px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-zinc-200 whitespace-nowrap cursor-pointer hover:bg-zinc-700/80 focus-within:ring-2 focus-within:ring-blue-400">
+                        <input
+                            type="checkbox"
+                            checked={colorblindMode}
+                            onChange={(event) => setColorblindMode(event.target.checked)}
+                            aria-describedby="colorblind-mode-description"
+                            className="h-4 w-4 accent-blue-500 cursor-pointer"
+                        />
+                        Tryb dla daltonistów
+                    </label>
                 </div>
-            )}
+                <p id="colorblind-mode-description" className="sr-only">
+                    Dodaje oznaczenia W — wygrana i L — przegrana przy ikonach ról i awatarach graczy.
+                </p>
+
+                {/* Wskaźnik auto-refresh dla najnowszej daty (tylko bieżący sezon) */}
+                {seasonId === CURRENT_SEASON && selectedDate && selectedDate === latestDate && (
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
+                        <div className={`w-2 h-2 rounded-full ${isRefreshing ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`}></div>
+                        <span>
+                            {isRefreshing ? 'Odświeżanie...' : lastUpdateTime ? `Ostatnia aktualizacja: ${lastUpdateTime.toLocaleTimeString('pl-PL')}` : 'Auto-odświeżanie w środy, 17:50–22:30 (czas polski)'}
+                        </span>
+                    </div>
+                )}
+            </div>
+
+            {showListaCweli && <ListaCweliDialog lists={listaCweli} seasonId={seasonId} onClose={() => setShowListaCweli(false)} />}
+            {!availableDates.length && <p className="py-12 text-center text-lg text-gray-400">Brak dostępnych wyników</p>}
 
             {/* Błąd */}
             {error && (
@@ -280,13 +170,13 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
             )}
 
             {/* Wyświetlanie wyników gier */}
-            {selectedDateType === 'games' && resultsData && !dataLoading && resultsData.players.length > 0 && (
+            {resultsData && !dataLoading && resultsData.players.length > 0 && (
                 <div className="max-w-7xl mx-auto bg-zinc-900/80 rounded-xl p-3 sm:p-8">
                     <PlayerTable
                         players={resultsData.players}
                         reversedGames={resultsData.games}
                         detailedGames={resultsData.detailedGames}
-                        date={selectedPlainDate}
+                        date={selectedDate}
                         colorblindMode={colorblindMode}
                         hideZeroStats={true}
                         seasonId={seasonId}
@@ -315,7 +205,7 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                         roles={resultsData.roles}
                         reversedGames={resultsData.games}
                         detailedGames={resultsData.detailedGames}
-                        date={selectedPlainDate}
+                        date={selectedDate}
                         colorblindMode={colorblindMode}
                         hideZeroStats={true}
                         seasonId={seasonId}
@@ -325,39 +215,8 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                 </div>
             )}
 
-            {/* Wyświetlanie Lista Cweli */}
-            {selectedDateType === 'lista' && listaCweliData && (
-                <div className="max-w-7xl mx-auto bg-zinc-900/80 rounded-xl p-3 sm:p-8">
-                    <div className="space-y-6">
-                        <div className="text-center">
-                            <h2 className="text-3xl font-bold text-yellow-400 mb-2">Lista Cweli</h2>
-                            <p className="text-gray-400">{listaCweliData.players.length} graczy</p>
-                        </div>
-
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                            {listaCweliData.players.map((player) => (
-                                <div
-                                    key={player.name}
-                                    className="flex flex-col items-center gap-2 p-3 bg-zinc-800/50 rounded-lg border border-zinc-700 hover:border-yellow-500 transition-colors"
-                                >
-                                    <div className="relative w-16 h-16">
-                                        <AvatarImageFill
-                                            nickname={player.name}
-                                            className="object-cover rounded-lg"
-                                        />
-                                    </div>
-                                    <p className="text-sm font-semibold text-center text-white truncate w-full">
-                                        {player.name} ({player.eloRanking ?? 2000})
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            )}
-
             {/* Brak wyników gier */}
-            {selectedDateType === 'games' && resultsData && !dataLoading && resultsData.players.length === 0 && (
+            {resultsData && !dataLoading && resultsData.players.length === 0 && (
                 <div className="max-w-2xl mx-auto">
                     <div className="bg-gray-800/50 rounded-xl p-6 text-center">
                         <p className="text-gray-300 text-lg">Brak gier dla wybranej daty</p>
@@ -365,14 +224,6 @@ export default function WynikiClient({ initialDates, initialResults, seasonId, l
                 </div>
             )}
 
-            {/* Brak Lista Cweli */}
-            {selectedDateType === 'lista' && !listaCweliData && !dataLoading && (
-                <div className="max-w-2xl mx-auto">
-                    <div className="bg-gray-800/50 rounded-xl p-6 text-center">
-                        <p className="text-gray-300 text-lg">Brak listy graczy dla wybranej daty</p>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

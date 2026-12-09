@@ -1,178 +1,48 @@
+import { getDatabaseClient } from '../db';
 import { getGamesListByDate } from '../games/getGamesList';
 import { getGameData } from '../games/getGameData';
-import { normalizeRoleName, getRoleColor, determineTeam, formatDisplayDate } from '@/app/dramaafera/_utils/gameUtils';
-import { CURRENT_SEASON } from '@/app/dramaafera/_constants/seasons';
+import { CURRENT_SEASON } from '../../_constants/seasons';
+import { buildSessionSummary, SESSION_REFRESH_GAME_LIMIT, type SessionGames, type SessionSummary } from '../../_utils/sessionSummary';
 
-export interface SessionPlayer {
-  name: string;
-  avatar: string;
-  games: number;
-  wins: number;
-  loses: number;
-  winRatio: number;
-  results: Array<'W' | 'L' | null>;
+export type { SessionSummary, SessionPlayer, SessionRole } from '../../_utils/sessionSummary';
+
+export async function getSessionGamesByDate(date: string, seasonId?: number, limit?: number): Promise<SessionGames> {
+  const newestFirst = limit === undefined
+    ? await getGamesListByDate(date, seasonId)
+    : await getGamesListByDate(date, seasonId, limit);
+  const games = [...newestFirst].reverse();
+  const detailedGames = await Promise.all(games.map(game => getGameData(game.id)));
+  return { games, detailedGames };
 }
 
-export interface SessionRole {
-  name: string;
-  displayName: string;
-  color: string;
-  team: string;
-  games: number;
-  wins: number;
-  loses: number;
-  winRatio: number;
-  results: Array<'W' | 'L' | null>;
+export async function getSessionSummaryByDate(date: string, seasonId = CURRENT_SEASON): Promise<SessionSummary> {
+  return buildSessionSummary(date, seasonId, await getSessionGamesByDate(date, seasonId));
 }
 
-export interface SessionSummary {
-  date: string;
-  displayDate: string;
-  players: SessionPlayer[];
-  roles: SessionRole[];
-  games: Awaited<ReturnType<typeof getGamesListByDate>>;
-  detailedGames: Array<Awaited<ReturnType<typeof getGameData>>>;
-  crewmateWins: number;
-  impostorWins: number;
-  neutralWins: number;
-}
+export async function getLatestSessionGames(date: string, seasonId: number, knownGameId: string | null) {
+  if (date !== '' && !/^\d{8}$/.test(date)) throw new Error('Nieprawidłowa data sesji.');
 
-export async function getSessionSummaryByDate(
-  date: string,
-  seasonId?: number,
-): Promise<SessionSummary> {
-  const empty: SessionSummary = {
-    date,
-    displayDate: formatDisplayDate(date),
-    players: [],
-    roles: [],
-    games: [],
-    detailedGames: [],
-    crewmateWins: 0,
-    impostorWins: 0,
-    neutralWins: 0,
-  };
+  const prisma = await getDatabaseClient();
+  if (!prisma) throw new Error('Brak połączenia z bazą danych.');
 
-  const season = seasonId ?? CURRENT_SEASON;
-  const games = await getGamesListByDate(date, seasonId);
-  if (!games || games.length === 0) return empty;
+  // Walk the identifier index backwards and check each candidate by primary key.
+  const [latestGame] = await prisma.$queryRaw<{ gameIdentifier: string }[]>`
+    SELECT candidate.gameIdentifier
+    FROM games candidate
+    WHERE candidate.gameIdentifier >= ${date}
+      AND EXISTS (
+        SELECT 1 FROM games game
+        WHERE game.id = candidate.id AND game.season = ${seasonId} AND game.deletedAt IS NULL
+      )
+    ORDER BY candidate.gameIdentifier DESC
+    LIMIT 1
+  `;
 
-  const displayDate = formatDisplayDate(date);
-  const reversedGames = [...games].reverse();
-  const detailedGames = await Promise.all(
-    reversedGames.map((game) => getGameData(game.id)),
-  );
-
-  // Player stats
-  const playerMap = new Map<string, SessionPlayer>();
-  detailedGames.forEach((game, gameIdx) => {
-    if (!game?.detailedStats?.playersData) return;
-    game.detailedStats.playersData.forEach((player) => {
-      if (!playerMap.has(player.nickname)) {
-        playerMap.set(player.nickname, {
-          name: player.nickname,
-          avatar: `/images/avatars/${player.nickname}.png`,
-          games: 0,
-          wins: 0,
-          loses: 0,
-          winRatio: 0,
-          results: Array(games.length).fill(null) as Array<'W' | 'L' | null>,
-        });
-      }
-      const stats = playerMap.get(player.nickname)!;
-      stats.games++;
-      if (player.win) {
-        stats.wins++;
-        stats.results[gameIdx] = 'W';
-      } else {
-        stats.loses++;
-        stats.results[gameIdx] = 'L';
-      }
-    });
-  });
-
-  const players: SessionPlayer[] = Array.from(playerMap.values())
-    .map((p) => ({
-      ...p,
-      winRatio: p.games > 0 ? Math.round((p.wins / p.games) * 10000) / 100 : 0,
-    }))
-    .sort((a, b) => {
-      if (b.winRatio !== a.winRatio) return b.winRatio - a.winRatio;
-      if (b.wins !== a.wins) return b.wins - a.wins;
-      return a.name.localeCompare(b.name);
-    });
-
-  // Role stats
-  const roleMap = new Map<string, SessionRole>();
-  detailedGames.forEach((game, gameIdx) => {
-    if (!game?.detailedStats?.playersData) return;
-    game.detailedStats.playersData.forEach((player) => {
-      // Use the initial role (index 0) for per-role session stats.
-      // Intentional: we track what role a player *started* as, not their final role
-      // after a potential transformation (e.g. Plaguebearer → Pestilence).
-      // Consistent with generateRoleRankingStats which uses player.role (also initial/primary).
-      const roleName =
-        player.roleHistory && player.roleHistory.length > 0
-          ? player.roleHistory[0]
-          : player.role || 'Unknown';
-
-      if (!roleMap.has(roleName)) {
-        roleMap.set(roleName, {
-          name: roleName,
-          displayName: normalizeRoleName(roleName, season),
-          color: getRoleColor(roleName, season),
-          team: determineTeam([roleName], season),
-          games: 0,
-          wins: 0,
-          loses: 0,
-          winRatio: 0,
-          results: Array(games.length).fill(null) as Array<'W' | 'L' | null>,
-        });
-      }
-      const stats = roleMap.get(roleName)!;
-      stats.games++;
-      if (player.win) {
-        stats.wins++;
-        stats.results[gameIdx] = 'W';
-      } else {
-        stats.loses++;
-        stats.results[gameIdx] = 'L';
-      }
-    });
-  });
-
-  const roles: SessionRole[] = Array.from(roleMap.values())
-    .map((r) => ({
-      ...r,
-      winRatio:
-        r.games > 0 ? Math.round((r.wins / r.games) * 10000) / 100 : 0,
-    }))
-    .sort((a, b) => {
-      if (b.winRatio !== a.winRatio) return b.winRatio - a.winRatio;
-      if (b.wins !== a.wins) return b.wins - a.wins;
-      return a.displayName.localeCompare(b.displayName);
-    });
-
-  // Win counts
-  let crewmateWins = 0;
-  let impostorWins = 0;
-  let neutralWins = 0;
-  detailedGames.forEach((game) => {
-    if (!game) return;
-    if (game.winner === 'Crewmate') crewmateWins++;
-    else if (game.winner === 'Impostor') impostorWins++;
-    else neutralWins++;
-  });
-
-  return {
-    date,
-    displayDate,
-    players,
-    roles,
-    games: reversedGames,
-    detailedGames,
-    crewmateWins,
-    impostorWins,
-    neutralWins,
-  };
+  if ((latestGame?.gameIdentifier ?? null) === knownGameId) return null;
+  const latestDate = latestGame?.gameIdentifier.slice(0, 8) ?? date;
+  const recent = await getSessionGamesByDate(latestDate, seasonId, SESSION_REFRESH_GAME_LIMIT);
+  if (recent.detailedGames.some(game => game === null)) {
+    throw new Error('Dane sesji zmieniły się podczas pobierania gier.');
+  }
+  return { date: latestDate, recent };
 }
