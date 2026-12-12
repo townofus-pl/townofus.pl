@@ -28,7 +28,7 @@ export const MiraMedusa: Role = {
     color: '#783edc',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Medusa.png',
-    description: 'Medusa wygrywa jako ostatni zabójca. Może unieruchamiać graczy i stopniowo zamieniać ich w kamienne posągi, których nie można zgłosić. Nierozbite posągi pozostają na mapie między rundami. Jeśli odpowiednia opcja jest włączona, Medusa może używać Stone Gaze, aby petryfikować graczy wchodzących z nią w interakcję. Stone Gaze nie chroni przed próbą zabójstwa.',
+    description: 'Medusa wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Petrify zabija ofiarę bez zostawiania ciała i zostawia na mapie posąg, który po pewnym czasie zamienia się w kamień; jeśli nie rozpadnie się przed spotkaniem, zostaje na mapie na stałe, a nie można go zgłosić.',
     settings: {
         ...probabilityOfAppearing(0),
         'Petrify Cooldown': {

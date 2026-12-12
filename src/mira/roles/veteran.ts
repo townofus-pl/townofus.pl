@@ -20,7 +20,7 @@ export const MiraVeteran: Role = {
     color: '#998040',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Veteran.png',
-    description: 'Veteran może wejść w tryb Alert i zabija każdego, kto z nim wejdzie w interakcję (z wyjątkami wynikającymi z ustawień i statusów ochronnych).',
+    description: 'Veteran może wejść w tryb Alert i zabija każdego, kto spróbuje wejść z nim w interakcję (poza atakami pośrednimi i nietykalnymi).',
     settings: {
         ...probabilityOfAppearing(0),
         'Alert Cooldown': {

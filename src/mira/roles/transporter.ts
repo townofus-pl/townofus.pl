@@ -20,7 +20,7 @@ export const MiraTransporter: Role = {
     color: '#00EDFF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Transporter.png',
-    description: 'Transporter może zamieniać miejscami dwóch graczy, żywych lub martwych.',
+    description: 'Transporter zamienia miejscami dwóch wybranych graczy, żywych lub martwych, także wyciągając ich z wentów. Jeśli któryś cel nie może się w tej chwili poruszać, transport się nie udaje, a fortyfikacja Wardena lub Barrier Clerica go blokują.',
     settings: {
         ...probabilityOfAppearing(0),
         'Transport Cooldown': {

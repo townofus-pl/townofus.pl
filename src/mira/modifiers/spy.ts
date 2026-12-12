@@ -20,7 +20,7 @@ export const MiraSpyModifier: Modifier = {
     color: '#CCA3CC',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Spy.png',
-    description: 'Spy dostaje rozszerzone informacje na Adminie i może korzystać z przenośnego Admina z limitem baterii.',
+    description: 'Na Adminie widzisz nie tylko liczbę osób w pokojach, ale też ich kolory. Domyślnie nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Who Sees Bodies On Admin': {

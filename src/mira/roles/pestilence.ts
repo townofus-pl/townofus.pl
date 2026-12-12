@@ -24,7 +24,7 @@ export const MiraPestilence: Role = {
     color: '#606870',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Pestilence.png',
-    description: 'Pestilence wygrywa jako ostatni zabójca. Jest odporny na ataki i inne interakcje, a każdy gracz, który wejdzie z nim w interakcję, ginie. Pestilence może umrzeć przez wyrzucenie na spotkaniu lub własne błędne zgadnięcie roli. Nawet śmierć Loversa go nie zabije.',
+    description: 'Pestilence powstaje z Plaguebearer i wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Jest nietykalny: atak na niego jest blokowany, a każdy, kto go zaatakuje lub wejdzie z nim w interakcję, ginie. Nie zabije go nawet śmierć Loversa. Jego roli nie można zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Pestilence Kill Cooldown': {

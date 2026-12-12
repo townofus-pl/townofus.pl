@@ -14,7 +14,7 @@ export const MiraInvestigatorModifier: Modifier = {
     color: '#00B3B3',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Investigator.png',
-    description: 'Investigator widzi odciski stóp graczy podczas rundy. Odciski Swoopera są ukryte.',
+    description: 'Widzisz ślady stóp żywych graczy w trakcie rundy. Niewidzialni gracze, np. Swooper, nie zostawiają śladów. Domyślnie nie można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Footprint Size': {

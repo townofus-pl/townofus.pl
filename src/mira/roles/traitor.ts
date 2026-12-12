@@ -21,9 +21,7 @@ export const MiraTraitor: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Traitor.png',
-    description: `Jeśli wszyscy Impostorzy zginą, po meetingu jeden Crewmate może stać się Traitorem, zależnie od ustawionych warunków. Traitor stara się wygrać grę dla poległych Impostorów i wyeliminować całą załogę. Tylko Crewmate może zostać Traitorem, z wyjątkiem Mayora.
-
-Podobnie jak Imitator i Ambassador, Traitor może zmieniać role, wybierając inną rolę Impostora z menu. Wtedy nadal można go wskazać jako Traitor podczas zgadywania ról.`,
+    description: 'Jeśli po spotkaniu nie ma już żywych Impostorów, jeden wybrany wcześniej w tajemnicy Crewmate staje się Traitorem i gra dla Impostorów. Rolą Traitora nie może zostać m.in. Mayor, Jailor, Politician, Swapper ani Snitch. Traitor może zmienić rolę (Change Role) na jedną z trzech zaproponowanych ról Impostora lub wylosowaną.',
     settings: {
         ...probabilityOfAppearing(0),
         'Minimum People Alive When Traitor Can Spawn': {

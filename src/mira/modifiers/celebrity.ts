@@ -14,7 +14,7 @@ export const MiraCelebrity: Modifier = {
     color: '#ff9999',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Celebrity.png',
-    description: 'Po śmierci Celebrity na spotkaniu ujawniane są szczegóły zgonu: miejsce, czas i rola zabójcy.',
+    description: 'Gdy zostaniesz zabity, na najbliższym spotkaniu pojawia się komunikat i wiadomość w czacie ze szczegółami twojej śmierci: miejscem, czasem i rolą zabójcy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

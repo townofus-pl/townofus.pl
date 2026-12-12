@@ -24,7 +24,7 @@ export const MiraForensic: Role = {
     color: '#4D4DFF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Forensic.png',
-    description: 'Forensic może zbadać miejsce zbrodni i następnie sprawdzać graczy, aby ustalić, czy byli w pobliżu tego miejsca. Podczas sprawdzania gracza ekran miga na czerwono, jeśli ten gracz był blisko zbadanego miejsca zbrodni.',
+    description: 'Forensic może zbadać miejsce zbrodni (Inspect), a następnie sprawdzać graczy zdolnością Examine: ekran miga na czerwono, jeśli dany gracz był na tym miejscu, a na zielono, jeśli nie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Examine Cooldown': {

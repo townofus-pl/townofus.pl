@@ -20,7 +20,7 @@ export const MiraMedium: Role = {
     color: '#A680FF',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Medium.png',
-    description: 'Medium może tymczasowo stać się duchem używając zdolności Mediate. Podczas medytacji ciało Medium pozostaje bezbronne, a duch może przechodzić przez ściany i widzieć inne duchy. Po upływie czasu duch wraca do ciała.',
+    description: 'Medium może na chwilę opuścić ciało zdolnością Mediate: jako duch lata po mapie i widzi duchy martwych graczy, których ciała zostały na mapie. Duch Medium staje się widoczny dla żywych, a gdy minie czas medytacji, Medium wraca do ciała; można też przerwać medytację wcześniej.',
     settings: {
         ...probabilityOfAppearing(0),
         'Mediate Cooldown': {

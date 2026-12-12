@@ -24,7 +24,7 @@ export const MiraCleric: Role = {
     color: '#00FFB2',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Cleric.png',
-    description: 'Cleric może oczyszczać negatywne efekty oraz nakładać bariery na graczy, aby chronić ich przed interakcjami.',
+    description: 'Cleric może nałożyć na gracza Barrier, która na pewien czas blokuje interakcje z nim, albo użyć Cleanse, aby zdjąć z gracza negatywne efekty (m.in. Douse, Hack, Infect, Blackmail, Blind, Flash, Hypnosis) i dowiedzieć się, jakie to były efekty.',
     settings: {
         ...probabilityOfAppearing(0),
         'Barrier Cooldown': {

@@ -14,7 +14,7 @@ export const MiraSaboteur: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/Saboteur.png',
-    description: 'Masz skrócony cooldown na sabotaże.',
+    description: 'Impostor, któremu cooldown sabotaży jest krótszy. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Reduced Sabo Cooldown': {

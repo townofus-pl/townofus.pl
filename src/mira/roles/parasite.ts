@@ -21,7 +21,7 @@ export const MiraParasite: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Parasite.png',
-    description: 'Parasite może przejąć pobliskiego gracza, sterować nim chwilowo i zabić go przed końcem kontroli. Podczas kontroli Parasite porusza się WASD, a kontrolowanym graczem steruje się strzałkami.',
+    description: 'Parasite nie ma zwykłego zabójstwa: może przejąć pobliskiego gracza (nie Impostora) na pewien czas (Overtake) i sterować nim, obserwując go w małym oknie PiP. Przejęty gracz nie może używać zdolności ani zgłaszać ciał. Ofiara ginie, gdy Parasite użyje Kill albo skończy się czas kontroli.',
     settings: {
         ...probabilityOfAppearing(0),
         'Overtake Cooldown': {

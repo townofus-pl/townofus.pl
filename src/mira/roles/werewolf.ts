@@ -28,7 +28,7 @@ export const MiraWerewolf: Role = {
     color: '#A86629',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Werewolf.png',
-    description: 'Werewolf wygrywa jako ostatni zabójca. Może wejść w Rampage i wykonywać wiele zabójstw w krótkim czasie.',
+    description: 'Werewolf wygrywa jako jedyny żywy zabójca, gdy zostaje w 1v1 z innym graczem (Neutral Benign się nie liczą). Normalnie nie zabija: zdolnością Rampage wpada na krótki czas w szał, w którym ma widzenie Impostora i może zabijać z bardzo krótkim cooldownem.',
     settings: {
         ...probabilityOfAppearing(0),
         'Rampage Cooldown': {

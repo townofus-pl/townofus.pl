@@ -14,7 +14,7 @@ export const MiraNoisemaker: Modifier = {
     color: '#E8699D',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Noisemaker.png',
-    description: 'Po śmierci Noisemaker pokazuje czerwony wskaźnik ciała wszystkim na mapie.',
+    description: 'Gdy zostaniesz zabity, wszyscy gracze na kilka sekund widzą strzałkę wskazującą twoje ciało. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Impostors Alerted': {

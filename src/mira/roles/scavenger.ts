@@ -14,7 +14,7 @@ export const MiraScavenger: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Scavenger.png',
-    description: 'Scavenger otrzymuje cel, którym w momencie jego wyznaczenia jest najbliższy gracz. Zabicie wskazanego celu skraca cooldown zabijania, a zabicie innej osoby znacząco go wydłuża. Scavenger może wpływać na wybór kolejnego celu, ustawiając się blisko wybranego gracza przed jego odświeżeniem.',
+    description: 'Gdy cooldown zabijania dobiegnie końca, Scavenger rozpoczyna polowanie: na pewien czas dostaje strzałkę do celu, czyli najbliższego gracza spoza Impostorów w chwili wyboru. Zabicie celu przedłuża polowanie, daje krótki cooldown i wyznacza nowy cel, a zabicie kogoś innego kończy polowanie i znacząco wydłuża cooldown. Gdy czas polowania minie bez zabójstwa celu, cooldown zabijania liczy się od nowa.',
     settings: {
         ...probabilityOfAppearing(0),
         'Scavenge Duration': {

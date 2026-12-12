@@ -14,7 +14,7 @@ export const MiraDiseased: Modifier = {
     color: '#808080',
     team: Teams.Crewmate,
     icon: '/images/mira/modifiers/Diseased.png',
-    description: 'Po śmierci Diseased cooldown zabójcy jest mnożony przez ustawiony mnożnik.',
+    description: 'Gdy zostaniesz zabity, kill cooldown zabójcy (i cooldowny niektórych jego zdolności) zostaje wydłużony. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Cooldown Multiplier': {

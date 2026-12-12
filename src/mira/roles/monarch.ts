@@ -20,7 +20,7 @@ export const MiraMonarch: Role = {
     color: '#EA535B',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Monarch.png',
-    description: 'Monarch może pasować innych graczy, dając im dodatkowe głosy.',
+    description: 'Monarch może pasować graczy zdolnością Knight, a każdy pasowany dostaje dodatkowe głosy na spotkaniach, także gdy jest zły.',
     settings: {
         ...probabilityOfAppearing(0),
         'Knight Cooldown': {

@@ -21,7 +21,7 @@ export const MiraBomber: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Bomber.png',
-    description: 'Bomber może podkładać bomby, które eksplodują po chwili i zabijają wszystkich graczy w promieniu wybuchu.',
+    description: 'Bomber może podłożyć bombę w miejscu, w którym stoi, a po opóźnieniu wybucha ona i zabija losowych graczy w promieniu wybuchu. Bomba nie wybiera frakcji: zabija także Impostorów, w tym samego Bombera, jeśli stoją w zasięgu. Bomba nie zabija, jeśli w tym czasie zacznie się spotkanie, a Place korzysta z cooldownu zabijania.',
     settings: {
         ...probabilityOfAppearing(0),
         'Bomb Uses Per Game': {

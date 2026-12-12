@@ -14,7 +14,7 @@ export const MiraDisperser: Modifier = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/modifiers/Disperser.png',
-    description: 'Rozprasza graczy na losowe venty (poza Immovable). Nie może łączyć się z innymi button modifierami.',
+    description: 'Impostor z jednorazowym przyciskiem Disperse, który przenosi wszystkich żywych graczy do losowych ventów. Gracze z Immovable zostają na miejscu. Nie łączy się z innymi modyfikatorami z przyciskiem. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
     },

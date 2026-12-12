@@ -14,7 +14,7 @@ export const MiraOverclocker: Modifier = {
     color: '#fc912e',
     team: Teams.Assailant,
     icon: '/images/mira/modifiers/Overclocker.png',
-    description: 'Overclocker może używać kamer zawsze i wszędzie, ale z ograniczoną baterią.',
+    description: 'Assassin dostaje przycisk Overclock, który tymczasowo przyspiesza cooldowny, a potem je spowalnia do końca następnej rundy. Dostają go tylko Impostorzy i Neutral Killers. Można go zgadnąć.',
     settings: {
         ...probabilityOfAppearing(0),
         'Overclock Cooldown': {

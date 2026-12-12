@@ -25,7 +25,7 @@ export const MiraSwooper: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Swooper.png',
-    description: 'Swooper może chwilowo stać się niewidzialny.',
+    description: 'Swooper może stać się niewidzialny dla wszystkich poza Impostorami (Swoop) i zakończyć to wcześniej przyciskiem Unswoop. Niewidzialność kończy się wraz ze spotkaniem.',
     settings: {
         ...probabilityOfAppearing(0),
         'Swoop Uses Per Round': {
