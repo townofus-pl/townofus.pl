@@ -21,7 +21,7 @@ export const MiraJanitor: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Janitor.png',
-    description: 'Janitor może czyścić martwe ciała, usuwając dowody zbrodni i czyniąc ciało niemożliwym do zgłoszenia.',
+    description: 'Janitor usuwa ciało, uniemożliwiając jego zgłoszenie. Host może ograniczyć liczbę użyć, opóźnić usunięcie ciała i połączyć czas odnowienia czyszczenia z czasem odnowienia zabójstwa.',
     settings: {
         ...probabilityOfAppearing(0),
         'Clean Uses Per Game': {

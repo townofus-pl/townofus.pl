@@ -20,7 +20,7 @@ export const MiraTimeLord: Role = {
     color: '#8789D3',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/TimeLord.png',
-    description: 'Time Lord może cofać czas, zmuszając graczy do cofnięcia ruchów i potencjalnie przywracając martwych graczy do życia.',
+    description: 'Time Lord cofa graczy po trasach, które przed chwilą pokonali. Zależnie od ustawień może też przywracać do życia osoby zabite w cofanym przedziale czasu oraz cofać postęp zadań.',
     settings: {
         ...probabilityOfAppearing(0),
         'Rewind Cooldown': {

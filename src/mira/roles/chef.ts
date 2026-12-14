@@ -24,7 +24,7 @@ export const MiraChef: Role = {
     color: '#DAA267',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Chef.png',
-    description: 'Chef musi gotować martwe ciała i serwować posiłki innym graczom, by osiągnąć wymagany limit i wygrać.',
+    description: 'Chef gotuje posiłki z ciał i podaje je innym graczom, zaczynając od najwcześniej przygotowanego dania. Po podaniu wymaganej liczby porcji może wygrać razem ze zwycięską frakcją.',
     settings: {
         ...probabilityOfAppearing(0),
         'Cook Cooldown': {

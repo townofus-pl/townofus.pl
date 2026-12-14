@@ -21,7 +21,7 @@ export const MiraParasite: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Parasite.png',
-    description: 'Parasite może przejąć pobliskiego gracza, sterować nim chwilowo i zabić go przed końcem kontroli. Podczas kontroli Parasite porusza się WASD, a kontrolowanym graczem steruje się strzałkami.',
+    description: 'Parasite przejmuje ruchy pobliskiego gracza spoza drużyny Impostorów. Może zabić go wcześniej, a jeśli kontrola potrwa do końca, ofiara zginie. Spotkanie lub śmierć Parasite’a mogą ją uratować, zależnie od ustawień. Przy niezależnym sterowaniu WASD porusza Parasite’em, a strzałki ofiarą. Po wyłączeniu tej opcji Parasite stoi w miejscu i steruje ofiarą przez WASD.',
     settings: {
         ...probabilityOfAppearing(0),
         'Overtake Cooldown': {

@@ -24,7 +24,7 @@ export const MiraMercenary: Role = {
     color: '#8C6699',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Mercenary.png',
-    description: 'Mercenary zbiera złoto przez pilnowanie graczy i przekupuje innych, by wygrać razem z nimi. Jeśli ktoś nawiąże interakcję z pilnowanym graczem, Mercenary dostaje złoto. Jeśli przekupiony gracz wygra, Mercenary także wygrywa. Przekupiony gracz dowiaduje się, że został przekupiony.',
+    description: 'Mercenary zarabia złoto za interakcje innych osób z pilnowanym graczem. Atak może dać inną kwotę niż zwykła interakcja. Za złoto przekupuje graczy, którzy dowiadują się o przekupstwie. Może wygrać razem z przekupioną osobą, ale host określa, z którymi grupami Neutralnych jest to możliwe.',
     settings: {
         ...probabilityOfAppearing(0),
         'Guard Cooldown': {

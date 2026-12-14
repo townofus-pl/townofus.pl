@@ -32,7 +32,7 @@ export const MiraGlitch: Role = {
     color: '#00FF00',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Glitch.png',
-    description: 'Glitch wygrywa jako ostatni zabójca. Może naśladować wygląd innych oraz hackować graczy, co uniemożliwia zhakowanemu graczowi jakąkolwiek akcję poza chodzeniem po mapie',
+    description: 'Glitch wygrywa jako ostatni żywy zabójca. Może tymczasowo przybrać wygląd innego gracza oraz zhakować cel, blokując mu korzystanie ze zdolności.',
     settings: {
         ...probabilityOfAppearing(0),
         'Kill Cooldown': {

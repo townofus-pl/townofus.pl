@@ -24,7 +24,7 @@ export const MiraJuggernaut: Role = {
     color: '#8C004D',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Juggernaut.png',
-    description: 'Juggernaut wygrywa jako ostatni zabójca i z kazdym zabójstwem skraca sobie cooldown zabijania.',
+    description: 'Juggernaut wygrywa jako ostatni żywy zabójca. Każde zabójstwo skraca czas oczekiwania na następne.',
     settings: {
         ...probabilityOfAppearing(0),
         'Initial Kill Cooldown': {

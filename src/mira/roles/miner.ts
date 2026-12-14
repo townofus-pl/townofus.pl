@@ -21,7 +21,7 @@ export const MiraMiner: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Miner.png',
-    description: 'Miner może tworzyć nowe wentylacje. Te wentylacje łączą się tylko ze sobą, tworząc nową ścieżkę.',
+    description: 'Miner tworzy własną sieć połączonych ze sobą wentów. Zależnie od ustawień nowy went może być widoczny od razu lub dopiero po użyciu.',
     settings: {
         ...probabilityOfAppearing(0),
         'Number Of Miner Vents Per Game': {

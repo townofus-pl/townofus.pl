@@ -20,7 +20,7 @@ export const MiraMonarch: Role = {
     color: '#EA535B',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Monarch.png',
-    description: 'Monarch może pasować innych graczy, dając im dodatkowe głosy.',
+    description: 'Monarch pasuje graczy na rycerzy. Każdy z nich dostaje dodatkowe głosy w liczbie ustalonej przez hosta. Zależnie od ustawień żywy rycerz z załogi może chronić Monarcha przed zabiciem, a Monarch może otrzymywać informacje o śmierci rycerzy.',
     settings: {
         ...probabilityOfAppearing(0),
         'Knight Cooldown': {

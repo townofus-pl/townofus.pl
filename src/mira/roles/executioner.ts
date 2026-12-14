@@ -20,7 +20,7 @@ export const MiraExecutioner: Role = {
     color: '#633B1F',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Executioner.png',
-    description: 'Executioner wygrywa, gdy jego cel zostanie wyrzucony na spotkaniu. Jeżeli ustawiono odpowiednią opcję: Po wygranej Executioner może zabić jedną z osób, które zagłosowały na jego cel.',
+    description: 'Executioner wygrywa, jeśli gracze wyrzucą jego cel na spotkaniu. Po wygranej może, zależnie od ustawień, zabić jedną z osób głosujących na cel. Jeśli cel zginie wcześniej, Executioner może otrzymać inną rolę wybraną w ustawieniach.',
     settings: {
         ...probabilityOfAppearing(0),
         'On Target Death. Executioner Becomes': {
