@@ -14,7 +14,7 @@ export const MiraWarlock: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Warlock.png',
-    description: 'Warlock może naładować ataki i po pełnym naładowaniu wykonywać wielokrotne zabójstwa przez określony czas. W czasie rozgrywki, Warlockowi ładuje się mana. Manę mierzy się w procentach. W pełni naładowana mana (100%) pozwala na zabijanie bez cooldownu przez określony czas. W przypadku gdy mana nie jest naładowana do pełna, czas na nieograniczone zabijanie jest proporcjonalnie mniejszy.',
+    description: 'Po odnowieniu zabójstwa Warlock zaczyna ładować atak. W wentylacji ładowanie się zatrzymuje. Zabójstwo przed osiągnięciem 100% zeruje ładunek i uruchamia zwykły czas odnowienia. Dopiero zabójstwo przy pełnym naładowaniu rozpoczyna krótką serię, w której Warlock może zabijać bez czekania. Kolejne zabójstwa w serii mogą wydłużyć następne ładowanie.',
     settings: {
         ...probabilityOfAppearing(0),
             'Time It Takes To Fully Charge': {

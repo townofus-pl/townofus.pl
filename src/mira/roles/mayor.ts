@@ -14,7 +14,7 @@ export const MiraMayor: Role = {
     color: '#660099',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Mayor.png',
-    description: 'Politician może ujawnić się jako Mayor podczas spotkania, jeśli skutecznie przeprowadził kampanię wśród przynajmniej połowy żywych Crewmate’ów. Po ujawnieniu jego głos liczy się potrójnie, a jego rola jest widoczna dla wszystkich również w trakcie rundy. Ujawnionego Mayora nie można zabić przez zgadnięcie roli podczas spotkania.',
+    description: 'Politician może ujawnić się na spotkaniu jako Mayor po objęciu kampanią co najmniej połowy żywych członków załogi, z pominięciem Politicianów. Po ujawnieniu jego głos liczy się potrójnie, wszyscy widzą jego rolę również w rundzie i nie można go zabić przez odgadnięcie roli.',
     settings: {
         ...probabilityOfAppearing(0),
     },

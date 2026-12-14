@@ -21,7 +21,7 @@ export const MiraBomber: Role = {
     color: '#FF1919',
     team: Teams.Impostor,
     icon: '/images/mira/roles/Bomber.png',
-    description: 'Bomber może podkładać bomby, które eksplodują po chwili i zabijają wszystkich graczy w promieniu wybuchu.',
+    description: 'Bomber podkłada bombę, która po chwili wybucha. Liczba ofiar w zasięgu jednego wybuchu jest ograniczona ustawieniami. Host może wyłączyć bomby w pierwszej rundzie.',
     settings: {
         ...probabilityOfAppearing(0),
         'Bomb Uses Per Game': {

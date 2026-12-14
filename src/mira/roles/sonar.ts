@@ -20,7 +20,7 @@ export const MiraSonar: Role = {
     color: '#4ECF88',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Sonar.png',
-    description: 'Sonar może oznaczać graczy i śledzić ich pozycję za pomocą strzałek aktualizowanych w interwałach, co pomaga wykrywać podejrzane ruchy.',
+    description: 'Sonar oznacza graczy i okresowo otrzymuje informacje o ich położeniu. W ustawieniach lokalnych może wybrać strzałki lub wskaźniki pulsu.',
     settings: {
         ...probabilityOfAppearing(0),
         'Track Cooldown': {

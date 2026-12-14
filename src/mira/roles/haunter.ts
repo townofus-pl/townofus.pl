@@ -14,7 +14,7 @@ export const MiraHaunter: Role = {
     color: '#D4D4D4',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Haunter.png',
-    description: 'Haunter to duch członka załogi, który musi ukończyć wszystkie zadania i nie dać się złapać, aby ujawnić Impostorów żywym graczom. Gdy liczba pozostałych zadań spadnie do określonego progu, Impostorzy otrzymują alert i poznają pozycję Hauntera. Haunter musi dotrwać do następnego spotkania, nie dając się kliknąć.',
+    description: 'Haunter to duch członka załogi, który musi ukończyć wszystkie zadania i nie dać się złapać, aby ujawnić Impostorów żywym graczom. Gdy liczba pozostałych zadań spadnie do określonego progu, Impostorzy otrzymują alert i poznają pozycję Hauntera. Haunter musi dotrwać do następnego spotkania, nie dając się kliknąć. Host może też włączyć ujawnianie ról neutralnych.',
     settings: {
         ...probabilityOfAppearing(0),
         'Tasks Left Before Clickable': {

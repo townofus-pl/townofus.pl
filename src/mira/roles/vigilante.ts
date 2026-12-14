@@ -20,7 +20,7 @@ export const MiraVigilante: Role = {
     color: '#FFFF99',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Vigilante.png',
-    description: 'Vigilante może podczas spotkań zgadywać role złych frakcji. Poprawne trafienie zabija cel, a błędne może zabić Vigilante, jeśli nie ma już bezpiecznych strzałów.',
+    description: 'Vigilante podczas spotkania próbuje odgadnąć rolę innego gracza. Trafienie zabija cel, a pomyłka bez bezpiecznego strzału może zabić Vigilante. Host określa, które grupy Neutralnych, sojusze i modyfikatory zabójców można zgadywać.',
     settings: {
         ...probabilityOfAppearing(0),
         'Number of Guesses': {

@@ -24,7 +24,7 @@ export const MiraVampire: Role = {
     color: '#A32929',
     team: Teams.Neutral,
     icon: '/images/mira/roles/Vampire.png',
-    description: 'Vampire wygrywa jako ostatni zabójca lub ostatnia drużyna. Może gryźć graczy, by ich konwertować albo zabijać.',
+    description: 'Vampire wygrywa, gdy on lub jego drużyna pozostaną ostatnimi zabójcami. Ugryzienie przemienia cel w kolejnego Vampire’a tylko wtedy, gdy cel kwalifikuje się do przemiany, gryzący może nawracać i nie osiągnięto limitu wampirów. W przeciwnym razie ugryzienie zabija.',
     settings: {
         ...probabilityOfAppearing(0),
         'Bite Cooldown': {

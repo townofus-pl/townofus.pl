@@ -14,7 +14,7 @@ export const MiraAurial: Role = {
     color: '#B34D99',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Aurial.png',
-    description: 'Aurial wyczuwa zakłócenia w aurze. Gdy ktoś w pobliżu użyje dowolnej zdolności, Aurial widzi strzałkę wskazującą miejsce użycia. Jeśli zdolność została użyta w zasięgu aury Auriala, strzałka przyjmuje kolor gracza i może ujawnić jego tożsamość. Jeśli zdolność została użyta dalej, Aurial widzi białą strzałkę.',
+    description: 'Aurial widzi przez chwilę strzałkę do miejsca użycia zdolności. W wewnętrznym zasięgu strzałka ma kolor gracza, a między wewnętrzną i zewnętrzną granicą jest biała. Poza zewnętrznym zasięgiem Aurial nie dostaje sygnału.',
     settings: {
         ...probabilityOfAppearing(0),
         'Radiate Colour Range': {
