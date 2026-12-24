@@ -2,4 +2,4 @@
 // Read from the TOU-Mira submodule's tag, so it always names the build these role
 // settings were derived from. No page links it (see src/constants/miraRelease.ts).
 
-export const MIRA_VERSION = '1.7.9-beta2';
+export const MIRA_VERSION = '1.8.0';

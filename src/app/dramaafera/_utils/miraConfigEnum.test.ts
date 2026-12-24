@@ -1,4 +1,4 @@
-import { buildMiraModifierSettings, buildMiraRoleSettings, canonicalEnumValue } from './miraConfig';
+import { buildMiraModifierSettings, buildMiraRoleSettings, canonicalEnumValue, findGeneratedSetting, valueLabels } from './miraConfig';
 import { enumMemberName, updateSettingValue } from './settingsParser';
 import { MIRA_ROLE_SETTINGS } from '@/roles/_generated/miraSettings';
 import { SettingTypes } from '@/constants/settings';
@@ -79,6 +79,18 @@ describe('text options in a TOU-Mira 1.7.9-beta2 config', () => {
         expect(canonicalEnumValue(sec, 'ReviveMode', '2')).toBe('GroupRevive');
         expect(canonicalEnumValue(sec, 'ReviveRange', '0.5')).toBe('0.5');
         expect(canonicalEnumValue('Roles', 'Num X', 'Foo')).toBe('Foo');
+    });
+
+    it('reads an old number with the old order after TOU-Mira moved the members', () => {
+        // 1.8.0 put CrewBasic first and ImpBasic in the middle of RoleListOption.
+        const sec = 'TownOfUs.Options.RoleOptions';
+        expect(canonicalEnumValue(sec, 'Slot1', '0')).toBe('CrewInvest');
+        expect(canonicalEnumValue(sec, 'Slot1', '22')).toBe('ImpRandom');
+        expect(canonicalEnumValue(sec, 'Slot1', 'ImpRandom')).toBe('ImpRandom');
+        expect(canonicalEnumValue(sec, 'Slot1', 'CrewBasic')).toBe('CrewBasic');
+        const def = findGeneratedSetting(sec, 'Slot1');
+        const labels = valueLabels(def, { 0: 'Crew Investigative', 22: 'Random Impostor' });
+        expect(labels).toMatchObject({ CrewInvest: 'Crew Investigative', ImpRandom: 'Random Impostor', CrewBasic: 'CrewBasic' });
     });
 
     it('matches modifier options by key, in any order and with keys added in the middle', () => {

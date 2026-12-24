@@ -13,6 +13,11 @@ Re-checked on 2026-11-22 against TOU-Mira `22b145e` (tag `1.7.9-beta2`; `dramaaf
 no role or modifier added or removed, `IdPart` values and the `AbilityType` enum unchanged. Counted
 actions were not replayed at runtime; that needs a playtest.
 
+Re-checked on 2026-12-24 against TOU-Mira `736f5af` (tag `1.8.0`): two new roles, `SoulCollector` and
+`Death`, both in `src/mira/roles/`. `AbilityType` has one new value, `DeathWin` (`ability_used`). A
+Soul Collector who turns into Death is a `role_changed`. A player condemned by Death is a `kill` with
+no closed role set, so it needs no new rule. Not replayed at runtime.
+
 ## Ground rules
 
 1. **The mod scores, the server sums.** `totalPoints` = Σ every action's `pointsChange`, full stop.
@@ -92,7 +97,7 @@ epsilon, so absence does not mean the player stayed.
   across a roster.
 - **`sabotage_started`/`sabotage_fixed` include doors** — closing doors is a sabotage in the game's
   terms and the automatic reopen is its fix.
-- **`ability_used` is an open vocabulary** — all 58 `AbilityType` values plus a synthetic
+- **`ability_used` is an open vocabulary** — all `AbilityType` values plus a synthetic
   `ChefServe`, plus whatever TOU-Mira adds next. Never enum-constrain it.
 - **`pointsChange` is a C# `float`.** Expect `0.30000001`. Sum wide, round for display, never
   equality-compare.
@@ -102,7 +107,7 @@ epsilon, so absence does not mean the player stayed.
 **v1 games use `src/roles/` (60 legacy roles). v2 games use `src/mira/roles/` only.** The two
 registries stay separate; there is no union.
 
-`src/mira/roles/` was diffed against the submodule and is **an exact 1:1 match — 77 roles, none
+`src/mira/roles/` was diffed against the submodule and is **an exact 1:1 match — 79 roles, none
 missing, none extra**. As a custom-role allow-list it is already complete and current.
 
 ### How a role name resolves
@@ -110,7 +115,7 @@ missing, none extra**. As a custom-role allow-list it is already complete and cu
 All three gaps this section used to list are closed (`a6218d1`).
 
 - **The registry is era-aware.** `getRoleIndex(season)` picks `src/roles/` (60 legacy) below
-  `FIRST_MIRA_SEASON` and `src/mira/roles/` (77 Mira) at or above it. The era comes from the
+  `FIRST_MIRA_SEASON` and `src/mira/roles/` (79 Mira) at or above it. The era comes from the
   game's own season, never from the request.
 - **Vanilla and ghost roles are in the index.** `CorrectnessChecker.GetRoleName` falls back to the
   Among Us `RoleTypes` enum for anything that is not an `ICustomRole`, so `Crewmate`, `Impostor`,

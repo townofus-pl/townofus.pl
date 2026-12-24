@@ -63,6 +63,14 @@ describe('populateMira', () => {
         expect(overclocker.settings['Allow Overclock in First Round'].value).toBe(true);
     });
 
+    it('skips a role that only has dead odds in the file', () => {
+        // mira.cfg keeps 50% for the first Soul Collector, without the BepInEx comment.
+        expect(MIRA_CFG).toContain('Chance TownOfUs.Roles.Neutral.SoulCollectorRole = 50');
+        expect(populateMira(MIRA_CFG).roles.map((role) => role.name)).not.toContain('Soul Collector');
+        const bare = MIRA_CFG.replace(/^#.*$/gm, '');
+        expect(populateMira(bare).roles.map((role) => role.name)).toContain('Soul Collector');
+    });
+
     it('does not overwrite normal modifier odds with Hide and Seek odds', () => {
         const cfg = `[Roles]
 [TownOfUs.Options.Modifiers.CrewmateModifierOptions]

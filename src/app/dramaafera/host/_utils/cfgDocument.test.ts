@@ -21,6 +21,17 @@ test('numeric settings default to zero minimum; only explicit options accept the
     }
 });
 
+test('reads the lists and ranges as TOU-Mira 1.8.0 writes them', () => {
+    const { fields } = parseCfgDocument(prefix + '[Options]\n' +
+        '# Setting type: ScWinOptions\n# Acceptable Values: EndsGame, Condemns, Nothing\nDeathWin = EndsGame\n' +
+        '# Setting type: Single\n# Acceptable Value Range: 0.05 to 1\nReapRadius = 0.3\n' +
+        '# Setting type: Single\n# Acceptable Value Range: 0,05 to 1\nSameOnPolishWindows = 0.3\n');
+    const [win, radius, polish] = fields.slice(-3);
+    expect(win.options).toEqual(['EndsGame', 'Condemns', 'Nothing']);
+    expect(radius).toMatchObject({ minimum: 0.05, maximum: 1 });
+    expect(polish).toMatchObject({ minimum: 0.05, maximum: 1 });
+});
+
 describe('CFG import/export', () => {
     it('treats Doomsayer guesses to win as Int32 even when the preset declares Single', () => {
         const document = parseCfgDocument(reference);

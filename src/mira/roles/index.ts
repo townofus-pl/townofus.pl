@@ -75,6 +75,8 @@ import {MiraSheriff} from './sheriff';
 import {MiraVeteran} from './veteran';
 import {MiraVenerer} from './venerer';
 import {MiraVigilante} from './vigilante';
+import {MiraSoulCollector} from './soulcollector';
+import {MiraDeath} from './death';
 
 export const MiraRoles = [
     MiraAurial,
@@ -154,4 +156,6 @@ export const MiraRoles = [
     MiraVeteran,
     MiraVigilante,
     MiraWarlock,
+    MiraSoulCollector,
+    MiraDeath,
 ];

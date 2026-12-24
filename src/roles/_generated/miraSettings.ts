@@ -555,6 +555,52 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
             ]
         },
         {
+            "cfgKey": "NeutralAlignmentGuessing",
+            "label": "Allow Neutral Alignment Guessing",
+            "type": "Text",
+            "description": {
+                "Off": "Off",
+                "After1Round": "After 1 Round",
+                "After2Rounds": "After 2 Rounds",
+                "After3Rounds": "After 3 Rounds",
+                "After4Rounds": "After 4 Rounds",
+                "After5Rounds": "After 5 Rounds",
+                "Always": "Always"
+            },
+            "names": [
+                "Off",
+                "After1Round",
+                "After2Rounds",
+                "After3Rounds",
+                "After4Rounds",
+                "After5Rounds",
+                "Always"
+            ]
+        },
+        {
+            "cfgKey": "ImpostorAlignmentGuessing",
+            "label": "Allow Impostor Alignment Guessing",
+            "type": "Text",
+            "description": {
+                "Off": "Off",
+                "After1Round": "After 1 Round",
+                "After2Rounds": "After 2 Rounds",
+                "After3Rounds": "After 3 Rounds",
+                "After4Rounds": "After 4 Rounds",
+                "After5Rounds": "After 5 Rounds",
+                "Always": "Always"
+            },
+            "names": [
+                "Off",
+                "After1Round",
+                "After2Rounds",
+                "After3Rounds",
+                "After4Rounds",
+                "After5Rounds",
+                "Always"
+            ]
+        },
+        {
             "cfgKey": "DoomsayerKillOnlyLast",
             "label": "Kill Only The Last Victim",
             "type": "Boolean"
@@ -3021,6 +3067,73 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "TaskUses",
             "label": "Get More Uses From Completing Tasks",
+            "type": "Boolean"
+        }
+    ],
+    "SoulCollector": [
+        {
+            "cfgKey": "ReapCooldown",
+            "label": "Reap Cooldown",
+            "type": "Time"
+        },
+        {
+            "cfgKey": "CollectCooldown",
+            "label": "Collect Cooldown",
+            "type": "Time"
+        },
+        {
+            "cfgKey": "DeathWin",
+            "label": "After Win",
+            "type": "Text",
+            "description": {
+                "EndsGame": "Ends Game",
+                "Condemns": "Condemns Player",
+                "Nothing": "Nothing"
+            },
+            "names": [
+                "EndsGame",
+                "Condemns",
+                "Nothing"
+            ]
+        },
+        {
+            "cfgKey": "CanVent",
+            "label": "Can Vent",
+            "type": "Boolean"
+        },
+        {
+            "cfgKey": "ImpostorVision",
+            "label": "Has Impostor Vision",
+            "type": "Boolean"
+        },
+        {
+            "cfgKey": "ReapUses",
+            "label": "Reap Uses per Round",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ReapRadius",
+            "label": "Reap Radius",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "LivingReapsToGainPassiveSoul",
+            "label": "Living Reaps to Gain Passive Soul",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SoulsNeededToWin",
+            "label": "Souls Needed to Win",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "CollectUses",
+            "label": "Collect Uses per Round",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "DeathAnonymizeWin",
+            "label": "Hide Role On Win Notification",
             "type": "Boolean"
         }
     ],

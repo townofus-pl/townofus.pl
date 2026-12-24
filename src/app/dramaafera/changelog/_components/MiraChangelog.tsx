@@ -8,8 +8,8 @@ import { RoleOrModifierTypes } from "@/constants/rolesAndModifiers";
 import { SettingTypes, type Setting } from "@/constants/settings";
 import { Teams } from "@/constants/teams";
 import { REVIEW_CATEGORIES, type ChangelogCategories, type ReviewCategory } from "../_categories";
-import { parseSections, settingId } from "../_miraConfigSections";
-import { canonicalEnumValue, findGeneratedSetting, findGeneratedSettings, valueLabels } from "../../_utils/miraConfig";
+import { settingId } from "../_miraConfigSections";
+import { canonicalEnumValue, findGeneratedSetting, findGeneratedSettings, parseCfgSections, valueLabels } from "../../_utils/miraConfig";
 
 type GroupKind = "role" | "modifier" | "section";
 const PROBABILITY_LABEL = "Szansa wystąpienia";
@@ -210,7 +210,7 @@ function createSectionEntry(params: {
 }
 
 function parseConfigFile(content: string): Map<string, ParsedEntry> {
-    const sections = parseSections(content);
+    const sections = parseCfgSections(content);
     const entries = new Map<string, ParsedEntry>();
 
     sections.forEach((section, sectionOrder) => {

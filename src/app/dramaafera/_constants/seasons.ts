@@ -19,7 +19,7 @@ export const CURRENT_SEASON = 4;
 
 /**
  * First season played on TOU:Mira. Below it a game resolves against `src/roles/` (60 legacy
- * roles), from it upwards against `src/mira/roles/` (77). The era always comes from the data —
+ * roles), from it upwards against `src/mira/roles/` (79). The era always comes from the data —
  * `games.season` — never from the request or the page.
  *
  * Lives here rather than in `gameUtils` so a client component can branch on the era without
