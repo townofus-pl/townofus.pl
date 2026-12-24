@@ -12,14 +12,19 @@ export interface MiraRoleSetting {
     label: string;
     /** Name of a SettingTypes member. */
     type: 'Percentage' | 'Time' | 'Number' | 'Multiplier' | 'Boolean' | 'Text';
-    /** Enum values, indexed as they appear in the config. */
-    description?: Record<number, string>;
+    /** Label per enum value, by member name. */
+    description?: Record<string, string>;
     /**
-     * Enum member names in ordinal order. Since 1.7.9-beta2 the .cfg writes an enum option as its
-     * member name (ReviveMode = GroupRevive), older builds as its number. Absent when the enum is not
-     * declared in the TOU-Mira source.
+     * Enum member names. The name is the identity of a value: TOU-Mira 1.8.0 put CrewBasic and
+     * ImpBasic in the middle of RoleListOption, so a position means nothing across versions.
+     * Absent when the enum is not declared in the TOU-Mira source.
      */
     names?: readonly string[];
+    /**
+     * What the numbers in a .cfg from before 1.7.9-beta2 mean (those builds wrote ReviveMode = 2).
+     * Present only when it differs from the names above, because TOU-Mira moved a member since then.
+     */
+    numberNames?: readonly string[];
 }
 
 export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSetting[]>> = {
@@ -27,11 +32,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ReviveMode",
             "label": "Revive Type",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Sacrifice",
-                "1": "Group Sacrifice",
-                "2": "Group Revive"
+                "Sacrifice": "Sacrifice",
+                "GroupSacrifice": "Group Sacrifice",
+                "GroupRevive": "Group Revive"
             },
             "names": [
                 "Sacrifice",
@@ -72,12 +77,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "KillersAlertedAtStart",
             "label": "Killers Alerted Before Revive",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Nobody",
-                "1": "Neutrals",
-                "2": "Impostors",
-                "3": "Neutrals and Impostors"
+                "Nobody": "Nobody",
+                "Neutrals": "Neutrals",
+                "Impostors": "Impostors",
+                "NeutralsAndImpostors": "Neutrals and Impostors"
             },
             "names": [
                 "Nobody",
@@ -89,12 +94,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "KillersAlertedAtEnd",
             "label": "Killers Alerted After Revive",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Nobody",
-                "1": "Neutrals",
-                "2": "Impostors",
-                "3": "Neutrals and Impostors"
+                "Nobody": "Nobody",
+                "Neutrals": "Neutrals",
+                "Impostors": "Impostors",
+                "NeutralsAndImpostors": "Neutrals and Impostors"
             },
             "names": [
                 "Nobody",
@@ -177,11 +182,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "AmneTurnImpAssassin",
             "label": "Can be Impostor Assassin",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "If Imp is Assassin",
-                "2": "Always"
+                "Never": "Never",
+                "IfAssassin": "If Imp is Assassin",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -192,11 +197,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "AmneTurnNeutAssassin",
             "label": "Can be Neutral Killing Assassin",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "If NK is Assassin",
-                "2": "Always"
+                "Never": "Never",
+                "IfAssassin": "If NK is Assassin",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -394,11 +399,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "PoisonRoleblockTrigger",
             "label": "Poison Triggers On",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Delay End",
-                "1": "Meeting Start",
-                "2": "Meeting End"
+                "OnDurationEnd": "Delay End",
+                "OnMeetingStart": "Meeting Start",
+                "OnMeetingEnd": "Meeting End"
             },
             "names": [
                 "OnDurationEnd",
@@ -495,11 +500,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "RevealDeputyUponShot",
             "label": "Reveal Deputy Upon Successful Shot",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Disabled",
-                "1": "Announce Role",
-                "2": "Reveal Deputy"
+                "NoReveal": "Disabled",
+                "AnnounceRole": "Announce Role",
+                "RevealPlayer": "Reveal Deputy"
             },
             "names": [
                 "NoReveal",
@@ -537,11 +542,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "DoomWin",
             "label": "Doomsayer Win",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Ends Game",
-                "1": "Leaves In Victory",
-                "2": "Nothing"
+                "EndsGame": "Ends Game",
+                "Leaves": "Leaves In Victory",
+                "Nothing": "Nothing"
             },
             "names": [
                 "EndsGame",
@@ -582,7 +587,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
             "type": "Number"
         }
     ],
-    "EngineerTou": [
+    "Engineer": [
         {
             "cfgKey": "VentCooldown",
             "label": "Vent Cooldown",
@@ -640,13 +645,13 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "OnTargetDeath",
             "label": "On Target Death, Executioner Becomes",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "MiraApi.RoleTeam.Crewmate",
-                "1": "Amnesiac",
-                "2": "Survivor",
-                "3": "Mercenary",
-                "4": "Jester"
+                "Crew": "MiraApi.RoleTeam.Crewmate",
+                "Amnesiac": "Amnesiac",
+                "Survivor": "Survivor",
+                "Mercenary": "Mercenary",
+                "Jester": "Jester"
             },
             "names": [
                 "Crew",
@@ -664,11 +669,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ExeWin",
             "label": "Executioner Win",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Ends Game",
-                "1": "Leaves & Torments",
-                "2": "Nothing"
+                "EndsGame": "Ends Game",
+                "Torments": "Leaves & Torments",
+                "Nothing": "Nothing"
             },
             "names": [
                 "EndsGame",
@@ -706,11 +711,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ShowProtect",
             "label": "Show Protected Player",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Fairy",
-                "1": "Fairy + Target",
-                "2": "Everyone"
+                "Fairy": "Fairy",
+                "SelfAndFairy": "Fairy + Target",
+                "Everyone": "Everyone"
             },
             "names": [
                 "Fairy",
@@ -721,13 +726,13 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "OnTargetDeath",
             "label": "On Target Death, Fairy Becomes",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "MiraApi.RoleTeam.Crewmate",
-                "1": "Amnesiac",
-                "2": "Survivor",
-                "3": "Mercenary",
-                "4": "Jester"
+                "Crew": "MiraApi.RoleTeam.Crewmate",
+                "Amnesiac": "Amnesiac",
+                "Survivor": "Survivor",
+                "Mercenary": "Mercenary",
+                "Jester": "Jester"
             },
             "names": [
                 "Crew",
@@ -809,11 +814,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "CanVent",
             "label": "Glitch Can Vent",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "Unless Mimicking",
-                "2": "Always"
+                "Never": "Never",
+                "Unmimic": "Unless Mimicking",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -873,11 +878,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "HaunterCanBeClickedBy",
             "label": "Can Be Clicked By",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Everyone",
-                "1": "Non-Crew",
-                "2": "Impostors Only"
+                "Everyone": "Everyone",
+                "NonCrew": "Non-Crew",
+                "ImpsOnly": "Impostors Only"
             },
             "names": [
                 "Everyone",
@@ -900,11 +905,6 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ConfuseDuration",
             "label": "Confuse Duration",
-            "type": "Time"
-        },
-        {
-            "cfgKey": "GlamourDuration",
-            "label": "Glamour Duration",
             "type": "Time"
         },
         {
@@ -975,11 +975,6 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
             "cfgKey": "SwoopDuration",
             "label": "Swoop Duration",
             "type": "Time"
-        },
-        {
-            "cfgKey": "CanVent",
-            "label": "Swooper Can Vent",
-            "type": "Boolean"
         }
     ],
     "HnsMystic": [
@@ -1055,10 +1050,10 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "StalkTriggeredBy",
             "label": "Stalk Triggered By",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "All Abilities",
-                "1": "Interactions"
+                "Always": "All Abilities",
+                "Interactions": "Interactions"
             },
             "names": [
                 "Always",
@@ -1102,11 +1097,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ImitatorGuess",
             "label": "Imitator Must Be Guessed As",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Imitator",
-                "1": "Imitated Role",
-                "2": "Imitator or Imitated Role"
+                "CachedRole": "Imitator",
+                "ActiveRole": "Imitated Role",
+                "ActiveOrCachedRole": "Imitator or Imitated Role"
             },
             "names": [
                 "CachedRole",
@@ -1181,7 +1176,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "FootprintMode",
             "label": "Footprints Added Based On",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Distance",
                 "Time"
@@ -1239,11 +1234,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "CooldownSync",
             "label": "Reset Kill & Clean Cooldowns Together",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Unlinked",
-                "1": "With Teammates",
-                "2": "Always"
+                "Unlinked": "Unlinked",
+                "WithTeammates": "With Teammates",
+                "Always": "Always"
             },
             "names": [
                 "Unlinked",
@@ -1271,11 +1266,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "JestWin",
             "label": "After Win Type",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Ends Game",
-                "1": "Haunts",
-                "2": "Nothing"
+                "EndsGame": "Ends Game",
+                "Haunts": "Haunts",
+                "Nothing": "Nothing"
             },
             "names": [
                 "EndsGame",
@@ -1360,7 +1355,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WatchType",
             "label": "Watched Player Feedback Reveals",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Roles",
                 "Players"
@@ -1381,13 +1376,13 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ShowShielded",
             "label": "Show Shielded Player",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Medic",
-                "1": "Shielded",
-                "2": "Shielded + Medic",
-                "3": "Everyone",
-                "4": "Nobody"
+                "Medic": "Medic",
+                "Shielded": "Shielded",
+                "ShieldedAndMedic": "Shielded + Medic",
+                "Everyone": "Everyone",
+                "Nobody": "Nobody"
             },
             "names": [
                 "Medic",
@@ -1400,13 +1395,13 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WhoGetsNotification",
             "label": "Who Gets Murder Attempt Indicator",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Medic",
-                "1": "Shielded",
-                "2": "Shielded + Medic",
-                "3": "Everyone",
-                "4": "Nobody"
+                "Medic": "Medic",
+                "Shielded": "Shielded",
+                "ShieldedAndMedic": "Shielded + Medic",
+                "Everyone": "Everyone",
+                "Nobody": "Nobody"
             },
             "names": [
                 "Medic",
@@ -1471,12 +1466,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "PlayerVisibility",
             "label": "Medium can Identify",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Living",
-                "1": "Ghosts",
-                "2": "Living + Ghosts",
-                "3": "Nobody"
+                "Living": "Living",
+                "Ghosts": "Ghosts",
+                "Both": "Living + Ghosts",
+                "None": "Nobody"
             },
             "names": [
                 "Living",
@@ -1488,12 +1483,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ArrowVisibility",
             "label": "Arrow Visibility",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Medium",
-                "1": "Mediated",
-                "2": "Medium + Mediated",
-                "3": "Disabled"
+                "ShowMedium": "Medium",
+                "ShowMediate": "Mediated",
+                "Both": "Medium + Mediated",
+                "None": "Disabled"
             },
             "names": [
                 "ShowMedium",
@@ -1505,12 +1500,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WhoIsRevealed",
             "label": "Who is Revealed",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Oldest Dead",
-                "1": "Newest Dead",
-                "2": "Random Dead",
-                "3": "All Dead"
+                "OldestDead": "Oldest Dead",
+                "NewestDead": "Newest Dead",
+                "RandomDead": "Random Dead",
+                "AllDead": "All Dead"
             },
             "names": [
                 "OldestDead",
@@ -1628,10 +1623,10 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "MineVisibility",
             "label": "Mine Visibility",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Immediate",
-                "1": "AfterUse"
+                "Immediate": "Immediate",
+                "AfterUse": "AfterUse"
             },
             "names": [
                 "Immediate",
@@ -1653,10 +1648,10 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WhoGetsNotification",
             "label": "Who Gets Murder Attempt Indicator",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Mirrorcaster",
-                "1": "Mirrorcaster + Killer"
+                "Mirrorcaster": "Mirrorcaster",
+                "MirrorcasterAndKiller": "Mirrorcaster + Killer"
             },
             "names": [
                 "Mirrorcaster",
@@ -1691,12 +1686,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "AttackInformationGiven",
             "label": "Information Received Upon Attack",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Role",
-                "1": "Subalignment",
-                "2": "Faction",
-                "3": "Nothing"
+                "Role": "Role",
+                "Subalignment": "Subalignment",
+                "Faction": "Faction",
+                "Nothing": "Nothing"
             },
             "names": [
                 "Role",
@@ -1777,11 +1772,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "CanVent",
             "label": "Morphling Can Vent",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "Unless Morphed",
-                "2": "Always"
+                "Never": "Never",
+                "Unmimic": "Unless Morphed",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -2042,11 +2037,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WrongfulProsecutionResult",
             "label": "On Wrongful Prosecution",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Eject Prosecutor",
-                "1": "Eject Victim, Lose Uses",
-                "2": "Eject Both"
+                "EjectPros": "Eject Prosecutor",
+                "LoseUsesAndEjectTarget": "Eject Victim, Lose Uses",
+                "EjectProsAndEjectTarget": "Eject Both"
             },
             "names": [
                 "EjectPros",
@@ -2190,10 +2185,10 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "DeployedCamerasVisibility",
             "label": "Deployed Cameras Visibility",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Immediately",
-                "1": "After Meeting"
+                "Immediately": "Immediately",
+                "AfterMeeting": "After Meeting"
             },
             "names": [
                 "Immediately",
@@ -2203,11 +2198,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "PortableCamerasMode",
             "label": "Instant Portable Cameras (or After Tasks)",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Always",
-                "1": "After Tasks",
-                "2": "Only On Cam-less Maps"
+                "Immediately": "Always",
+                "AfterTasks": "After Tasks",
+                "OnMapsWithoutCameras": "Only On Cam-less Maps"
             },
             "names": [
                 "Immediately",
@@ -2263,7 +2258,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot1Room",
             "label": "Blindspot 1 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2329,7 +2324,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot2Room",
             "label": "Blindspot 2 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2395,7 +2390,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot3Room",
             "label": "Blindspot 3 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2461,7 +2456,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot4Room",
             "label": "Blindspot 4 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2527,7 +2522,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot5Room",
             "label": "Blindspot 5 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2593,7 +2588,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot6Room",
             "label": "Blindspot 6 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2659,7 +2654,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot7Room",
             "label": "Blindspot 7 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2725,7 +2720,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot8Room",
             "label": "Blindspot 8 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2791,7 +2786,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot9Room",
             "label": "Blindspot 9 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2857,7 +2852,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "Blindspot10Room",
             "label": "Blindspot 10 Room",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "Hallway",
                 "Storage",
@@ -2940,12 +2935,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "MisfireType",
             "label": "Misfire Kills",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Self",
-                "1": "Target",
-                "2": "Self + Target",
-                "3": "Nobody"
+                "Sheriff": "Self",
+                "Target": "Target",
+                "Both": "Self + Target",
+                "Nobody": "Nobody"
             },
             "names": [
                 "Sheriff",
@@ -3038,11 +3033,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "SpectreWin",
             "label": "Spectre Win",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Ends Game",
-                "1": "Spooks",
-                "2": "Nothing"
+                "EndsGame": "Ends Game",
+                "Spooks": "Spooks",
+                "Nothing": "Nothing"
             },
             "names": [
                 "EndsGame",
@@ -3077,12 +3072,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "WhoSeesDead",
             "label": "Who Sees Dead Bodies On Admin",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Nobody",
-                "1": "Spy",
-                "2": "Everyone But Spy",
-                "3": "Everyone"
+                "Nobody": "Nobody",
+                "Spy": "Spy",
+                "EveryoneButSpy": "Everyone But Spy",
+                "Everyone": "Everyone"
             },
             "names": [
                 "Nobody",
@@ -3094,12 +3089,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "HasPortableAdmin",
             "label": "Allow Portable Admin Table For",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Role",
-                "1": "Modifier",
-                "2": "Role + Modifier",
-                "3": "Disabled"
+                "Role": "Role",
+                "Modifier": "Modifier",
+                "Both": "Role + Modifier",
+                "None": "Disabled"
             },
             "names": [
                 "Role",
@@ -3197,11 +3192,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "TrackedMidSwoop",
             "label": "Can be Tracked while Invisible",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "Not by Radar",
-                "2": "Always"
+                "Never": "Never",
+                "NonRadar": "Not by Radar",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -3212,11 +3207,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "CanVent",
             "label": "Swooper Can Vent",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "While Visible",
-                "2": "Always"
+                "Never": "Never",
+                "Visible": "While Visible",
+                "Always": "Always"
             },
             "names": [
                 "Never",
@@ -3274,11 +3269,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ReviveOnRewind",
             "label": "Revive On Rewind",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Disabled",
-                "1": "Until Next Round",
-                "2": "Fully"
+                "Disabled": "Disabled",
+                "UntilNextRound": "Until Next Round",
+                "Permanent": "Fully"
             },
             "names": [
                 "Disabled",
@@ -3306,11 +3301,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "TraitorGuess",
             "label": "Traitor Must Be Guessed As",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Traitor",
-                "1": "New Role",
-                "2": "Traitor or New Role"
+                "CachedRole": "Traitor",
+                "ActiveRole": "New Role",
+                "ActiveOrCachedRole": "Traitor or New Role"
             },
             "names": [
                 "CachedRole",
@@ -3582,12 +3577,12 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "ShowFortified",
             "label": "Show Fortified Player",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Fortified",
-                "1": "Warden",
-                "2": "Fortified + Warden",
-                "3": "Everyone"
+                "Self": "Fortified",
+                "Warden": "Warden",
+                "SelfAndWarden": "Fortified + Warden",
+                "Everyone": "Everyone"
             },
             "names": [
                 "Self",

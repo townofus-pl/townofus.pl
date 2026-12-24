@@ -11,6 +11,16 @@ import type { MiraRoleSetting } from './miraSettings';
 export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSetting[]>> = {
     "TownOfUs.Options.AssassinOptions": [
         {
+            "cfgKey": "NumberOfImpostorAssassins",
+            "label": "Number Of Impostor Assassins",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ImpAssassinChance",
+            "label": "Impostor Assassin Chance",
+            "type": "Percentage"
+        },
+        {
             "cfgKey": "ImpAssassinKills",
             "label": "# Of Impostor Assassin Kills",
             "type": "Number"
@@ -19,6 +29,16 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "ImpAssassinMultiKill",
             "label": "Impostor Assassin Can Kill More Than Once Per Meeting",
             "type": "Boolean"
+        },
+        {
+            "cfgKey": "NumberOfNeutralAssassins",
+            "label": "Number Of Neutral Assassins",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "NeutAssassinChance",
+            "label": "Neutral Assassin Chance",
+            "type": "Percentage"
         },
         {
             "cfgKey": "NeutAssassinKills",
@@ -110,11 +130,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "CleanedBodiesAppearance",
             "label": "Cleaned/Dissolved Bodies Appear as",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Missing (MIS)",
-                "1": "Dead (DED)",
-                "2": "Disconnected (D/C)"
+                "Missing": "Missing (MIS)",
+                "Dead": "Dead (DED)",
+                "Disconnected": "Disconnected (D/C)"
             },
             "names": [
                 "Missing",
@@ -125,11 +145,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "KillAnimationBackgroundColor",
             "label": "Kill Animation Background Color",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Red",
-                "1": "Faction",
-                "2": "Role Color"
+                "Red": "Red",
+                "Faction": "Faction",
+                "RoleColor": "Role Color"
             },
             "names": [
                 "Red",
@@ -165,12 +185,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GhostwalkerVentSpawn",
             "label": "Ghostwalkers That Auto-Vent On Spawn",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "None",
-                "1": "Crewmates",
-                "2": "Evils",
-                "3": "All"
+                "None": "None",
+                "Crewmates": "Crewmates",
+                "Evils": "Evils",
+                "All": "All"
             },
             "names": [
                 "None",
@@ -199,10 +219,10 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "TimerEndOption",
             "label": "On Timer End",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Impostor Win",
-                "1": "Game Draw"
+                "Impostors": "Impostor Win",
+                "GameDraw": "Game Draw"
             },
             "names": [
                 "Impostors",
@@ -261,12 +281,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "BetaLoggingLevel",
             "label": "Advanced Logging Mode",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "No Logging",
-                "1": "Log For Host",
-                "2": "Log For Everyone",
-                "3": "Log Post-Game"
+                "NoLogging": "No Logging",
+                "LogForHost": "Log For Host",
+                "LogForEveryone": "Log For Everyone",
+                "LogForEveryonePostGame": "Log Post-Game"
             },
             "names": [
                 "NoLogging",
@@ -315,11 +335,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "ModifierReveal",
             "label": "Modifier Type To Show In Role Intro",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Alliance",
-                "1": "Universal",
-                "2": "Neither"
+                "Alliance": "Alliance",
+                "Universal": "Universal",
+                "Neither": "Neither"
             },
             "names": [
                 "Alliance",
@@ -340,11 +360,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "StartCooldownMode",
             "label": "Initial Cooldowns Apply For",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "All Buttons",
-                "1": "Specific Cooldowns",
-                "2": "No Buttons"
+                "AllButtons": "All Buttons",
+                "SpecificCooldowns": "Specific Cooldowns",
+                "NoButtons": "No Buttons"
             },
             "names": [
                 "AllButtons",
@@ -426,11 +446,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "SpawnMode",
             "label": "Spawn Mode",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Normal",
-                "1": "Everyone Has Same Spawns",
-                "2": "Forced Spawn Location"
+                "Normal": "Normal",
+                "SameSpawns": "Everyone Has Same Spawns",
+                "HostChoosesOne": "Forced Spawn Location"
             },
             "names": [
                 "Normal",
@@ -486,15 +506,15 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "AirshipDoorType",
             "label": "Door Type on Airship",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Skeld",
-                "1": "Polus",
-                "2": "Airship",
-                "3": "Fungle",
-                "4": "Submerged",
-                "5": "No Doors",
-                "6": "Random"
+                "Skeld": "Skeld",
+                "Polus": "Polus",
+                "Airship": "Airship",
+                "Fungle": "Fungle",
+                "Submerged": "Submerged",
+                "None": "No Doors",
+                "Random": "Random"
             },
             "names": [
                 "Skeld",
@@ -509,14 +529,14 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "SingleLocation",
             "label": "Spawn At",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Main Hall",
-                "1": "Kitchen",
-                "2": "Cargo Bay",
-                "3": "Engine Room",
-                "4": "Brig",
-                "5": "Records"
+                "MainHall": "Main Hall",
+                "Kitchen": "Kitchen",
+                "CargoBay": "Cargo Bay",
+                "EngineRoom": "Engine Room",
+                "Brig": "Brig",
+                "Records": "Records"
             },
             "names": [
                 "MainHall",
@@ -582,15 +602,15 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "FungleDoorType",
             "label": "Door Type on Fungle",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Skeld",
-                "1": "Polus",
-                "2": "Airship",
-                "3": "Fungle",
-                "4": "Submerged",
-                "5": "No Doors",
-                "6": "Random"
+                "Skeld": "Skeld",
+                "Polus": "Polus",
+                "Airship": "Airship",
+                "Fungle": "Fungle",
+                "Submerged": "Submerged",
+                "None": "No Doors",
+                "Random": "Random"
             },
             "names": [
                 "Skeld",
@@ -729,11 +749,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "BetterVentNetwork",
             "label": "Mira HQ Vent Network",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Interconnected",
-                "1": "Tri-Group",
-                "2": "Quad-Group"
+                "Normal": "Interconnected",
+                "ThreeGroups": "Tri-Group",
+                "FourGroups": "Quad-Group"
             },
             "names": [
                 "Normal",
@@ -744,11 +764,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "MapTheme",
             "label": "Themed Map Decor",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Automatic",
-                "1": "No Decor",
-                "2": "Halloween"
+                "Auto": "Automatic",
+                "Basic": "No Decor",
+                "Halloween": "Halloween"
             },
             "names": [
                 "Auto",
@@ -836,15 +856,15 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "PolusDoorType",
             "label": "Door Type on Polus",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Skeld",
-                "1": "Polus",
-                "2": "Airship",
-                "3": "Fungle",
-                "4": "Submerged",
-                "5": "No Doors",
-                "6": "Random"
+                "Skeld": "Skeld",
+                "Polus": "Polus",
+                "Airship": "Airship",
+                "Fungle": "Fungle",
+                "Submerged": "Submerged",
+                "None": "No Doors",
+                "Random": "Random"
             },
             "names": [
                 "Skeld",
@@ -859,11 +879,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "MapTheme",
             "label": "Themed Map Decor",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Automatic",
-                "1": "No Decor",
-                "2": "Halloween"
+                "Auto": "Automatic",
+                "Basic": "No Decor",
+                "Halloween": "Halloween"
             },
             "names": [
                 "Auto",
@@ -921,15 +941,15 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "SkeldDoorType",
             "label": "Door Type on Skeld",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Skeld",
-                "1": "Polus",
-                "2": "Airship",
-                "3": "Fungle",
-                "4": "Submerged",
-                "5": "No Doors",
-                "6": "Random"
+                "Skeld": "Skeld",
+                "Polus": "Polus",
+                "Airship": "Airship",
+                "Fungle": "Fungle",
+                "Submerged": "Submerged",
+                "None": "No Doors",
+                "Random": "Random"
             },
             "names": [
                 "Skeld",
@@ -944,10 +964,10 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "BetterVentNetwork",
             "label": "Skeld Vent Network",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Unchanged",
-                "1": "Quad-Group"
+                "Normal": "Unchanged",
+                "FourGroups": "Quad-Group"
             },
             "names": [
                 "Normal",
@@ -957,13 +977,13 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "MapTheme",
             "label": "Themed Map Decor",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Automatic",
-                "1": "No Decor",
-                "2": "Birthday",
-                "3": "Halloween",
-                "4": "TV Show"
+                "Auto": "Automatic",
+                "Basic": "No Decor",
+                "Birthday": "Birthday",
+                "Halloween": "Halloween",
+                "TvShow": "TV Show"
             },
             "names": [
                 "Auto",
@@ -1028,15 +1048,15 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "SubmergedDoorType",
             "label": "Door Type on Submerged",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Skeld",
-                "1": "Polus",
-                "2": "Airship",
-                "3": "Fungle",
-                "4": "Submerged",
-                "5": "No Doors",
-                "6": "Random"
+                "Skeld": "Skeld",
+                "Polus": "Polus",
+                "Airship": "Airship",
+                "Fungle": "Fungle",
+                "Submerged": "Submerged",
+                "None": "No Doors",
+                "Random": "Random"
             },
             "names": [
                 "Skeld",
@@ -1063,7 +1083,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapCamoCommsConfig",
             "label": "Use Camouflage Comms",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1073,7 +1093,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapSpeedConfig",
             "label": "Change Speed Multiplier",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1083,7 +1103,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapCrewVisionConfig",
             "label": "Change Crew Vision Multiplier",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1093,7 +1113,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapImpVisionConfig",
             "label": "Change Impostor Vision Multiplier",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1103,7 +1123,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapCooldownConfig",
             "label": "Change Cooldown Offset",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1113,7 +1133,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapShortTaskConfig",
             "label": "Change Short Tasks Offset",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1123,7 +1143,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "GlobalMapLongTaskConfig",
             "label": "Change Long Tasks Offset",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "GlobalOff",
                 "GlobalOn",
@@ -1198,6 +1218,46 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "RandomMaps",
             "label": "Enable Randomized Maps",
             "type": "Boolean"
+        },
+        {
+            "cfgKey": "SkeldChance",
+            "label": "Skeld Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "BackwardsSkeldChance",
+            "label": "dlekS ecnahC",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "MiraChance",
+            "label": "Mira Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "PolusChance",
+            "label": "Polus Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "AirshipChance",
+            "label": "Airship Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "FungleChance",
+            "label": "Fungle Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SubmergedChance",
+            "label": "Submerged Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "LevelImpostorChance",
+            "label": "Level Impostor Chance",
+            "type": "Percentage"
         }
     ],
     "TownOfUs.Options.Modifiers.Alliance.CrewpostorOptions": [
@@ -1274,6 +1334,23 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "LoversKillEachOther",
             "label": "Lovers Can Kill One Another",
             "type": "Boolean"
+        }
+    ],
+    "TownOfUs.Options.Modifiers.AllianceModifierOptions": [
+        {
+            "cfgKey": "CrewpostorChance",
+            "label": "Crewpostor Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "EgotistChance",
+            "label": "Egotist Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "LoversChance",
+            "label": "Lovers Chance",
+            "type": "Percentage"
         }
     ],
     "TownOfUs.Options.Modifiers.Assailant.OverclockerOptions": [
@@ -1435,6 +1512,148 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "DisplayDuration",
             "label": "Max Vitals Display Duration",
             "type": "Time"
+        }
+    ],
+    "TownOfUs.Options.Modifiers.CrewmateModifierOptions": [
+        {
+            "cfgKey": "BaitChance",
+            "label": "Bait Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "CelebrityChance",
+            "label": "Celebrity Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "AftermathAmount",
+            "label": "Aftermath Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "AftermathChance",
+            "label": "Aftermath Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "DiseasedAmount",
+            "label": "Diseased Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "DiseasedChance",
+            "label": "Diseased Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "FrostyAmount",
+            "label": "Frosty Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "FrostyChance",
+            "label": "Frosty Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "InvestigatorAmount",
+            "label": "Investigator Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "InvestigatorChance",
+            "label": "Investigator Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "MultitaskerAmount",
+            "label": "Multitasker Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "MultitaskerChance",
+            "label": "Multitasker Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "NoisemakerAmount",
+            "label": "Noisemaker Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "NoisemakerChance",
+            "label": "Noisemaker Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "OperativeAmount",
+            "label": "Operative Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "OperativeChance",
+            "label": "Operative Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "RottingAmount",
+            "label": "Rotting Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "RottingChance",
+            "label": "Rotting Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "ScientistAmount",
+            "label": "Scientist Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ScientistChance",
+            "label": "Scientist Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "ScoutAmount",
+            "label": "Scout Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ScoutChance",
+            "label": "Scout Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SpyAmount",
+            "label": "Spy Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SpyChance",
+            "label": "Spy Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "TaskmasterAmount",
+            "label": "Taskmaster Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "TaskmasterChance",
+            "label": "Taskmaster Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "TorchAmount",
+            "label": "Torch Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "TorchChance",
+            "label": "Torch Chance",
+            "type": "Percentage"
         }
     ],
     "TownOfUs.Options.Modifiers.HnsCrewmate.HnsFrostyOptions": [
@@ -1613,6 +1832,68 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "type": "Boolean"
         }
     ],
+    "TownOfUs.Options.Modifiers.ImpostorModifierOptions": [
+        {
+            "cfgKey": "CircumventAmount",
+            "label": "Circumvent Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "CircumventChance",
+            "label": "Circumvent Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "DeadlyQuotaAmount",
+            "label": "Deadly Quota Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "DeadlyQuotaChance",
+            "label": "Deadly Quota Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "DisperserAmount",
+            "label": "Disperser Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "DisperserChance",
+            "label": "Disperser Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SaboteurAmount",
+            "label": "Saboteur Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SaboteurChance",
+            "label": "Saboteur Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "TelepathAmount",
+            "label": "Telepath Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "TelepathChance",
+            "label": "Telepath Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "UnderdogAmount",
+            "label": "Underdog Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "UnderdogChance",
+            "label": "Underdog Chance",
+            "type": "Percentage"
+        }
+    ],
     "TownOfUs.Options.Modifiers.Universal.ButtonBarryOptions": [
         {
             "cfgKey": "Cooldown",
@@ -1700,6 +1981,118 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "type": "Boolean"
         }
     ],
+    "TownOfUs.Options.Modifiers.UniversalModifierOptions": [
+        {
+            "cfgKey": "ButtonBarryChance",
+            "label": "Button Barry Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "TiebreakerChance",
+            "label": "Tiebreaker Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "DrunkAmount",
+            "label": "Drunk Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "DrunkChance",
+            "label": "Drunk Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "FlashAmount",
+            "label": "Flash Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "FlashChance",
+            "label": "Flash Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "GiantAmount",
+            "label": "Giant Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "GiantChance",
+            "label": "Giant Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "ImmovableAmount",
+            "label": "Immovable Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ImmovableChance",
+            "label": "Immovable Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "MiniAmount",
+            "label": "Mini Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "MiniChance",
+            "label": "Mini Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "RadarAmount",
+            "label": "Radar Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "RadarChance",
+            "label": "Radar Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SatelliteAmount",
+            "label": "Satellite Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SatelliteChance",
+            "label": "Satellite Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "ShyAmount",
+            "label": "Shy Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "ShyChance",
+            "label": "Shy Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SixthSenseAmount",
+            "label": "Sixth Sense Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SixthSenseChance",
+            "label": "Sixth Sense Chance",
+            "type": "Percentage"
+        },
+        {
+            "cfgKey": "SleuthAmount",
+            "label": "Sleuth Amount",
+            "type": "Number"
+        },
+        {
+            "cfgKey": "SleuthChance",
+            "label": "Sleuth Chance",
+            "type": "Percentage"
+        }
+    ],
     "TownOfUs.Options.PostmortemOptions": [
         {
             "cfgKey": "TheDeadKnow",
@@ -1714,12 +2107,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "DeadSeePrivateChat",
             "label": "The Dead See Private Chat",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Disabled",
-                "1": "Disabled Upon Death",
-                "2": "In Meetings",
-                "3": "Always"
+                "Disabled": "Disabled",
+                "DisabledUponDeath": "Disabled Upon Death",
+                "InMeetings": "In Meetings",
+                "Always": "Always"
             },
             "names": [
                 "Disabled",
@@ -1731,11 +2124,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "DeadCanHaunt",
             "label": "Haunt (Follow) Mode",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Disabled",
-                "1": "Disabled Upon Death",
-                "2": "Always"
+                "Disabled": "Disabled",
+                "DisabledUponDeath": "Disabled Upon Death",
+                "Always": "Always"
             },
             "names": [
                 "Disabled",
@@ -1866,7 +2259,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot1",
             "label": "Slot 1",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -1898,7 +2291,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot2",
             "label": "Slot 2",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -1930,7 +2323,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot3",
             "label": "Slot 3",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -1962,7 +2355,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot4",
             "label": "Slot 4",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -1994,7 +2387,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot5",
             "label": "Slot 5",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2026,7 +2419,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot6",
             "label": "Slot 6",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2058,7 +2451,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot7",
             "label": "Slot 7",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2090,7 +2483,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot8",
             "label": "Slot 8",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2122,7 +2515,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot9",
             "label": "Slot 9",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2154,7 +2547,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot10",
             "label": "Slot 10",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2186,7 +2579,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot11",
             "label": "Slot 11",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2218,7 +2611,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot12",
             "label": "Slot 12",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2250,7 +2643,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot13",
             "label": "Slot 13",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2282,7 +2675,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot14",
             "label": "Slot 14",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2314,7 +2707,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot15",
             "label": "Slot 15",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2375,12 +2768,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "RoleAssignmentType",
             "label": "Role Assignment Type",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Vanilla",
-                "1": "Role List",
-                "2": "Min/Max List",
-                "3": "Draft"
+                "Vanilla": "Vanilla",
+                "RoleList": "Role List",
+                "MinMaxList": "Min/Max List",
+                "Draft": "Draft"
             },
             "names": [
                 "Vanilla",
@@ -2402,12 +2795,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "DraftRecap",
             "label": "Draft Recap Displays",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Nothing",
-                "1": "Faction",
-                "2": "Alignment",
-                "3": "Role"
+                "Nothing": "Nothing",
+                "Faction": "Faction",
+                "Alignment": "Alignment",
+                "Role": "Role"
             },
             "names": [
                 "Nothing",
@@ -2419,12 +2812,12 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "DraftSidebarDisplay",
             "label": "Draft Sidebar Displays",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Nothing",
-                "1": "Faction",
-                "2": "Alignment",
-                "3": "Role"
+                "Nothing": "Nothing",
+                "Faction": "Faction",
+                "Alignment": "Alignment",
+                "Role": "Role"
             },
             "names": [
                 "Nothing",
@@ -2506,7 +2899,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot1",
             "label": "Slot 1",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2538,7 +2931,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot2",
             "label": "Slot 2",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2570,7 +2963,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot3",
             "label": "Slot 3",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2602,7 +2995,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot4",
             "label": "Slot 4",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2634,7 +3027,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot5",
             "label": "Slot 5",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2666,7 +3059,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot6",
             "label": "Slot 6",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2698,7 +3091,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot7",
             "label": "Slot 7",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2730,7 +3123,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot8",
             "label": "Slot 8",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2762,7 +3155,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot9",
             "label": "Slot 9",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2794,7 +3187,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot10",
             "label": "Slot 10",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2826,7 +3219,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot11",
             "label": "Slot 11",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2858,7 +3251,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot12",
             "label": "Slot 12",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2890,7 +3283,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot13",
             "label": "Slot 13",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2922,7 +3315,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot14",
             "label": "Slot 14",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2954,7 +3347,7 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "Slot15",
             "label": "Slot 15",
-            "type": "Number",
+            "type": "Text",
             "names": [
                 "CrewInvest",
                 "CrewKilling",
@@ -2988,11 +3381,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "HideNamesOutOfSight",
             "label": "Level of Out-of-Sight Name Hiding",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Basic",
-                "1": "Room-Based",
-                "2": "Harsh"
+                "Basic": "Basic",
+                "RoomBased": "Room-Based",
+                "Harsh": "Harsh"
             },
             "names": [
                 "Basic",
@@ -3018,11 +3411,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "SkipButtonDisable",
             "label": "Disable Meeting Skip Button",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "Emergency",
-                "2": "Always"
+                "No": "Never",
+                "Emergency": "Emergency",
+                "Always": "Always"
             },
             "names": [
                 "No",
@@ -3038,11 +3431,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "ShowPetsMode",
             "label": "Pet Visibility",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Client Side",
-                "1": "When Alive",
-                "2": "Always Visible"
+                "ClientSide": "Client Side",
+                "WhenAlive": "When Alive",
+                "AlwaysVisible": "Always Visible"
             },
             "names": [
                 "ClientSide",
@@ -3053,11 +3446,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
         {
             "cfgKey": "HidePetsOnBodyRemove",
             "label": "Pet Removed on Body Clean",
-            "type": "Number",
+            "type": "Text",
             "description": {
-                "0": "Never",
-                "1": "During Round",
-                "2": "Always"
+                "Never": "Never",
+                "DuringRound": "During Round",
+                "Remove": "Always"
             },
             "names": [
                 "Never",

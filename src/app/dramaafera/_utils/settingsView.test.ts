@@ -58,9 +58,9 @@ describe('populateMira', () => {
     it('reads modifier options from the upload instead of registry defaults', () => {
         const { modifiers } = populateMira(MIRA_CFG);
         const bait = modifiers.find((modifier) => modifier.name === 'Bait')!;
-        expect(bait.settings['Max Delay'].value).toBe(3);
+        expect(bait.settings['Max Bait Report Delay'].value).toBe(3);
         const overclocker = modifiers.find((modifier) => modifier.name === 'Overclocker')!;
-        expect(overclocker.settings['Allow Overclock In First Round'].value).toBe(true);
+        expect(overclocker.settings['Allow Overclock in First Round'].value).toBe(true);
     });
 
     it('does not overwrite normal modifier odds with Hide and Seek odds', () => {

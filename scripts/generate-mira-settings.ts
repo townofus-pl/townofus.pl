@@ -57,14 +57,16 @@ interface RoleSetting {
     label: string;
     /** Matches the SettingTypes enum, so the existing SettingsList renders it unchanged. */
     type: 'Percentage' | 'Time' | 'Number' | 'Multiplier' | 'Boolean' | 'Text';
-    /** Enum options carry a label per value; that is exactly Setting.description. */
-    description?: Record<number, string>;
+    /** Enum options carry a label per value, by member name; that is exactly Setting.description. */
+    description?: Record<string, string>;
     /**
      * Enum member names in ordinal order. Since TOU-Mira 1.7.9-beta2 the .cfg writes an enum option
      * as its member name (`ReviveMode = GroupRevive`), not as its number. Left out when the enum is
      * not declared in the TOU-Mira source (for example the game's own `SystemTypes`).
      */
     names?: string[];
+    /** See the emitted `MiraRoleSetting`. */
+    numberNames?: string[];
 }
 
 /** Enum name -> member names in declaration order. `null` when two enums share a name but differ. */
@@ -149,7 +151,7 @@ function extractSettings(
     // public ModdedEnumOption ReviveMode { get; } =
     //     new("TouOptionAltruistReviveType", …);
     for (const m of src.matchAll(
-        /public\s+Modded(\w+)Option(?:<([\w.]+)>)?\s+(\w+)\s*\{\s*get;(?:\s*set;)?\s*\}\s*=\s*new\(\s*\$?"([^"]+)"([^;]*)/g,
+        /public\s+(?:Modded|Extended)?(\w+?)Option(?:<([\w.]+)>)?\s+(\w+)\s*\{\s*get;(?:\s*set;)?\s*\}\s*=\s*new\(\s*\$?"([^"]+)"([^;]*)/g,
     )) {
         const label = resolve(m[4]);
         if (!label) continue;
@@ -232,20 +234,21 @@ function describe(
     if (/^Toggle$/i.test(kind)) return { type: 'Boolean' };
 
     if (/^Enum$/i.test(kind)) {
-        // The attribute lists a locale key per enum value, in order.
+        const names = enumType ? (enums.get(enumType) ?? GAME_ENUMS[enumType]) : undefined;
+        // The attribute lists a locale key per enum value, in order. Only here can the order pair a
+        // label with a member: both lists come from the same source. The output uses the member name.
         const arr = args.match(/\[([^\]]*"[^\]]*)\]/);
-        const description: Record<number, string> = {};
+        const description: Record<string, string> = {};
         if (arr) {
             const tokens = [...arr[1].matchAll(/"([^"]+)"/g)].map((t) => t[1]);
             tokens.forEach((token, index) => {
                 const label = resolve(token);
-                if (label) description[index] = label;
+                if (label) description[names?.[index] ?? index] = label;
             });
         }
-        const names = enumType ? (enums.get(enumType) ?? GAME_ENUMS[enumType]) : undefined;
         if (!names) noNames.push(`${enumType ?? '?'}`);
         return {
-            type: 'Number',
+            type: names ? 'Text' : 'Number',
             ...(Object.keys(description).length > 0 ? { description } : {}),
             ...(names ? { names } : {}),
         };
@@ -299,6 +302,30 @@ function writeMiraVersion(modPath: string): void {
     console.log(`mira version written: ${version}`);
 }
 
+/** The settings in a committed output file, or nothing when the file does not exist yet. */
+function readGenerated(file: string, constName: string): Record<string, RoleSetting[]> {
+    if (!existsSync(file)) return {};
+    const source = readFileSync(file, 'utf8');
+    const body = source.slice(source.indexOf(`export const ${constName}`)).replace(/^[^=]*=\s*/, '').replace(/;\s*$/, '');
+    return JSON.parse(body) as Record<string, RoleSetting[]>;
+}
+
+/**
+ * Keeps the meaning of the numbers in old .cfg files. The committed output knows the old order of
+ * each enum. When the new source moves a member, the old order stays in `numberNames`.
+ */
+function freezeNumbers(current: Record<string, RoleSetting[]>, previous: Record<string, RoleSetting[]>): void {
+    for (const [owner, settings] of Object.entries(current)) {
+        for (const setting of settings) {
+            const old = previous[owner]?.find((x) => x.cfgKey === setting.cfgKey);
+            const numbers = old?.numberNames ?? old?.names;
+            if (setting.names && numbers?.some((name, index) => name !== setting.names![index])) {
+                setting.numberNames = numbers;
+            }
+        }
+    }
+}
+
 function main(): void {
     const { modPath } = parseArgs(process.argv.slice(2));
     const optionsDir = path.join(modPath, 'TOU-Mira/TownOfUs/Options/Roles');
@@ -322,10 +349,12 @@ function main(): void {
 
     const counters: Counters = { attribute: 0, inline: 0, list: 0, literal: 0 };
     for (const file of walk(optionsDir).filter((f) => f.endsWith('.cs'))) {
-        const src = readFileSync(file, 'utf8');
+        // Strip comments: SoulCollectorOptions keeps an option that is commented out.
+        const src = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
 
         // `class SheriffOptions : AbstractRoleOptionGroup<SheriffRole>` -> Sheriff
-        const cls = src.match(/class\s+\w+\s*:\s*AbstractRoleOptionGroup<(\w+?)(?:Role)?>/);
+        // `EngineerTouRole` -> Engineer: the suffix only avoids a clash with the game's own class.
+        const cls = src.match(/class\s+\w+\s*:\s*AbstractRoleOptionGroup<(\w+?)(?:Tou)?(?:Role)?>/);
         if (!cls) continue;
         const role = cls[1];
 
@@ -338,6 +367,9 @@ function main(): void {
     const fromInline = counters.inline;
     const fromList = counters.list;
     const literalLabels = counters.literal;
+
+    const previousRoles = readGenerated(GENERATED_SETTINGS, 'MIRA_ROLE_SETTINGS');
+    freezeNumbers(Object.fromEntries(byRole), previousRoles);
 
     const sorted = [...byRole.entries()].sort(([a], [b]) => a.localeCompare(b));
     const out = `// GENERATED by scripts/generate-mira-settings.ts — do not edit by hand.
@@ -354,14 +386,19 @@ export interface MiraRoleSetting {
     label: string;
     /** Name of a SettingTypes member. */
     type: 'Percentage' | 'Time' | 'Number' | 'Multiplier' | 'Boolean' | 'Text';
-    /** Enum values, indexed as they appear in the config. */
-    description?: Record<number, string>;
+    /** Label per enum value, by member name. */
+    description?: Record<string, string>;
     /**
-     * Enum member names in ordinal order. Since 1.7.9-beta2 the .cfg writes an enum option as its
-     * member name (ReviveMode = GroupRevive), older builds as its number. Absent when the enum is not
-     * declared in the TOU-Mira source.
+     * Enum member names. The name is the identity of a value: TOU-Mira 1.8.0 put CrewBasic and
+     * ImpBasic in the middle of RoleListOption, so a position means nothing across versions.
+     * Absent when the enum is not declared in the TOU-Mira source.
      */
     names?: readonly string[];
+    /**
+     * What the numbers in a .cfg from before 1.7.9-beta2 mean (those builds wrote ReviveMode = 2).
+     * Present only when it differs from the names above, because TOU-Mira moved a member since then.
+     */
+    numberNames?: readonly string[];
 }
 
 export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSetting[]>> = ${JSON.stringify(
@@ -381,14 +418,8 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
     const keyOf = (role: string, cfgKey: string) => `${role}.${cfgKey}`;
     const current = new Set(sorted.flatMap(([role, list]) => list.map((x) => keyOf(role, x.cfgKey))));
     const previous = new Set<string>();
-    if (existsSync(GENERATED_SETTINGS)) {
-        const prev = readFileSync(GENERATED_SETTINGS, 'utf8');
-        const start = prev.indexOf('MIRA_ROLE_SETTINGS');
-        const body = prev.slice(start).replace(/^[^=]*=\s*/, '').replace(/;\s*$/, '');
-        const parsed = JSON.parse(body) as Record<string, { cfgKey: string }[]>;
-        for (const [role, list] of Object.entries(parsed)) {
-            for (const x of list) previous.add(keyOf(role, x.cfgKey));
-        }
+    for (const [role, list] of Object.entries(previousRoles)) {
+        for (const x of list) previous.add(keyOf(role, x.cfgKey));
     }
     const lost = [...previous].filter((k) => !current.has(k));
     if (lost.length > 0 && !process.argv.includes('--allow-drop')) {
@@ -409,6 +440,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         [],
         [],
     );
+    freezeNumbers(globalSettings, readGenerated(GENERATED_GLOBAL_SETTINGS, 'MIRA_GLOBAL_SETTINGS'));
     const sortedGlobal = Object.fromEntries(Object.entries(globalSettings).sort(([a], [b]) => a.localeCompare(b)));
     writeFileSync(
         GENERATED_GLOBAL_SETTINGS,

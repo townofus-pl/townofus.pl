@@ -20,18 +20,19 @@ export enum Distances {
     Long = 'Long',
 }
 
+/** `description`: a label per value. The key is the number, or the member name of an enum value. */
 export type Setting = {
     value: number,
     type: SettingTypes.Percentage | SettingTypes.Time | SettingTypes.Number | SettingTypes.Multiplier,
-    description?: Record<number, string>
+    description?: Record<string, string>
 } | {
     value: boolean,
     type: SettingTypes.Boolean,
-    description?: Record<number, string>
+    description?: Record<string, string>
 } | {
     value: string,
     type: SettingTypes.Text,
-    description?: Record<number, string>
+    description?: Record<string, string>
 };
 
 export enum CommonSettingNames {
