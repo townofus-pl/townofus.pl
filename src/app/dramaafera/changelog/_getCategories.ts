@@ -2,15 +2,15 @@ import 'server-only';
 
 import { getDatabaseClient } from '../_services/db';
 import { REVIEW_CATEGORIES, type ReviewCategory } from './_categories';
-import { parseSections, settingId } from './_miraConfigSections';
-import { canonicalEnumValue } from '../_utils/miraConfig';
+import { settingId } from './_miraConfigSections';
+import { canonicalEnumValue, parseCfgSections } from '../_utils/miraConfig';
 
 interface PublishedSettings { content: string; uploadedAt: Date }
 interface ReviewedSetting { section: string; key: string; after: string; decision: string; roleName: string }
 export interface CategorizedChangelogChange { id: string; roleName: string; category: ReviewCategory }
 
 function settingValues(content: string): Map<string, string> {
-    return new Map(parseSections(content).flatMap(section =>
+    return new Map(parseCfgSections(content).flatMap(section =>
         section.entries.map(entry => [settingId(section.name, entry.key), canonicalEnumValue(section.name, entry.key, entry.value)] as const)
     ));
 }

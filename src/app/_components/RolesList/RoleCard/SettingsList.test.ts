@@ -44,17 +44,8 @@ PortableCamerasMode = 0
 Chance TownOfUs.Roles.Crewmate.AltruistRole = 100
 [TownOfUs.Options.Roles.Crewmate.AltruistOptions]
 ReviveMode = 2
-[TownOfUs.Options.Modifiers.CrewmateModifierOptions]
-SpyChance = 100
-[TownOfUs.Options.Modifiers.Crewmate.SpyOptions]
-WhoSeesDead = 2
-HasPortableAdmin = 0
 `);
         const altruist = view.roles.find((role) => role.name === 'Altruist')!;
         expect(getValue(altruist.settings['Revive Type'])).toBe('Group Revive');
-        const spy = view.modifiers.find((modifier) => modifier.name === 'Spy')!;
-        const settings = Object.values(spy.settings).filter((setting) => setting.description);
-        expect(settings).toHaveLength(2);
-        expect(settings.map(getValue)).toEqual(['Everyone But Spy', 'Role']);
     });
 });

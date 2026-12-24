@@ -7,7 +7,7 @@ export const getValue = (setting: Setting) => {
         : typeof setting.value === 'string' && setting.value.trim() !== ''
             ? Number(setting.value.replace(/,/g, '.'))
             : NaN;
-    const description = Number.isFinite(numericValue) ? setting.description?.[numericValue] : undefined;
+    const description = setting.description?.[Number.isFinite(numericValue) ? numericValue : String(setting.value)];
     if (description !== undefined) {
         return description;
     }

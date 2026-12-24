@@ -40,7 +40,7 @@ describe('changelog with Sentry rooms and enums without labels', () => {
 
     it('shows a real room change with names, not numbers', () => {
         const html = diff(sentry, '28', 'Outside');
-        expect(html).toContain('Specimens');
+        expect(html).toContain('Specimen Room'); // the same label as on the role page
         expect(html).toContain('Outside');
     });
 
@@ -107,4 +107,12 @@ describe('changelog matches role options by key, not by position', () => {
         expect(html).toContain('Initial');
         expect(html.match(/<li /g)?.length).toBe(1);
     });
+});
+
+it('shows the hand-written label for a count where 0 means Off', () => {
+    const engineer = (value: string) =>
+        `[Roles]\n\n[TownOfUs.Options.Roles.Crewmate.EngineerOptions]\nFixPerTasks = ${value}\n`;
+    const html = renderToStaticMarkup(createElement(MiraChangelog, { current: engineer('3'), old: engineer('0') }));
+    expect(html).toContain('Tasks Required For Additional Fix Use');
+    expect(html).toContain('Off');
 });

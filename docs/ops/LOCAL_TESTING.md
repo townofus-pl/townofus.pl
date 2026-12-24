@@ -5,7 +5,7 @@ production — with one exception, called out below.
 
 ## First time on this repo
 
-**Most of the site does not need a database.** The role search engine reads 60 legacy and 77 Mira
+**Most of the site does not need a database.** The role search engine reads 60 legacy and 79 Mira
 role definitions straight out of `src/roles/` and `src/mira/roles/` — plain TypeScript files. The
 home page, the role pages, `/custom` and `/tajemniczy` never touch D1. If you are working on
 roles, components or styling, this is all you need:

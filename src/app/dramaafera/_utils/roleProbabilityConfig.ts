@@ -1,4 +1,4 @@
-import { normalizeLookupKey, parseCfgSections, stripConfigAffixes } from './miraConfig';
+import { normalizeLookupKey, parseRawCfgSections, stripConfigAffixes } from './miraConfig';
 import { parseCfgRoleInteger } from './cfgNumber';
 import type { RoleProbabilityData } from './roleProbabilities';
 
@@ -15,7 +15,7 @@ export interface UpdatedRoleConfig {
 /** Only changes integer Chance values in [Roles], preserving all other text verbatim. */
 export function updateRoleProbabilityConfig(content: string, roles: RoleProbabilityData['roles']): UpdatedRoleConfig {
     if (content.includes('\0')) throw new Error('Plik musi być tekstowym plikiem .cfg w kodowaniu UTF-8.');
-    const sections = parseCfgSections(content).filter(section => section.name === 'Roles');
+    const sections = parseRawCfgSections(content).filter(section => section.name === 'Roles');
     if (!sections.length) throw new Error('W pliku brakuje sekcji [Roles] z ustawieniami TOU-Mira.');
     const entries = sections.flatMap(section => section.entries);
     const values = new Map<string, string>();

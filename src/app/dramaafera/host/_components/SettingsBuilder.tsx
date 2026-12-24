@@ -9,6 +9,9 @@ import { exportCfgDocument, parseCfgDocument, validateCfgValue, type CfgDocument
 import { isHnsField, resolveEditorField, safeCfgFileName, sortRoleGroups, type EditorCategory, type EditorField } from '../_utils/editorFields';
 import { upgradeMiraPreset } from '../_utils/upgradeMiraPreset';
 import SettingField from './SettingField';
+import { LEAGUE_MIRA_VERSION } from '@/constants/miraRelease';
+
+const UPGRADE_FILE = `mira-${LEAGUE_MIRA_VERSION}.cfg`;
 
 interface Source { document: CfgDocument; name: string; omitted?: string[] }
 const categories: Array<{ id: EditorCategory; label: string }> = [
@@ -185,14 +188,14 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
         const token = ++request.current;
         setLoading(true); setError(''); setMessage('');
         try {
-            const response = await fetch('/settings/mira-1.7.9-beta2.cfg');
-            if (!response.ok) throw new Error('Nie udało się pobrać szablonu Mira 1.7.9-beta2.');
+            const response = await fetch(`/settings/${UPGRADE_FILE}`);
+            if (!response.ok) throw new Error(`Nie udało się pobrać szablonu Mira ${LEAGUE_MIRA_VERSION}.`);
             const template = parseCfgDocument(await response.text());
             const upgraded = upgradeMiraPreset(parseCfgDocument(content), template);
             if (token !== request.current) return;
             acceptSource({
                 document: upgraded.document,
-                name: 'mira-1.7.9-beta2.cfg',
+                name: UPGRADE_FILE,
                 omitted: upgraded.omitted.map(field => `${field.section} · ${field.key}`),
             });
         } catch (cause) {
@@ -235,7 +238,7 @@ export default function SettingsBuilder({ onPublishBlockedChange }: { onPublishB
                 <input id={uploadId} type="file" accept=".cfg" disabled={loading || !!pendingSource || !source || isSaving} className="max-w-full text-sm text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-700 file:px-3 file:py-2 file:text-white"
                     onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void importFile(file); }} />
                 <button type="button" disabled={!source || content === null || loading || !!pendingSource || isSaving}
-                    className={buttonClass} onClick={() => void upgradePreset()}>Uaktualnij do Mira 1.7.9-beta2</button>
+                    className={buttonClass} onClick={() => void upgradePreset()}>Uaktualnij do Mira {LEAGUE_MIRA_VERSION}</button>
             </div>
             <p role="status" aria-live="polite" className="text-sm text-gray-300">{isSaving ? 'Zapisywanie draftu…' : unsaved && !saveError ? 'Oczekujące zmiany w drafcie…' : saveStatus}</p>
             {saveError && <div role="alert" className="space-y-3 rounded-lg border border-red-800 bg-red-950/40 p-3 text-red-200"><p>{saveError}</p><button type="button" className={buttonClass} onClick={() => setSaveError('')}>Ponów zapis</button></div>}

@@ -68,6 +68,14 @@ export const MiraDoomsayer: Role = {
             value: true,
             type: SettingTypes.Boolean,
         },
+        'Allow Neutral Alignment Guessing': {
+            value: 'Off',
+            type: SettingTypes.Text,
+        },
+        'Allow Impostor Alignment Guessing': {
+            value: 'Off',
+            type: SettingTypes.Text,
+        },
     },
     abilities: [MiraDoomsayerAbilities.Observe, MiraDoomsayerAbilities.Guess],
 };

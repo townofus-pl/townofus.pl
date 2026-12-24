@@ -80,7 +80,7 @@ Three rules. Breaking any of them corrupts data quietly rather than loudly:
 2. **The era comes from the data.** A game's season is derived from its own timestamp
    (`getSeasonForDate`), and the role registry follows from the season — never from the request
    and never from "what season is it now". `FIRST_MIRA_SEASON` in `_constants/seasons.ts` is the
-   boundary between `src/roles/` (60 legacy) and `src/mira/roles/` (77 Mira).
+   boundary between `src/roles/` (60 legacy) and `src/mira/roles/` (79 Mira).
 3. **Ingest is chronological.** `rankingCalculator` refuses a game older than one already scored:
    `previousRating` only means anything in order.
 
