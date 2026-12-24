@@ -151,9 +151,9 @@ function getEntityFromSection(sectionName: string): MiraEntity | undefined {
     return getEntityFromToken(entityToken);
 }
 
-/** The hand-written setting whose label is the .cfg key. Never by position: TOU-Mira adds keys in the middle. */
-function findRegistrySetting(settings: Record<string, Setting>, cfgKey: string): [string, Setting] | undefined {
-    return Object.entries(settings).find(([label]) => normalizeLookupKey(label) === normalizeLookupKey(cfgKey));
+/** The hand-written setting with this label or .cfg key. Never by position: TOU-Mira adds keys in the middle. */
+function findRegistrySetting(settings: Record<string, Setting>, name: string): [string, Setting] | undefined {
+    return Object.entries(settings).find(([label]) => normalizeLookupKey(label) === normalizeLookupKey(name));
 }
 
 function createEntityEntry(params: {
@@ -347,7 +347,7 @@ function parseConfigFile(content: string): Map<string, ParsedEntry> {
 
             section.entries.forEach((entry) => {
                 const def = findGeneratedSetting(section.name, entry.key);
-                const setting = generated ? undefined : findRegistrySetting(sectionEntity.settings, entry.key);
+                const setting = findRegistrySetting(sectionEntity.settings, def?.label ?? entry.key);
                 const settingName = def?.label ?? setting?.[0] ?? humanizeIdentifier(entry.key);
                 const settingDefinition = setting?.[1];
 
