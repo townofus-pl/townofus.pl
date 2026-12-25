@@ -1,3 +1,4 @@
+import WrappedLink from "./wrapped/WrappedLink";
 import { getPlayerActionStats } from '../../_services/players/getPlayerKillStats';
 import KillStatsDisplay from './KillStatsDisplay';
 import Link from "next/link";
@@ -102,6 +103,7 @@ export async function UserProfileContent({ nick, seasonId }: UserProfileContentP
             </div>
 
             <div className="max-w-4xl mx-auto p-6">
+                <WrappedLink name={playerNick} />
                 {/* Główna sekcja profilu */}
                 <div className="bg-zinc-900/50 backdrop-blur-md rounded-xl border border-zinc-700/50 p-8 mb-6">
                     <div className="flex flex-col md:flex-row items-center gap-8">
@@ -486,6 +488,7 @@ export async function UserProfileContent({ nick, seasonId }: UserProfileContentP
 function NoSeasonData({ playerNick, seasonId }: { playerNick: string; seasonId: number }) {
     return (
         <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+            <WrappedLink name={playerNick} />
             <Image
                 src={getPlayerAvatarPath(playerNick)}
                 alt={playerNick}

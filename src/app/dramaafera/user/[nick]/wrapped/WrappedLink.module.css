@@ -1,0 +1,87 @@
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    padding: .8rem 1.6rem .8rem 1rem;
+    border: 1px solid #6579bf;
+    border-radius: 1rem;
+    background:
+        radial-gradient(ellipse at 38% 120%, #59338a, transparent 62%),
+        linear-gradient(120deg, #182f70, #080f32 65%, #192758);
+}
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        url('/wrapped-assets/sky.svg') right 13rem top -65px / 360px auto no-repeat,
+        radial-gradient(#fff9 1px, transparent 1.4px) 7px 3px / 71px 47px,
+        radial-gradient(#cee1ff80 .8px, transparent 1.3px) 0 0 / 31px 37px;
+}
+.face {
+    width: 6rem;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 0 10px #70dfff77);
+}
+.bubble {
+    position: relative;
+    padding: .75rem 1rem;
+    border-radius: 1.2rem 1.2rem 1.2rem .25rem;
+    background: #fff9e9;
+    color: #11193b;
+    box-shadow: 0 4px #a590d6;
+    font: 700 .94rem/1.35 system-ui;
+    text-align: left;
+    transform: rotate(-2deg);
+}
+.bubble::before {
+    content: "";
+    position: absolute;
+    bottom: .4rem;
+    left: -.85rem;
+    border: .55rem solid transparent;
+    border-right-color: #fff9e9;
+    transform: rotate(-20deg);
+}
+.action {
+    margin-left: auto;
+    display: grid;
+    gap: .45rem;
+    text-align: center;
+}
+.season {
+    font: 800 .75rem system-ui;
+    color: #ffdc91;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+}
+.button {
+    padding: .72rem 1.2rem;
+    border-radius: 2rem;
+    background: #ffdc91;
+    color: #11193b;
+    font: 800 .94rem system-ui;
+    white-space: nowrap;
+}
+.banner:hover .button { background: #fff1c9; }
+.banner:focus-visible { outline: 3px solid #ffdc91; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+    .face { transition: transform .25s ease; }
+    .banner:hover .face { transform: rotate(5deg) scale(1.08); }
+}
+@media (max-width: 760px) {
+    .banner { display: grid; grid-template-columns: 24% 1fr; gap: .85rem; padding: 1rem; }
+    .banner::before { background-position: right -12px top -75px, 7px 3px, 0 0; }
+    .bubble { font-size: .88rem; padding: .65rem .85rem; }
+    .action { grid-column: 1 / -1; margin: 0; grid-template-columns: auto 1fr; align-items: center; }
+    .season { font-size: .68rem; letter-spacing: .08em; }
+    .button { font-size: .88rem; padding: .75rem .4rem; }
+}
+@media (max-width: 365px) {
+    .action { grid-template-columns: 1fr; }
+}
