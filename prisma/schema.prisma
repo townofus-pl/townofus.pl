@@ -578,3 +578,17 @@ model RoleBalanceReview {
   @@index([season, roleName, deletedAt])
   @@map("role_balance_reviews")
 }
+
+model WrappedAccess {
+  id           Int       @id @default(autoincrement())
+  season       Int
+  slug         String
+  passwordHash String
+  story        String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  @@unique([season, slug])
+  @@map("wrapped_access")
+}
