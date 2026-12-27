@@ -1,0 +1,670 @@
+.wrapped-story {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #04071a;
+    color: #fffbef;
+    font: 600 16px system-ui;
+    [hidden] {
+        display: none !important;
+    }
+    .sky {
+        background: url("/wrapped-assets/sky.svg") center/contain no-repeat;
+    }
+    a,
+    button {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    button {
+        border: none;
+        background: none;
+        font: inherit;
+    }
+    small {
+        color: #ffdc91;
+        letter-spacing: 0.18em;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0;
+    }
+    .person {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 3px solid #ffe39a;
+        object-fit: cover;
+        background: #162958;
+        box-shadow: 0 0 0 5px #617ddd45;
+    }
+    #stage {
+        margin: auto;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        container-type: size;
+        height: 100dvh;
+        width: min(100%, 56.25dvh);
+        text-align: center;
+        background:
+            radial-gradient(ellipse at 96% 72%, #432d7e99, transparent 52%),
+            radial-gradient(ellipse at 25% 35%, #1d3982, transparent 48%),
+            linear-gradient(155deg, #070e2f, #0a143c 60%, #070d2b);
+    }
+    @media (orientation: portrait) and (max-width: 740px) {
+        #stage {
+            width: 100%;
+        }
+    }
+    #stage canvas,
+    #stage .sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+    #bars {
+        position: absolute;
+        top: max(env(safe-area-inset-top), 2.3%);
+        left: 4%;
+        width: 92%;
+        display: flex;
+        gap: 3px;
+    }
+    #bars i {
+        flex: 1;
+        background: #ffffff42;
+        height: 4px;
+        border-radius: 3px;
+    }
+    #bars .lit {
+        background: #fff6d5;
+    }
+    header,
+    footer {
+        position: absolute;
+        left: 5%;
+        width: 90%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: min(3.2cqw, 2.1cqh);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+    header {
+        top: calc(max(env(safe-area-inset-top), 2.3%) + 6px);
+    }
+    header b {
+        font: 5cqw var(--font-brook);
+    }
+    header a {
+        position: relative;
+        z-index: 3;
+        font-size: 30px;
+        width: 44px;
+        line-height: 44px;
+        margin-right: -10px;
+    }
+    footer {
+        bottom: max(3%, env(safe-area-inset-bottom));
+        color: #d8e2ff;
+    }
+    #panel {
+        position: absolute;
+        top: 13%;
+        height: 46%;
+        width: 100%;
+        padding: 0 6%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1.55cqh;
+    }
+    #panel small {
+        font-size: min(3.5cqw, 2.25cqh);
+        text-shadow: 0 1px 5px #081534;
+    }
+    #panel img {
+        height: min(14cqh, 29cqw);
+        max-width: 42cqw;
+        object-fit: contain;
+    }
+    #panel h2 {
+        color: #fff3d3;
+        font: var(--size)/1 var(--font-brook);
+        text-shadow: 0 0.32cqh #070c28;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+    }
+    #panel h3 {
+        text-shadow: 0 2px 3px #050920;
+        font: min(8.7cqw, 4.7cqh)/1.06 var(--font-brook);
+    }
+    .row {
+        width: 96%;
+        font-size: min(4.4cqw, 2.6cqh);
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #b7ceff55;
+        padding-bottom: 0.6cqh;
+    }
+    #panel.card-view {
+        padding: 0;
+        gap: 0;
+    }
+    #panel canvas.season-card {
+        position: static;
+        width: min(96cqw, 58cqh);
+        height: auto;
+        z-index: 0;
+        border-radius: 4cqw;
+        border: 1px solid #a7bfff80;
+        box-shadow: 0 1cqh 4cqh #03082499;
+    }
+    .row b {
+        color: #ffdf91;
+    }
+    #panel.best-game {
+        gap: 1cqh;
+    }
+    #panel.best-game img {
+        height: 9cqh;
+    }
+    #panel.best-game h2 {
+        font-size: min(var(--size), 7cqh);
+    }
+    #panel.best-game h3 {
+        font-size: 3.8cqh;
+    }
+    .game-stats {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 4cqw;
+    }
+    .game-stats .row {
+        width: 100%;
+        font-size: min(3.65cqw, 2.1cqh);
+        padding: 0.65cqh 0;
+        align-items: center;
+    }
+    .game-stats .row:last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+    #head {
+        position: absolute;
+        top: 67%;
+        left: 2%;
+        width: min(39cqw, 22cqh);
+        aspect-ratio: 1;
+        filter: drop-shadow(0 0 3cqw #70dfff77);
+        animation: wrapped-float 3.6s ease-in-out infinite;
+    }
+    #bubble {
+        position: absolute;
+        right: 5%;
+        top: 63%;
+        width: 55%;
+        padding: min(4.6cqw, 2.5cqh);
+        border-radius: 6cqw 6cqw 6cqw 2cqw;
+        background: #fff9e9;
+        box-shadow: 0 1.2cqw #9283d6;
+        color: #11193b;
+        text-align: left;
+        font:
+            700 min(4.6cqw, 2.5cqh)/1.25 "Trebuchet MS",
+            Arial,
+            sans-serif;
+        transform: rotate(-3deg);
+    }
+    #bubble:before {
+        content: "";
+        position: absolute;
+        bottom: 12%;
+        left: -5cqw;
+        border: 3cqw solid transparent;
+        border-right: 4cqw solid #fff9e9;
+        transform: rotate(-22deg);
+    }
+    #prev,
+    #next {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        z-index: 2;
+    }
+    #prev {
+        left: 0;
+    }
+    #next {
+        right: 0;
+    }
+    #actions {
+        position: absolute;
+        z-index: 4;
+        bottom: 8%;
+        right: 5%;
+        display: flex;
+        gap: 2cqw;
+    }
+    #actions :is(button, a) {
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.4cqw;
+        white-space: nowrap;
+        background: #ffdc91;
+        color: #162043;
+        padding: 1cqh 3cqw;
+        font-size: min(3.6cqw, 2cqh);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #bubble,
+        #panel > * {
+            animation: wrapped-pop 0.35s both;
+        }
+        #panel h2 {
+            animation-delay: 0.06s;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #head {
+            animation: none;
+        }
+    }
+    #panel .seal {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: min(22cqw, 12cqh);
+        aspect-ratio: 1;
+        font-size: min(12cqw, 6.6cqh);
+        line-height: 1;
+        border: 2px solid #c0dcff;
+        border-radius: 50%;
+        background: radial-gradient(#4152a7, #141d58);
+        box-shadow:
+            0 0 0 5px #93abff2b,
+            0 0 30px #7899ff88;
+    }
+    #panel .legend {
+        border-color: #ffdc91;
+        background: radial-gradient(#995551, #45235e);
+        box-shadow:
+            0 0 0 5px #ffdc9133,
+            0 0 35px #ffae5288;
+    }
+    #panel .seal:before,
+    #panel .seal:after {
+        content: "✦";
+        position: absolute;
+        color: #ffdc91;
+        left: -42%;
+        font-size: 45%;
+    }
+    #panel .seal:after {
+        left: auto;
+        right: -42%;
+    }
+    #panel .award {
+        font: min(7cqw, 3.8cqh)/1 var(--font-brook);
+        color: #ffdc91;
+    }
+    #panel .seal ~ h3 {
+        font: 600 min(4cqw, 2.4cqh) system-ui;
+        color: #d4deff;
+    }
+    #panel.profile {
+        gap: 1cqh;
+        height: 50%;
+        top: 10.5%;
+    }
+    #panel.profile .seal {
+        width: min(16cqw, 8cqh);
+        font-size: min(9cqw, 4.7cqh);
+        flex-shrink: 0;
+    }
+    #panel.profile h2 {
+        font-size: min(var(--size), 6.5cqh);
+    }
+    #panel.profile p {
+        margin: 0.5cqh 0;
+        font: 500 min(4cqw, 2.1cqh)/1.32 system-ui;
+        color: #eff4ff;
+        text-wrap: pretty;
+    }
+    #panel.profile .row {
+        font-size: min(4cqw, 2.2cqh);
+    }
+    #panel.hints {
+        gap: 1cqh;
+    }
+    #panel.hints img {
+        height: 11cqh;
+    }
+    #panel.hints h3 {
+        font-size: 3.9cqh;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #panel .seal {
+            animation: wrapped-reveal 0.65s both;
+        }
+        #panel .seal ~ h2 {
+            animation-delay: 0.3s;
+        }
+    }
+    #bubble.long {
+        top: 61%;
+        right: 4%;
+        width: 62%;
+        font-size: min(3.9cqw, 2.1cqh);
+        padding: 3cqw;
+        line-height: 1.2;
+        transform: rotate(-1deg);
+    }
+    #stage:has(.long) #head {
+        width: 32cqw;
+        left: 1%;
+    }
+    #save img {
+        width: 1em;
+        height: 1em;
+        filter: brightness(0.18);
+    }
+    #actions #share {
+        background: #4854d9;
+        color: white;
+    }
+    #music {
+        position: relative;
+        z-index: 4;
+        padding: 8px;
+        font-size: 4cqw;
+    }
+    #stage:has(#actions:not([hidden])) #bubble {
+        top: 60%;
+        font-size: min(3.7cqw, 2cqh);
+        padding: 3cqw;
+    }
+}
+
+@keyframes wrapped-float {
+    0%,
+    100% {
+        transform: rotate(-7deg);
+    }
+    50% {
+        transform: translateY(-3cqw) rotate(3deg);
+    }
+}
+
+@keyframes wrapped-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.93);
+    }
+}
+
+@keyframes wrapped-reveal {
+    from {
+        transform: rotate(-30deg) scale(0.3);
+        opacity: 0;
+    }
+    70% {
+        transform: rotate(8deg) scale(1.12);
+    }
+}
+
+.wrapped-story #prev,
+.wrapped-story #next {
+    touch-action: pan-y pinch-zoom;
+}
+.wrapped-story .burst {
+    display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .wrapped-story #panel.profile {
+        --unveil: 1.15s;
+        --aura: #9cceff;
+    }
+    .wrapped-story #panel.profile.legendary {
+        --unveil: 1.55s;
+        --aura: #ffdc91;
+    }
+    .wrapped-story #panel.profile::before {
+        content: "?";
+        position: absolute;
+        display: grid;
+        place-items: center;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        width: min(32cqw, 18cqh);
+        aspect-ratio: 1;
+        font: 10cqh/1 var(--font-brook);
+        color: var(--aura);
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        background: radial-gradient(#384984, #10183b);
+        box-shadow:
+            0 0 4cqw currentColor,
+            inset 0 0 2cqw currentColor;
+        animation: wrapped-mystery var(--unveil) both;
+    }
+    .wrapped-story #panel.profile > .seal {
+        animation-delay: var(--unveil);
+    }
+    .wrapped-story #panel.profile .seal ~ h2 {
+        animation-delay: calc(var(--unveil) + 0.18s);
+    }
+    .wrapped-story #panel.profile .seal ~ :is(p, .row, .game-stats) {
+        animation-delay: calc(var(--unveil) + 0.36s);
+    }
+    .wrapped-story #stage:has(#panel.profile) #bubble {
+        animation-delay: 1.65s;
+    }
+    .wrapped-story #stage:has(#panel.legendary) #bubble {
+        animation-delay: 2.05s;
+    }
+    .wrapped-story .burst {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        color: #ffe599;
+        box-shadow: 0 0 12cqw 6cqw #ffc653aa;
+        animation: wrapped-burst 0.95s ease-out var(--unveil) both;
+    }
+    .wrapped-story .burst i {
+        position: absolute;
+        font: 3cqh/1 system-ui;
+        text-shadow: 0 0 1cqh #ffb043;
+    }
+    .wrapped-story .burst i:nth-child(even) {
+        font-size: 1.4cqh;
+    }
+}
+@keyframes wrapped-mystery {
+    0% {
+        opacity: 0;
+        transform: scale(0.35) rotate(-35deg);
+    }
+    30%,
+    64% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+    83% {
+        opacity: 1;
+        transform: scale(0.86) rotate(-8deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.6) rotate(15deg);
+    }
+}
+@keyframes wrapped-burst {
+    0% {
+        opacity: 0;
+        transform: scale(0.15);
+    }
+    35% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.6) rotate(18deg);
+    }
+}
+
+.desktop-tip,
+.wrapped-story .desktop-controls {
+    display: none;
+}
+
+@media (min-width: 768px) and (hover: hover),
+    (min-width: 1024px) and (pointer: fine) {
+    .desktop-tip {
+        display: block;
+    }
+    .wrapped-story {
+        --story-width: min(52.875dvh, 100vw - 280px);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 12% 80%, #46337888, transparent 46%),
+            radial-gradient(ellipse at 85% 22%, #1b458e88, transparent 48%),
+            linear-gradient(145deg, #04091f, #101c48 54%, #080b26);
+    }
+    .wrapped-story:fullscreen {
+        --story-width: min(56.25dvh, 100vw - 280px);
+    }
+    .wrapped-story #stage {
+        width: var(--story-width);
+        height: auto;
+        aspect-ratio: 9 / 16;
+        border-radius: 2.5dvh;
+        box-shadow:
+            0 0 0 1px #bccaff42,
+            0 12px 64px #010416aa;
+    }
+    .wrapped-story:fullscreen #stage {
+        border-radius: 0;
+    }
+    .wrapped-story .desktop-controls {
+        display: block;
+        position: absolute;
+        inset: 0;
+    }
+    .desktop-controls canvas {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg);
+        opacity: 0.8;
+    }
+    .desktop-planet {
+        position: absolute;
+        left: 9%;
+        top: 19%;
+        width: min(7vw, 12dvh);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transform: rotate(-20deg);
+        background: radial-gradient(
+            circle at 35% 20%,
+            #fff1b7,
+            #fc957b 31%,
+            #773f89 65%,
+            #23275d
+        );
+        box-shadow: 0 0 70px #fd9aa73d;
+    }
+    .desktop-planet::before {
+        content: "";
+        position: absolute;
+        inset: 37% -33%;
+        border: 2px solid #ffdf9a;
+        border-top-color: transparent;
+        border-radius: 50%;
+    }
+    .wrapped-story .desktop-controls button {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 100px;
+        background: #101b44bf;
+        border: 1px solid #c0dcff66;
+        color: #fff5d5;
+    }
+    .desktop-controls svg {
+        width: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .desktop-controls .side-arrow {
+        top: 50%;
+        translate: 0 -50%;
+        width: 56px;
+        height: 56px;
+    }
+    .desktop-controls .left {
+        right: calc(50% + var(--story-width) / 2 + 32px);
+    }
+    .desktop-controls .right {
+        left: calc(50% + var(--story-width) / 2 + 32px);
+    }
+    .desktop-controls button:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+    .wrapped-story .desktop-controls button:is(:hover, :focus-visible):enabled {
+        background: #ffdc91;
+        color: #11193b;
+    }
+    .wrapped-story .desktop-controls .expand {
+        right: 20px;
+        top: 20px;
+        padding: 11px 15px;
+        font-size: 13px;
+        gap: 9px;
+        z-index: 3;
+    }
+    .desktop-controls .expand svg {
+        width: 18px;
+    }
+    .desktop-controls [role="alert"] {
+        position: absolute;
+        right: 20px;
+        top: 76px;
+        width: 120px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 860px), (orientation: portrait) {
+    .wrapped-story .desktop-controls .expand span {
+        display: none;
+    }
+}

@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
+const previewHost = process.env.NODE_ENV === "development" && process.env.CODEX_PREVIEW_HOST;
+
 const nextConfig: NextConfig = {
     poweredByHeader: false,
+    ...(previewHost ? {
+        allowedDevOrigins: [previewHost],
+        experimental: { serverActions: { allowedOrigins: [previewHost] } },
+    } : {}),
     serverExternalPackages: ["@prisma/client", ".prisma/client"],
     // Worker nie ma bindingu IMAGES, więc /_next/image zwraca oryginał bajt w bajt, tylko pod
     // innym URL-em dla każdej szerokości i bez nagłówków cache. Efekt: ten sam obrazek pobierany

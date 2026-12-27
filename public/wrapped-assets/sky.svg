@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none" aria-hidden="true">
+<defs>
+<radialGradient id="moon144" cx=".28" cy=".2" r=".75"><stop stop-color="#fff5c3"/><stop offset=".4" stop-color="#ffbb83"/><stop offset=".76" stop-color="#b35d8b"/><stop offset="1" stop-color="#462e77"/></radialGradient>
+<linearGradient id="mist144" x2=".2" y2="1"><stop stop-color="#c1ffff"/><stop offset=".6" stop-color="#7cdeff" stop-opacity=".58"/><stop offset="1" stop-color="#646bff" stop-opacity="0"/></linearGradient>
+<path id="shine144" d="M0 -13Q1 -1 9 0Q1 1 0 13Q-1 1 -9 0Q-1 -1 0 -13" fill="#ffebae"/>
+</defs>
+<g stroke="#b3c9ff" stroke-width=".7" opacity=".55"><path d="M-5 138L29 104L55 116L86 74L124 87M264 366L297 349L335 366L370 318"/><ellipse cx="180" cy="228" rx="206" ry="66" transform="rotate(-18 180 228)"/><ellipse cx="180" cy="228" rx="222" ry="79" transform="rotate(-18 180 228)" stroke-dasharray="2 6"/></g>
+<g fill="#e1edff"><circle cx="55" cy="116" r="2"/><circle cx="86" cy="74" r="2"/><circle cx="124" cy="87" r="2"/><circle cx="297" cy="349" r="2"/></g>
+<use href="#shine144" transform="translate(29 104)"/><use href="#shine144" transform="translate(335 366)"/><use href="#shine144" transform="translate(77 361) scale(.8)"/>
+<circle cx="307" cy="112" r="23" fill="url(#moon144)"/>
+<path d="M286 111C242 143 351 104 343 96Q340 94 327 97" stroke="#ffdaa3" stroke-width="2"/>
+<path d="M17 512C-10 570 67 621 166 546C88 573 63 552 109 501Z" fill="url(#mist144)"/>
+<path d="M18 525Q10 634 210 556Q66 594 69 520" fill="url(#mist144)" opacity=".55"/>
+<use href="#shine144" transform="translate(158 536) scale(.7)"/><use href="#shine144" transform="translate(33 411) scale(.65)"/>
+</svg>
