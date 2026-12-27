@@ -48,6 +48,7 @@ export default function Wrapped({ slug }: { slug: string }) {
     return (
         <main className="mx-auto max-w-md px-4 py-16 text-center text-white">
             <form
+                method="post"
                 onSubmit={submit}
                 className="rounded-3xl border border-indigo-400/30 bg-gradient-to-b from-indigo-950 to-zinc-900 p-8 shadow-xl"
             >
