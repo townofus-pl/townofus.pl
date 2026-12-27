@@ -6,7 +6,12 @@ import { hasWrapped } from "./access";
 
 export default async function WrappedLink({ name }: { name: string }) {
     const slug = convertNickToUrlSlug(name);
-    if (!(await hasWrapped(slug))) return null;
+    try {
+        if (!(await hasWrapped(slug))) return null;
+    } catch (error) {
+        console.error("Failed to check Wrapped availability", error);
+        return null;
+    }
     return (
         <Link
             href={`/dramaafera/user/${slug}/wrapped`}
