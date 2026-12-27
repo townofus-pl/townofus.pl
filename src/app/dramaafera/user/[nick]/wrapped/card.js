@@ -180,25 +180,19 @@ export function seasonCard(story, background, expanded = false) {
     ]).then(paint);
     return canvas;
 }
-export async function exportCard(current, background, share) {
-    const canvas = seasonCard(current, background, true);
+export async function prepareCard(story, background) {
+    const canvas = seasonCard(story, background, true);
     await canvas.ready;
-    if (!share) {
-        const a = document.createElement("a");
-        a.download = "Wrapped-" + current.name + ".png";
-        a.href = canvas.toDataURL();
-        a.click();
-        return;
-    }
-    const story = current;
+    const png = await new Promise((resolve) => canvas.toBlob(resolve));
+    if (!png) throw Error("PNG export failed");
+    return new File([png], "Wrapped-" + story.name + ".png", {
+        type: "image/png",
+    });
+}
+
+export async function shareCard(png) {
     try {
-        const png = await new Promise((resolve) => canvas.toBlob(resolve));
-        if (!png) throw Error();
-        const files = [
-            new File([png], "Wrapped-" + story.name + ".png", {
-                type: "image/png",
-            }),
-        ];
+        const files = [png];
         if (navigator.canShare?.({ files })) {
             await navigator.share({ files, title: "Dramaafera Wrapped" });
         } else {

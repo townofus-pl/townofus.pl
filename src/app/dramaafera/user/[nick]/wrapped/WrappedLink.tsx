@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Malysz from "./Malysz";
 import styles from "./WrappedLink.module.css";
 import Link from "next/link";
 import { convertNickToUrlSlug } from "@/app/dramaafera/_utils/gameUtils";
@@ -14,7 +14,7 @@ export default async function WrappedLink({ name }: { name: string }) {
             className={styles.banner}
             aria-label={`Przejdź do Wrapped gracza ${name} – sezon 4`}
         >
-            <Image className={styles.face} src="/wrapped-assets/face0.webp" alt="" width={108} height={108} unoptimized />
+            <span className={styles.face}><Malysz /></span>
             <span className={styles.bubble}>
                 No siemano, {name}!<br />
                 Mam tu na Ciebie trochę statystyk.

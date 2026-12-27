@@ -24,7 +24,10 @@
         radial-gradient(#cee1ff80 .8px, transparent 1.3px) 0 0 / 31px 37px;
 }
 .face {
-    width: 6rem;
+    position: relative;
+    width: min(100%, 6rem);
+    aspect-ratio: 1;
+    flex-shrink: 0;
     transform: rotate(-7deg);
     filter: drop-shadow(0 0 10px #70dfff77);
 }
