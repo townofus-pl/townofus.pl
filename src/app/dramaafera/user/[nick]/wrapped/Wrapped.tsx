@@ -436,10 +436,17 @@ function CardActions({
             {file ? (
                 <>
                     <a id="save" download={file.png.name} href={file.url}>
-                        Zapisz ↓
+                        <Image
+                            src="/images/download-button.svg"
+                            alt=""
+                            width={16}
+                            height={16}
+                            unoptimized
+                        />
+                        Pobierz
                     </a>
                     <button id="share" onClick={() => shareCard(file.png)}>
-                        Discord
+                        Udostępnij na Discordzie
                     </button>
                 </>
             ) : failed ? (

@@ -204,7 +204,7 @@ export async function shareCard(png) {
     } catch (error) {
         if (error.name !== "AbortError")
             alert(
-                "Użyj „Zapisz ↓” i przeciągnij pobraną kartę do rozmowy na Discordzie.",
+                "Użyj „Pobierz” i przeciągnij pobraną kartę do rozmowy na Discordzie.",
             );
     }
 }

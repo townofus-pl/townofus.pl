@@ -5,6 +5,7 @@ import type { Story } from "./types";
 function graphics(story: Story) {
     const urls = new Set<string>([
         "/wrapped-assets/sky.svg",
+        "/images/download-button.svg",
         asset("p" + story.name),
         ...[0, 1, 2, 3].map((i) => asset("face" + i)),
     ]);

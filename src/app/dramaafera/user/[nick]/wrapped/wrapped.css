@@ -261,10 +261,15 @@
     }
     #actions :is(button, a) {
         border-radius: 40px;
-        padding: 1.5cqh 4cqw;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.4cqw;
+        white-space: nowrap;
         background: #ffdc91;
         color: #162043;
-        font-size: 4cqw;
+        padding: 1cqh 3cqw;
+        font-size: min(3.6cqw, 2cqh);
     }
     @media (prefers-reduced-motion: no-preference) {
         #bubble,
@@ -374,9 +379,10 @@
         width: 32cqw;
         left: 1%;
     }
-    #actions :is(button, a) {
-        padding: 1cqh 3cqw;
-        font-size: min(3.6cqw, 2cqh);
+    #save img {
+        width: 1em;
+        height: 1em;
+        filter: brightness(0.18);
     }
     #actions #share {
         background: #4854d9;
