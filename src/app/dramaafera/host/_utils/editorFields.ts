@@ -1,8 +1,8 @@
 import { MiraModifiers, MiraRoles, MiraSettings } from '@/mira';
 import { SettingTypes, type Setting } from '@/constants/settings';
-import { findGeneratedSetting, normalizeLookupKey, stripConfigAffixes } from '../../_utils/miraConfig';
-import { SETTING_BINDINGS } from './settingBindings';
-import type { CfgField } from './cfgDocument';
+import { findGeneratedSetting, normalizeLookupKey, stripConfigAffixes, valueLabels } from '../../_utils/miraConfig';
+import type { MiraRoleSetting } from '@/roles/_generated/miraSettings';
+import { cfgValueKind, type CfgField } from './cfgDocument';
 
 export type EditorCategory = 'general' | 'roles' | 'modifiers' | 'advanced';
 export interface EditorField extends CfgField {
@@ -13,8 +13,8 @@ export interface EditorField extends CfgField {
     icon?: string;
     color?: string;
     unit?: string;
-    description?: Record<number, string>;
-    enumNames?: readonly string[];
+    /** Label per value, by the value as this file writes it: a member name, or a number in an old file. */
+    description?: Record<string, string>;
     mapped: boolean;
 }
 
@@ -38,11 +38,14 @@ function unit(type?: SettingTypes): string | undefined {
 
 function registrySetting(field: CfgField, settings: Record<string, Setting>, generatedLabel?: string): [string, Setting] | undefined {
     const entries = Object.entries(settings).filter(([label]) => label !== 'Probability Of Appearing');
-    const exact = entries.find(([label]) => normalizeLookupKey(label) === normalizeLookupKey(field.key) ||
+    return entries.find(([label]) => normalizeLookupKey(label) === normalizeLookupKey(field.key) ||
         (generatedLabel !== undefined && normalizeLookupKey(label) === normalizeLookupKey(generatedLabel)));
-    if (exact) return exact;
-    const index = SETTING_BINDINGS[field.section]?.[field.key];
-    return index === undefined ? undefined : entries[index];
+}
+
+function describeValues(field: CfgField, def?: MiraRoleSetting, registry?: Setting): Record<string, string> | undefined {
+    const labels = valueLabels(def, registry?.description);
+    if (!labels || !def?.names || cfgValueKind(field) === 'text') return labels;
+    return Object.fromEntries((def.numberNames ?? def.names).map((name, number) => [number, labels[name] ?? name]));
 }
 
 /** Reuse display metadata, but keep the CFG section and key as the only write identity. */
@@ -72,8 +75,7 @@ export function resolveEditorField(field: CfgField): EditorField {
         const registry = registrySetting(field, role.settings, definition?.label);
         if (registry || definition) {
             result.label = definition?.label ?? registry![0];
-            result.description = definition?.description ?? registry?.[1].description;
-            result.enumNames = definition?.names;
+            result.description = describeValues(field, definition, registry?.[1]);
             result.unit = unit(definition ? SettingTypes[definition.type] : registry?.[1].type);
             result.mapped = true;
         }
@@ -103,8 +105,7 @@ export function resolveEditorField(field: CfgField): EditorField {
     const definition = findGeneratedSetting(field.section, field.key);
     if (definition || registry) {
         result.label = definition?.label ?? registry![0];
-        result.description = definition?.description ?? registry?.[1].description;
-        result.enumNames = definition?.names;
+        result.description = describeValues(field, definition, registry?.[1]);
         result.unit = unit(definition ? SettingTypes[definition.type] : registry?.[1].type);
         if (result.category === 'advanced' && field.section.startsWith('TownOfUs.Options.')) {
             result.category = 'general';

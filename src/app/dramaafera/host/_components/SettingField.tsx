@@ -21,7 +21,7 @@ export default function SettingField({ field, value, onChange }: {
         ? field.description : undefined;
     const options = field.options?.map(option => ({
         value: option,
-        label: field.description?.[field.enumNames?.indexOf(option) ?? -1] ?? option,
+        label: field.description?.[option] ?? option,
     })) ??
         (numericEnum ? Object.entries(numericEnum).map(([key, label]) => ({ value: key, label })) : undefined);
     const choices = options;

@@ -37,6 +37,10 @@ export const MiraEgotist: Modifier = {
             value: 1.5,
             type: SettingTypes.Time,
         },
+        'Minimum Players When Egotist Can Spawn': {
+            value: 4,
+            type: SettingTypes.Number,
+        },
     },
     abilities: [MiraCommonAbilities.None],
 };

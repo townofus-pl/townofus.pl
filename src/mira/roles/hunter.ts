@@ -24,7 +24,7 @@ export const MiraHunter: Role = {
     color: '#29AB87',
     team: Teams.Crewmate,
     icon: '/images/mira/roles/Hunter.png',
-    description: "Hunter przez określony czas obserwuje gracza. Gdy wykryje u niego interakcję wskazaną w ustawieniach, gracz trafia na listę celów i Hunter może zabić go także w późniejszej rundzie. Jeśli włączono karę i Hunter niesłusznie zabije członka załogi w rundzie wykrycia, po następnym spotkaniu opuści grę.",
+    description: "Hunter przez określony czas obserwuje gracza. Gdy wykryje u niego interakcję wskazaną w ustawieniach, gracz trafia na listę celów i Hunter może zabić go także w późniejszej rundzie. Jeśli włączono karę i Hunter niesłusznie zabije członka załogi w rundzie wykrycia, po następnym spotkaniu opuści grę. Jeśli odwet jest włączony, po wyrzuceniu Huntera ginie jedna z osób, które na niego głosowały. Od wersji 1.8.1 host może wybrać pierwszą, ostatnią lub losową osobę.",
     settings: {
         ...probabilityOfAppearing(0),
         'Hunter Kill Cooldown': {
@@ -63,9 +63,13 @@ export const MiraHunter: Role = {
             value: true,
             type: SettingTypes.Boolean,
         },
-        'Hunter Kills Last Voter if Voted Out': {
+        'Hunter Kills A Voter If Voted Out': {
             value: true,
             type: SettingTypes.Boolean,
+        },
+        'Voter To Kill': {
+            value: 'Random',
+            type: SettingTypes.Text,
         },
         'Hunter Can Report Who They\'ve Killed': {
             value: false,

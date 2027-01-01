@@ -1,5 +1,6 @@
 /**
- * The TOU-Mira release the league plays on. `/dramaafera/do_pobrania` uses it.
+ * The TOU-Mira release the league plays on. `/dramaafera/do_pobrania` uses it, and the settings
+ * editor on the host page upgrades a preset to `public/settings/mira-<version>.cfg`.
  *
  * This is the ONE place to change when the league moves to a newer version. It does not read
  * `releases/latest`: upstream publishes new versions (also betas) before the league moves, and a
@@ -11,9 +12,8 @@
  * `MIRA_VERSION` in `src/roles/_generated/miraVersion.ts` is also different: it is the submodule
  * tag the role settings were generated from, and it can be ahead of the league version.
  *
- * The pin is now 1.7.9-beta2. 1.7.3 stays in `RELEASES` for a rollback: to go back, change
- * `LEAGUE_MIRA_VERSION` to '1.7.3'. To move to a newer version, add its entry to `RELEASES` and
- * change `LEAGUE_MIRA_VERSION`. Nothing else.
+ * The pin is now 1.7.9-beta2. The 1.8.1 entry is ready: on the day the league moves, change
+ * `LEAGUE_MIRA_VERSION` to '1.8.1'. An older entry stays for a rollback. Nothing else changes.
  */
 export const LEAGUE_MIRA_VERSION = '1.7.9-beta2';
 
@@ -22,6 +22,11 @@ export interface MiraBuild {
     label: string;
     zip: string;
 }
+
+// The 1.8.x releases share the archive name. The tag in the URL selects the build.
+const mira18Builds: MiraBuild[] = ['Steam', 'Epic', 'Microsoft Store', 'itch.io'].map(label => ({
+    label, zip: 'TouMira-x64-Release.zip',
+}));
 
 /**
  * The archives of each release, in the order the page shows them. One entry per platform: when
@@ -42,6 +47,8 @@ const RELEASES: Record<string, MiraBuild[]> = {
         { label: 'Microsoft Store', zip: 'TouMira.v1.7.9-beta2-x64-Steam-Epic-MsStore.zip' },
         { label: 'itch.io', zip: 'TouMira.v1.7.9-beta2-x86-ItchIo.zip' },
     ],
+    '1.8.0': mira18Builds,
+    '1.8.1': mira18Builds,
 };
 
 const builds = RELEASES[LEAGUE_MIRA_VERSION];

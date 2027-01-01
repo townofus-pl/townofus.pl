@@ -57,24 +57,26 @@ function collapseName(value: string): string {
 }
 
 /**
- * TOU-Mira 1.7.9-beta2 writes an enum option as its member name (`GroupRevive`), older builds as
- * its number (`2`). Turns a name into the ordinal so the label map keeps working.
- * A number passes through. A name that is not in the list stays a string.
+ * The member name of an enum value. TOU-Mira 1.7.9-beta2 and later write the name (`GroupRevive`),
+ * older builds the number (`2`). The name is the identity, because a member can move between
+ * versions. `numberNames` tells what the old numbers mean when it differs from `names`.
+ * A value that is not in the list comes back unchanged.
  */
-export function enumNameToOrdinal(value: string, names: readonly string[] | undefined): string {
-    if (!names || /^-?\d+(?:[.,]\d+)?$/.test(value.trim())) return value;
-    const index = names.findIndex((name) => collapseName(name) === collapseName(value));
-    return index === -1 ? value : String(index);
+export function enumMemberName(
+    value: string,
+    names: readonly string[] | undefined,
+    numberNames: readonly string[] | undefined = names,
+): string {
+    if (!names) return value;
+    if (/^\d+$/.test(value.trim())) return numberNames?.[Number(value)] ?? value;
+    return names.find((name) => collapseName(name) === collapseName(value)) ?? value;
 }
 
 // Funkcja do aktualizacji wartości ustawienia na podstawie typu.
-// `enumNames`: member names of an enum option, in ordinal order (see `enumNameToOrdinal`).
 export function updateSettingValue(
     settingType: SettingTypes,
-    rawValue: string,
-    enumNames?: readonly string[],
+    value: string,
 ): string | number | boolean {
-    const value = enumNameToOrdinal(rawValue, enumNames);
     switch (settingType) {
         case SettingTypes.Boolean:
             return value.toLowerCase() === 'true';

@@ -8,8 +8,8 @@ import { RoleOrModifierTypes } from "@/constants/rolesAndModifiers";
 import { SettingTypes, type Setting } from "@/constants/settings";
 import { Teams } from "@/constants/teams";
 import { REVIEW_CATEGORIES, type ChangelogCategories, type ReviewCategory } from "../_categories";
-import { parseSections, settingId } from "../_miraConfigSections";
-import { canonicalEnumValue, enumNameDescription, findGeneratedSetting, findGeneratedSettings } from "../../_utils/miraConfig";
+import { settingId } from "../_miraConfigSections";
+import { canonicalEnumValue, findGeneratedSetting, findGeneratedSettings, parseCfgSections, valueLabels } from "../../_utils/miraConfig";
 
 type GroupKind = "role" | "modifier" | "section";
 const PROBABILITY_LABEL = "Szansa wystąpienia";
@@ -42,7 +42,7 @@ interface ParsedEntry {
     groupIcon: string | null;
     groupOrder: number;
     settingType: SettingTypes;
-    description?: Record<number, string>;
+    description?: Record<string, string>;
 }
 
 const miraEntities: readonly MiraEntity[] = [...MiraRoles, ...MiraModifiers];
@@ -151,8 +151,9 @@ function getEntityFromSection(sectionName: string): MiraEntity | undefined {
     return getEntityFromToken(entityToken);
 }
 
-function getOrderedSettingDefinitions(entity: MiraEntity): Array<[string, Setting]> {
-    return Object.entries(entity.settings).filter(([label]) => label !== "Probability Of Appearing");
+/** The hand-written setting with this label or .cfg key. Never by position: TOU-Mira adds keys in the middle. */
+function findRegistrySetting(settings: Record<string, Setting>, name: string): [string, Setting] | undefined {
+    return Object.entries(settings).find(([label]) => normalizeLookupKey(label) === normalizeLookupKey(name));
 }
 
 function createEntityEntry(params: {
@@ -161,7 +162,7 @@ function createEntityEntry(params: {
     sectionOrder: number;
     settingName: string;
     settingType: SettingTypes;
-    description?: Record<number, string>;
+    description?: Record<string, string>;
     value: string;
     /** When set, old and new are matched by this .cfg key instead of by the label. */
     cfgKey?: string;
@@ -188,7 +189,7 @@ function createSectionEntry(params: {
     sectionOrder: number;
     settingName: string;
     settingType: SettingTypes;
-    description?: Record<number, string>;
+    description?: Record<string, string>;
     value: string;
     /** When set, old and new are matched by this .cfg key instead of by the label. */
     cfgKey?: string;
@@ -209,7 +210,7 @@ function createSectionEntry(params: {
 }
 
 function parseConfigFile(content: string): Map<string, ParsedEntry> {
-    const sections = parseSections(content);
+    const sections = parseCfgSections(content);
     const entries = new Map<string, ParsedEntry>();
 
     sections.forEach((section, sectionOrder) => {
@@ -301,7 +302,7 @@ function parseConfigFile(content: string): Map<string, ParsedEntry> {
                         sectionOrder,
                         settingName: def?.label ?? humanizeIdentifier(entry.key),
                         settingType: def ? SettingTypes[def.type] : inferTypeFromValue(entry.value),
-                        description: def?.description ?? enumNameDescription(section.name, entry.key),
+                        description: valueLabels(def),
                         value: canonicalEnumValue(section.name, entry.key, entry.value),
                         cfgKey: entry.key,
                     })
@@ -315,10 +316,8 @@ function parseConfigFile(content: string): Map<string, ParsedEntry> {
             const settingGroup = getSettingGroupFromSection(section.name);
 
             if (settingGroup) {
-                const orderedSettings = Object.entries(settingGroup.settings);
-
-                section.entries.forEach((entry, entryIndex) => {
-                    const setting = orderedSettings[entryIndex];
+                section.entries.forEach((entry) => {
+                    const setting = findRegistrySetting(settingGroup.settings, entry.key);
                     const settingName = setting?.[0] ?? humanizeIdentifier(entry.key);
                     const settingDefinition = setting?.[1];
 
@@ -343,16 +342,12 @@ function parseConfigFile(content: string): Map<string, ParsedEntry> {
         const sectionEntity = getEntityFromSection(section.name);
 
         if (sectionEntity && !section.name.endsWith("ModifierOptions")) {
-            // Match by .cfg key with the generated label when the source declares the section. The
-            // hand-written settings in src/mira are matched by position only as a fallback: TOU-Mira
-            // 1.7.9-beta2 added keys (Sentry PortableCamsRechargePerTask, Fairy TaskUses), and a
-            // match by position put every later label on the wrong value.
+            // Match by .cfg key with the generated label when the source declares the section.
             const generated = findGeneratedSettings(section.name);
-            const orderedSettings = getOrderedSettingDefinitions(sectionEntity);
 
-            section.entries.forEach((entry, entryIndex) => {
+            section.entries.forEach((entry) => {
                 const def = findGeneratedSetting(section.name, entry.key);
-                const setting = generated ? undefined : orderedSettings[entryIndex];
+                const setting = findRegistrySetting(sectionEntity.settings, def?.label ?? entry.key);
                 const settingName = def?.label ?? setting?.[0] ?? humanizeIdentifier(entry.key);
                 const settingDefinition = setting?.[1];
 
@@ -364,7 +359,7 @@ function parseConfigFile(content: string): Map<string, ParsedEntry> {
                         sectionOrder,
                         settingName,
                         settingType: def ? SettingTypes[def.type] : settingDefinition?.type ?? inferTypeFromValue(entry.value),
-                        description: def?.description ?? settingDefinition?.description ?? enumNameDescription(section.name, entry.key),
+                        description: valueLabels(def, settingDefinition?.description),
                         value: canonicalEnumValue(section.name, entry.key, entry.value),
                         cfgKey: generated ? entry.key : undefined,
                     })

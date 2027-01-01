@@ -4,7 +4,8 @@
 // component. The role pages need the same thing, and a second copy would drift exactly the way
 // the four role→icon maps already had. See #317.
 
-import { enumNameToOrdinal, updateSettingValue } from './settingsParser';
+import { findDeadCfgEntries } from './deadCfgEntries';
+import { enumMemberName, updateSettingValue } from './settingsParser';
 import { MIRA_ROLE_SETTINGS, type MiraRoleSetting } from '@/roles/_generated/miraSettings';
 import { MIRA_GLOBAL_SETTINGS } from '@/roles/_generated/miraGlobalSettings';
 import { SettingTypes, type Setting } from '@/constants/settings';
@@ -15,9 +16,14 @@ function isHideAndSeekSection(name: string): boolean {
     return name.split('.').some((part) => part === 'HideAndSeek' || /^Hns/i.test(part));
 }
 
+interface CfgEntry {
+    key: string;
+    value: string;
+}
+
 export interface CfgSection {
     name: string;
-    entries: Array<{ key: string; value: string }>;
+    entries: CfgEntry[];
 }
 
 /** Case-, space- and accent-insensitive key. `KillCooldown` and `Kill Cooldown` both collapse to `killcooldown`. */
@@ -38,23 +44,25 @@ export function stripConfigAffixes(value: string): string {
         .replace(/Tou$/i, '');
 }
 
-// One-entry memo. The settings page resolves 77 roles and 37 modifiers against the same ~100 KB
+// One-entry memo. The settings page resolves 79 roles and 37 modifiers against the same ~100 KB
 // config in a single render, and re-parsing it 114 times is pure waste. Keyed on string identity,
 // so a new upload misses and re-parses.
 let lastParsedContent: string | null = null;
 let lastParsedSections: CfgSection[] = [];
 
-export function parseCfgSections(content: string): CfgSection[] {
-    if (content === lastParsedContent) return lastParsedSections;
-
-    const sections: CfgSection[] = [];
+/** Every entry in the file. A tool that rewrites the file needs the dead entries too. */
+export function parseRawCfgSections(content: string): Array<{ name: string; entries: Array<CfgEntry & { commented: boolean }> }> {
+    const sections: ReturnType<typeof parseRawCfgSections> = [];
+    let commented = false;
 
     for (const raw of content.split(/\r?\n/)) {
         const line = raw.trim();
+        if (line.startsWith('# Default value:')) commented = true;
         if (!line || line.startsWith('#')) continue;
 
         if (line.startsWith('[') && line.endsWith(']')) {
             sections.push({ name: line.slice(1, -1).trim(), entries: [] });
+            commented = false;
             continue;
         }
 
@@ -64,12 +72,32 @@ export function parseCfgSections(content: string): CfgSection[] {
         sections[sections.length - 1].entries.push({
             key: line.slice(0, eq).trim(),
             value: line.slice(eq + 1).trim(),
+            commented,
         });
+        commented = false;
     }
 
-    lastParsedContent = content;
-    lastParsedSections = sections;
     return sections;
+}
+
+/** The settings that the file sets, without the dead entries (see `findDeadCfgEntries`). */
+export function parseCfgSections(content: string): CfgSection[] {
+    if (content === lastParsedContent) return lastParsedSections;
+
+    const raw = parseRawCfgSections(content);
+    const dead = findDeadCfgEntries(
+        raw.flatMap(({ name, entries }) => entries.map((entry) => ({ name, entry }))),
+        ({ name }) => name,
+        ({ entry }) => entry.commented,
+    );
+    const deadEntries = new Set([...dead].map(({ entry }) => entry));
+
+    lastParsedContent = content;
+    lastParsedSections = raw.map(({ name, entries }) => ({
+        name,
+        entries: entries.filter((entry) => !deadEntries.has(entry)).map(({ key, value }) => ({ key, value })),
+    }));
+    return lastParsedSections;
 }
 
 /**
@@ -150,12 +178,11 @@ export function buildMiraRoleSettings(cfgContent: string, roleName: string): Rec
         if (raw === undefined) continue;
 
         const type = SettingTypes[def.type];
-        // Some numeric options (room ids, or a count with 0 = Off) have no enum
-        // labels in the generated source. Reuse only exact-label descriptions.
-        // Last resort: the member name, so a value reads as `Distance` and not as a bare `0`.
-        const description = def.description ?? registrySettings?.[def.label]?.description ?? namesAsDescription(def.names);
+        // Some options (room ids, or a count with 0 = Off) have no labels in the generated source.
+        // Reuse only exact-label descriptions.
+        const description = valueLabels(def, registrySettings?.[def.label]?.description);
         out[def.label] = {
-            value: updateSettingValue(type, raw, def.names),
+            value: updateSettingValue(type, enumMemberName(raw, def.names, def.numberNames)),
             type,
             ...(description ? { description } : {}),
         } as Setting;
@@ -165,12 +192,13 @@ export function buildMiraRoleSettings(cfgContent: string, roleName: string): Rec
 }
 
 /**
- * Gives an enum value the same form in an old (`2`) and a new (`GroupRevive`) config, so a
- * comparison sees no change between them. `sectionName` is the cfg section of a role, `key` the
+ * Gives an enum value the same form, its member name, in an old (`2`) and a new (`GroupRevive`)
+ * config, so a comparison sees no change between them. `sectionName` is the cfg section of a role, `key` the
  * option. Anything that is not a known enum name comes back unchanged.
  */
 export function canonicalEnumValue(sectionName: string, key: string, value: string): string {
-    return enumNameToOrdinal(value, findEnumNames(sectionName, key));
+    const def = findGeneratedSetting(sectionName, key);
+    return enumMemberName(value, def?.names, def?.numberNames);
 }
 
 /**
@@ -193,19 +221,19 @@ export function findGeneratedSetting(sectionName: string, key: string): MiraRole
     return findGeneratedSettings(sectionName)?.find((d) => normalizeLookupKey(d.cfgKey) === keyToken);
 }
 
-/** The member names of an enum option, by cfg section and key. `undefined` for anything else. */
-function findEnumNames(sectionName: string, key: string): readonly string[] | undefined {
-    return findGeneratedSetting(sectionName, key)?.names;
-}
-
-/** Labels made of the member names, for an enum option that has no label in the locale. */
-function namesAsDescription(names: readonly string[] | undefined): Record<number, string> | undefined {
-    return names ? Object.fromEntries(names.map((name, index) => [index, name])) : undefined;
-}
-
-/** Same as `namesAsDescription`, found by cfg section and key (the changelog has no role definition at hand). */
-export function enumNameDescription(sectionName: string, key: string): Record<number, string> | undefined {
-    return namesAsDescription(findEnumNames(sectionName, key));
+/**
+ * Label per value of one option. For an enum the key is the member name, and a member with no label
+ * shows its name. `registryLabels` are the hand-written labels in src/mira. They use the old
+ * numbers, so for an enum they go through the member that each number means.
+ */
+export function valueLabels(
+    def: MiraRoleSetting | undefined,
+    registryLabels?: Record<string, string>,
+): Record<string, string> | undefined {
+    if (!def?.names) return def?.description ?? registryLabels;
+    const numbers = def.numberNames ?? def.names;
+    return Object.fromEntries(def.names.map((name) =>
+        [name, def.description?.[name] ?? registryLabels?.[numbers.indexOf(name)] ?? name]));
 }
 
 /** A BepInEx config always opens its role block with a `[Roles]` section. */
@@ -213,10 +241,9 @@ export function looksLikeMiraConfig(content: string): boolean {
     return /^\s*\[Roles\]\s*$/m.test(content);
 }
 
-/** Modifier labels and types follow the same declaration order as the changelog. */
+/** A modifier's own options, matched by .cfg key. The registry adds only what has the same label. */
 export function buildMiraModifierSettings(cfgContent: string, modifier: Modifier): Record<string, Setting> {
-    const definitions = Object.entries(modifier.settings)
-        .filter(([label]) => label !== 'Probability Of Appearing');
+    const registry = Object.entries(modifier.settings);
     const out: Record<string, Setting> = {};
     const token = normalizeLookupKey(modifier.name);
 
@@ -224,14 +251,21 @@ export function buildMiraModifierSettings(cfgContent: string, modifier: Modifier
         if (!section.name.includes('.Modifiers.') || isHideAndSeekSection(section.name)) continue;
         if (normalizeLookupKey(stripConfigAffixes(section.name.split('.').at(-1) ?? '')) !== token) continue;
 
-        section.entries.forEach((entry, index) => {
-            const definition = definitions[index];
-            const [label, setting] = definition ?? [entry.key.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), undefined];
-            const type = setting?.type ?? (/^(true|false)$/i.test(entry.value)
+        for (const entry of section.entries) {
+            const def = findGeneratedSetting(section.name, entry.key);
+            const [registryLabel, setting] = registry.find(([name]) =>
+                normalizeLookupKey(name) === normalizeLookupKey(def?.label ?? entry.key)) ?? [];
+            const label = def?.label ?? registryLabel ?? entry.key.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+            const type = def ? SettingTypes[def.type] : setting?.type ?? (/^(true|false)$/i.test(entry.value)
                 ? SettingTypes.Boolean : Number.isNaN(Number(entry.value.replace(',', '.')))
                     ? SettingTypes.Text : SettingTypes.Number);
-            out[label] = { ...setting, type, value: updateSettingValue(type, entry.value) } as Setting;
-        });
+            const description = valueLabels(def, setting?.description);
+            out[label] = {
+                type,
+                value: updateSettingValue(type, enumMemberName(entry.value, def?.names, def?.numberNames)),
+                ...(description ? { description } : {}),
+            } as Setting;
+        }
     }
     return out;
 }

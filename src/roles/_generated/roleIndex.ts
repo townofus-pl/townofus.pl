@@ -597,6 +597,14 @@ export const MIRA_ROLE_INDEX: readonly SlimRole[] = [
         "subgroup": "protective"
     },
     {
+        "id": "mira_death",
+        "name": "Death",
+        "team": "Neutral",
+        "color": "#4C4C54",
+        "icon": "/images/mira/roles/Death.png",
+        "subgroup": "evil"
+    },
+    {
         "id": "mira_deputy",
         "name": "Deputy",
         "team": "Crewmate",
@@ -971,6 +979,14 @@ export const MIRA_ROLE_INDEX: readonly SlimRole[] = [
         "color": "#4ECF88",
         "icon": "/images/mira/roles/Sonar.png",
         "subgroup": "investigative"
+    },
+    {
+        "id": "mira_soul_collector",
+        "name": "Soul Collector",
+        "team": "Neutral",
+        "color": "#99FFCC",
+        "icon": "/images/mira/roles/SoulCollector.png",
+        "subgroup": "evil"
     },
     {
         "id": "mira_spectre",

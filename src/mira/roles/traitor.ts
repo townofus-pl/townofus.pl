@@ -23,7 +23,7 @@ export const MiraTraitor: Role = {
     icon: '/images/mira/roles/Traitor.png',
     description: `Jeśli wszyscy Impostorzy zginą, po meetingu jeden Crewmate może stać się Traitorem, zależnie od ustawionych warunków. Traitor stara się wygrać grę dla poległych Impostorów i wyeliminować całą załogę. Tylko Crewmate może zostać Traitorem, z wyjątkiem Mayora.
 
-Podobnie jak Imitator i Ambassador, Traitor może zmieniać role, wybierając inną rolę Impostora z menu. Wtedy nadal można go wskazać jako Traitor podczas zgadywania ról.`,
+Jeśli host zezwoli na zmianę roli, Traitor może wybrać z menu inną rolę Impostora. Ustawienia decydują, czy podczas zgadywania trzeba wskazać Traitora, nową rolę czy dowolną z nich.`,
     settings: {
         ...probabilityOfAppearing(0),
         'Minimum People Alive When Traitor Can Spawn': {
@@ -32,6 +32,10 @@ Podobnie jak Imitator i Ambassador, Traitor może zmieniać role, wybierając in
         },
         'Traitor Won\'t Spawn If NK Is Alive': {
             value: false,   
+            type: SettingTypes.Boolean,
+        },
+        'Traitor Can Change Role': {
+            value: true,
             type: SettingTypes.Boolean,
         },
         'Disable Existing Impostor Roles': {

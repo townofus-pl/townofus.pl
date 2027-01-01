@@ -21,21 +21,13 @@ export function normalizeSettingValue(value: string, type: SettingTypes): string
     }
 }
 
-export function formatValue(value: string | number | boolean, type: SettingTypes, description?: Record<number, string>): string {
+export function formatValue(value: string | number | boolean, type: SettingTypes, description?: Record<string, string>): string {
     if (description) {
-        let valueToCheck: number | null = null;
-
-        if (typeof value === "number") {
-            valueToCheck = value;
-        } else if (typeof value === "string") {
-            const parsed = Number(value);
-            if (!Number.isNaN(parsed)) {
-                valueToCheck = parsed;
-            }
-        }
-
-        if (valueToCheck !== null && description[valueToCheck]) {
-            return description[valueToCheck];
+        // A number in any spelling ("2", "2.0") finds the same label. An enum value is its member name.
+        const numeric = typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+        const label = description[Number.isNaN(numeric) ? String(value) : numeric];
+        if (label) {
+            return label;
         }
     }
 

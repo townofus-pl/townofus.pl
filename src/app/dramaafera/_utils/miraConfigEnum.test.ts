@@ -1,27 +1,28 @@
-import { buildMiraRoleSettings, canonicalEnumValue } from './miraConfig';
-import { enumNameToOrdinal, updateSettingValue } from './settingsParser';
+import { buildMiraModifierSettings, buildMiraRoleSettings, canonicalEnumValue, findGeneratedSetting, valueLabels } from './miraConfig';
+import { enumMemberName, updateSettingValue } from './settingsParser';
 import { MIRA_ROLE_SETTINGS } from '@/roles/_generated/miraSettings';
 import { SettingTypes } from '@/constants/settings';
+import { MiraModifiers } from '@/mira';
 
 const section = (role: string, lines: string[]) =>
     `[Roles]\n\n[TownOfUs.Options.Roles.Crewmate.${role}Options]\n${lines.join('\n')}\n`;
 
 describe('text options in a TOU-Mira 1.7.9-beta2 config', () => {
-    it('reads an enum name as the ordinal, so the label map applies', () => {
+    it('reads an enum value as its member name, so the label map applies', () => {
         const s = buildMiraRoleSettings(section('Altruist', ['ReviveMode = GroupRevive']), 'Altruist');
-        expect(s['Revive Type'].value).toBe(2);
-        expect(s['Revive Type'].description?.[2]).toBe('Group Revive');
+        expect(s['Revive Type'].value).toBe('GroupRevive');
+        expect(s['Revive Type'].description?.GroupRevive).toBe('Group Revive');
     });
 
     it('matches a name without case or spacing', () => {
         const s = buildMiraRoleSettings(section('Altruist', ['ReviveMode = group revive']), 'Altruist');
-        expect(s['Revive Type'].value).toBe(2);
+        expect(s['Revive Type'].value).toBe('GroupRevive');
     });
 
     it('reads the old number as before', () => {
         const s = buildMiraRoleSettings(section('Altruist', ['ReviveMode = 2']), 'Altruist');
-        expect(s['Revive Type'].value).toBe(2);
-        expect(s['Revive Type'].description?.[2]).toBe('Group Revive');
+        expect(s['Revive Type'].value).toBe('GroupRevive');
+        expect(s['Revive Type'].description?.GroupRevive).toBe('Group Revive');
     });
 
     it('keeps a name that is not in the list as a string, never NaN', () => {
@@ -34,9 +35,9 @@ describe('text options in a TOU-Mira 1.7.9-beta2 config', () => {
         const byNumber = buildMiraRoleSettings(section('Sentry', ['Blindspot1Room = 28']), 'Sentry');
         const [name] = Object.values(byName);
         const [number] = Object.values(byNumber);
-        expect(name.value).toBe(28);
-        expect(number.value).toBe(28);
-        expect(name.description?.[28]).toBe('Specimen Room'); // the registry label wins over the bare name
+        expect(name.value).toBe('Specimens');
+        expect(number.value).toBe('Specimens');
+        expect(name.description?.Specimens).toBe('Specimen Room'); // the registry label wins over the bare name
     });
 
     it('keeps the raw name of an unknown room, never NaN', () => {
@@ -50,8 +51,8 @@ describe('text options in a TOU-Mira 1.7.9-beta2 config', () => {
             'Amnesiac',
         );
         const values = Object.values(s).map((x) => x.value);
-        expect(values).toEqual([1, 2]);
-        expect(canonicalEnumValue('TownOfUs.Options.Roles.Neutral.AmnesiacOptions', 'AmneTurnNeutAssassin', 'Always')).toBe('2');
+        expect(values).toEqual(['IfAssassin', 'Always']);
+        expect(canonicalEnumValue('TownOfUs.Options.Roles.Neutral.AmnesiacOptions', 'AmneTurnNeutAssassin', '2')).toBe('Always');
     });
 
     it('shows the member name for an enum option that has no label', () => {
@@ -60,26 +61,47 @@ describe('text options in a TOU-Mira 1.7.9-beta2 config', () => {
         expect(inv).toHaveLength(1);
         expect(look).toHaveLength(1);
         for (const setting of [...inv, ...look]) {
-            expect(typeof setting.value).toBe('number');
-            expect(Object.values(setting.description ?? {})).toContain(
-                setting === inv[0] ? 'Distance' : 'Roles',
-            );
+            const name = setting === inv[0] ? 'Distance' : 'Roles';
+            expect(setting.value).toBe(name);
+            expect(setting.description?.[name]).toBe(name);
         }
     });
 
     it('does not turn a plain number into a name or change numbers', () => {
         expect(updateSettingValue(SettingTypes.Number, '1,5')).toBe(1.5);
-        expect(updateSettingValue(SettingTypes.Number, '2', ['A', 'B', 'C'])).toBe(2);
-        expect(enumNameToOrdinal('B', ['A', 'B'])).toBe('1');
-        expect(enumNameToOrdinal('2', undefined)).toBe('2');
+        expect(enumMemberName('2', undefined)).toBe('2');
+        expect(enumMemberName('9', ['A', 'B'])).toBe('9');
     });
 
     it('gives an old number and its name the same canonical value', () => {
         const sec = 'TownOfUs.Options.Roles.Crewmate.AltruistOptions';
-        expect(canonicalEnumValue(sec, 'ReviveMode', 'GroupRevive')).toBe('2');
-        expect(canonicalEnumValue(sec, 'ReviveMode', '2')).toBe('2');
+        expect(canonicalEnumValue(sec, 'ReviveMode', 'GroupRevive')).toBe('GroupRevive');
+        expect(canonicalEnumValue(sec, 'ReviveMode', '2')).toBe('GroupRevive');
         expect(canonicalEnumValue(sec, 'ReviveRange', '0.5')).toBe('0.5');
         expect(canonicalEnumValue('Roles', 'Num X', 'Foo')).toBe('Foo');
+    });
+
+    it('reads an old number with the old order after TOU-Mira moved the members', () => {
+        // 1.8.0 put CrewBasic first and ImpBasic in the middle of RoleListOption.
+        const sec = 'TownOfUs.Options.RoleOptions';
+        expect(canonicalEnumValue(sec, 'Slot1', '0')).toBe('CrewInvest');
+        expect(canonicalEnumValue(sec, 'Slot1', '22')).toBe('ImpRandom');
+        expect(canonicalEnumValue(sec, 'Slot1', 'ImpRandom')).toBe('ImpRandom');
+        expect(canonicalEnumValue(sec, 'Slot1', 'CrewBasic')).toBe('CrewBasic');
+        const def = findGeneratedSetting(sec, 'Slot1');
+        const labels = valueLabels(def, { 0: 'Crew Investigative', 22: 'Random Impostor' });
+        expect(labels).toMatchObject({ CrewInvest: 'Crew Investigative', ImpRandom: 'Random Impostor', CrewBasic: 'CrewBasic' });
+    });
+
+    it('matches modifier options by key, in any order and with keys added in the middle', () => {
+        const shy = MiraModifiers.find((modifier) => modifier.name === 'Shy')!;
+        const cfg = (lines: string[]) => `[Roles]\n[TownOfUs.Options.Modifiers.Universal.ShyOptions]\n${lines.join('\n')}\n`;
+        const lines = ['FinalTransparency = 20', 'NewOption = 7', 'InvisDelay = 5'];
+        const built = buildMiraModifierSettings(cfg(lines), shy);
+        expect(built).toEqual(buildMiraModifierSettings(cfg([...lines].reverse()), shy));
+        expect(built['Final Opacity'].value).toBe(20);
+        expect(built['Transparency Delay'].value).toBe(5);
+        expect(built['New Option'].value).toBe(7);
     });
 
     it('gives no NaN for any role when every text option is written as a name', () => {

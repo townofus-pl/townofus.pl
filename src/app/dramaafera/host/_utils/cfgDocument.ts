@@ -44,14 +44,17 @@ export function parseCfgDocument(content: string): CfgDocument {
         if (trimmed.startsWith('#') || trimmed.startsWith(';')) {
             const type = trimmed.match(/^# Setting type:\s*(.+)$/);
             const defaultValue = trimmed.match(/^# Default value:\s*(.*)$/);
-            const options = trimmed.match(/^# Acceptable values:\s*(.+)$/);
-            const range = trimmed.match(/^# Acceptable value range: From ([-+\d.eE]+) to ([-+\d.eE]+)$/);
+            // BepInEx: "Acceptable values: A, B" and "Acceptable value range: From 0 to 5". TOU-Mira 1.8.0
+            // (MiraAPI 0.6.2): "Acceptable Values: A, B" and "Acceptable Value Range: 0 to 5", where a
+            // Polish system writes the numbers with a comma.
+            const options = trimmed.match(/^# Acceptable values:\s*(.+)$/i);
+            const range = trimmed.match(/^# Acceptable value range:\s*(?:From )?([-+\d.,eE]+) to ([-+\d.,eE]+)$/i);
             if (type) metadata.valueType = type[1];
             if (defaultValue) metadata.defaultValue = defaultValue[1];
             if (options) metadata.options = options[1].split(',').map(option => option.trim());
             if (range) {
-                metadata.minimum = Number(range[1]);
-                metadata.maximum = Number(range[2]);
+                metadata.minimum = Number(range[1].replace(',', '.'));
+                metadata.maximum = Number(range[2].replace(',', '.'));
             }
             return;
         }
