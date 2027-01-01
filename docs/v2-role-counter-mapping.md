@@ -18,6 +18,9 @@ Re-checked on 2026-12-24 against TOU-Mira `736f5af` (tag `1.8.0`): two new roles
 Soul Collector who turns into Death is a `role_changed`. A player condemned by Death is a `kill` with
 no closed role set, so it needs no new rule. Not replayed at runtime.
 
+TOU-Mira `f774f7b` (tag `1.8.1`) keeps the same role and modifier IDs and `AbilityType` values.
+Voting Death out now prevents `DeathWin`. The ingest rules stay the same. A live match still needs verification.
+
 ## Ground rules
 
 1. **The mod scores, the server sums.** `totalPoints` = Σ every action's `pointsChange`, full stop.

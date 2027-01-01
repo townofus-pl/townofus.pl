@@ -17,9 +17,9 @@ test('upgrades the 1.7.3 reference preset and exports beta2 option tokens', () =
     expect(omitted.some(field => field.key === 'FootprintInterval')).toBe(true);
 });
 
-test.each(['mira.cfg', 'mira-1.7.9-beta2.cfg'])('upgrades %s to 1.8.0 and keeps every value', (file) => {
+test.each(['mira.cfg', 'mira-1.7.9-beta2.cfg', 'mira-1.8.0.cfg'])('upgrades %s to 1.8.1 and keeps every value', (file) => {
     const old = parseCfgDocument(readFileSync(`public/settings/${file}`, 'utf8'));
-    const template = parseCfgDocument(readFileSync('public/settings/mira-1.8.0.cfg', 'utf8'));
+    const template = parseCfgDocument(readFileSync('public/settings/mira-1.8.1.cfg', 'utf8'));
     const { document, omitted } = upgradeMiraPreset(old, template);
     expect(document.fields.filter(field => validateCfgValue(field, field.value))).toEqual([]);
     const upgraded = new Map(document.fields.map(field => [field.id, field.value]));
@@ -29,8 +29,36 @@ test.each(['mira.cfg', 'mira-1.7.9-beta2.cfg'])('upgrades %s to 1.8.0 and keeps 
     expect(document.fields.find(field => field.key === 'NeutralAlignmentGuessing')!.value).toBe('Off');
 });
 
+test('1.8.1 adds just five editable defaults to 1.8.0 and keeps custom values on reimport', () => {
+    const old = parseCfgDocument(readFileSync('public/settings/mira-1.8.0.cfg', 'utf8'));
+    const template = parseCfgDocument(readFileSync('public/settings/mira-1.8.1.cfg', 'utf8'));
+    const { document, omitted } = upgradeMiraPreset(old, template);
+    expect(omitted).toEqual([]);
+
+    const existing = new Set(old.fields.map(field => field.id));
+    const added = document.fields.filter(field => !existing.has(field.id)).map(resolveEditorField);
+    expect(added).toHaveLength(5);
+    expect(added.every(field => field.mapped)).toBe(true);
+    expect(Object.fromEntries(added.map(field => [field.key, field.value]))).toEqual({
+        CrewpostorMinPlayers: '4', EgotistMinPlayers: '4', LoversMinPlayers: '4',
+        RetributionOnVoteTarget: 'Random', TraitorCanChangeRole: 'true',
+    });
+    const target = added.find(field => field.key === 'RetributionOnVoteTarget')!;
+    expect(target.options).toEqual(['First', 'Last', 'Random']);
+    for (const field of added.filter(field => field.key.endsWith('MinPlayers'))) {
+        expect(field).toMatchObject({ category: 'modifiers', minimum: 2, maximum: 15 });
+    }
+
+    const changes = Object.fromEntries(added.map(field => [field.id,
+        field.key.endsWith('MinPlayers') ? '8' : field.key === 'TraitorCanChangeRole' ? 'false' : 'Last',
+    ]));
+    const custom = parseCfgDocument(exportCfgDocument(document, changes));
+    const reimported = upgradeMiraPreset(custom, template).document;
+    expect(Object.fromEntries(reimported.fields.map(field => [field.id, field.value]))).toMatchObject(changes);
+});
+
 test('does not turn on a role that only has dead odds in the old preset', () => {
-    const template = parseCfgDocument(readFileSync('public/settings/mira-1.8.0.cfg', 'utf8'));
+    const template = parseCfgDocument(readFileSync('public/settings/mira-1.8.1.cfg', 'utf8'));
     const odds = (document: typeof template) => document.fields
         .filter(field => field.key.endsWith('.SoulCollectorRole')).map(field => field.value);
 

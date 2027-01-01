@@ -1280,6 +1280,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "ShowsAsImpostor",
             "label": "Crewpostor Appears Like A Traitor",
             "type": "Boolean"
+        },
+        {
+            "cfgKey": "CrewpostorMinPlayers",
+            "label": "Minimum Players When Crewpostor Can Spawn",
+            "type": "Number"
         }
     ],
     "TownOfUs.Options.Modifiers.Alliance.EgotistOptions": [
@@ -1307,6 +1312,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "CooldowmOffset",
             "label": "Cooldown Reduction",
             "type": "Time"
+        },
+        {
+            "cfgKey": "EgotistMinPlayers",
+            "label": "Minimum Players When Egotist Can Spawn",
+            "type": "Number"
         }
     ],
     "TownOfUs.Options.Modifiers.Alliance.LoversOptions": [
@@ -1334,6 +1344,11 @@ export const MIRA_GLOBAL_SETTINGS: Readonly<Record<string, readonly MiraRoleSett
             "cfgKey": "LoversKillEachOther",
             "label": "Lovers Can Kill One Another",
             "type": "Boolean"
+        },
+        {
+            "cfgKey": "LoversMinPlayers",
+            "label": "Minimum Players When Lovers Can Spawn",
+            "type": "Number"
         }
     ],
     "TownOfUs.Options.Modifiers.AllianceModifierOptions": [

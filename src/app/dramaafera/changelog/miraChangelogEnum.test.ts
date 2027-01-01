@@ -14,6 +14,15 @@ describe('changelog with text options', () => {
         expect(render('GroupRevive', 'GroupRevive')).toContain('Brak zmian');
     });
 
+    it('shows the 1.8.1 Hunter target by name', () => {
+        const hunter = (target: string) =>
+            `[Roles]\n[TownOfUs.Options.Roles.Crewmate.HunterOptions]\nRetributionOnVoteTarget = ${target}\n`;
+        const html = renderToStaticMarkup(createElement(MiraChangelog, { old: hunter('Random'), current: hunter('First') }));
+        expect(html).toContain('Voter To Kill');
+        expect(html).toContain('Random');
+        expect(html).toContain('First');
+    });
+
     it('shows a change with both labels when the option really changes', () => {
         const html = render('Sacrifice', 'GroupRevive');
         expect(html).not.toContain('Brak zmian');

@@ -37,6 +37,10 @@ export const MiraLovers: Modifier = {
             value: false,
             type: SettingTypes.Boolean,
         },
+        'Minimum Players When Lovers Can Spawn': {
+            value: 4,
+            type: SettingTypes.Number,
+        },
     },
     abilities: [MiraCommonAbilities.None],
 };

@@ -1070,7 +1070,7 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         },
         {
             "cfgKey": "RetributionOnVote",
-            "label": "Hunter Kills Last Voter If Voted Out",
+            "label": "Hunter Kills A Voter If Voted Out",
             "type": "Boolean"
         },
         {
@@ -1110,6 +1110,21 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
             "cfgKey": "SeesTypeOfInteraction",
             "label": "Hunter Sees Interaction Type",
             "type": "Boolean"
+        },
+        {
+            "cfgKey": "RetributionOnVoteTarget",
+            "label": "Voter To Kill",
+            "type": "Text",
+            "description": {
+                "First": "First",
+                "Last": "Last",
+                "Random": "Random"
+            },
+            "names": [
+                "First",
+                "Last",
+                "Random"
+            ]
         }
     ],
     "Hypnotist": [
@@ -3404,6 +3419,11 @@ export const MIRA_ROLE_SETTINGS: Readonly<Record<string, readonly MiraRoleSettin
         {
             "cfgKey": "NeutralKillingStopsTraitor",
             "label": "Traitor Won't Spawn If NK Is Alive",
+            "type": "Boolean"
+        },
+        {
+            "cfgKey": "TraitorCanChangeRole",
+            "label": "Traitor Can Change Role",
             "type": "Boolean"
         },
         {
